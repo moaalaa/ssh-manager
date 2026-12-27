@@ -80,6 +80,59 @@ These guidelines apply to all app screens and components. When a rule conflicts 
 - Continuous corners: Use squircle/continuous corners, curvature ramps in gently.
   - 0 jumps, never a plain circular border-radius snap.
 
+### 3.3 High Craft Transitions AI Won't Do Unless You Ask
+
+Core Rule: AI defaults to plain fade/swap. Explicitly ask for these 10 micro-interactions by name, or they will not happen. Build with lightweight CSS/JS, e.g. Tailwind + vanilla JS or Framer Motion.
+
+1. Toggle Squash
+- Toggle knob stretches/squashes while sliding on/off, then settles round
+- Never slide a rigid circle
+
+2. Hold to Confirm
+- For destructive actions, e.g. "Hold to delete"
+- Button fills red while held, drains back if released early
+- Action fires only at 100% fill. Never a normal click + modal only
+
+3. Magnetic Button
+- Primary pill button, e.g. "Get started ->", leans/pulls toward the cursor when nearby
+- Returns to place with a spring when cursor leaves
+
+4. Tap Pill Glide
+- Segmented control, e.g. Day / Week / Month / Year
+- Selection pill glides behind the text to the tapped item, stretching slightly
+- Never swap background color instantly
+
+5. Skeleton Handoff
+- Skeleton card shimmers, then resolves in place into the real card
+- Same size/layout: image block, avatar, title, lines become real content
+- Never skeleton -> blank -> content jump
+
+6. Button to Progress
+- Button morphs into its own progress bar
+- Example: "Upload" -> thin bar 7% -> 61% -> 100% -> morphs back to "Open file"
+- Never a separate spinner elsewhere
+
+7. Origin Aware Menu
+- Menu expands out of its trigger, e.g. "..." button
+- transform-origin at the trigger corner, scales/fades from there
+- Example items: Rename, Duplicate, Share link, Move to..., Delete
+- Never fade in from center with no origin
+
+8. Search Expand
+- Search icon button expands into a full search field in place
+- Example: magnifier circle -> pill input "Search products" with Cmd+K hint
+- Icon stays anchored, field grows from it, auto-focus cursor
+
+9. Velocity Tilt
+- Slider value bubble tilts based on drag speed/direction
+- Fast drag = more tilt, stop = bubble settles upright
+- Example values: 20 -> 53 -> 86 -> 48
+
+10. Liquid Heart
+- Like heart fills like liquid rising inside the outline, with a wavy surface
+- Then settles solid red with a highlight
+- Never instant color swap outline -> filled
+
 ---
 
 ## CATEGORY 4: PERCEIVED PERFORMANCE
