@@ -109,6 +109,9 @@ The Terminal UI depends on a session abstraction, not a concrete SSH library. SS
 - Integration: critical flows such as add server → test connection → save → add project → connect → execute command.
 - Security: tests ensuring secrets are redacted and never serialized into readable exports or logs.
 
-## Not decided yet
+## Decision Status
 
-This proposal intentionally does not select Riverpod, Bloc, Provider, GetIt, GoRouter, a database, or an SSH package. Compare candidates against project needs and record the decision before introducing them.
+See the [ADR Index](adr/README.md) — all 12 core architecture decisions (`ADR-0001`–`ADR-0012`) are **Approved**:
+- **Stage 1 Foundation:** Riverpod without codegen ([ADR-0001](adr/0001-state-management-riverpod.md)), `go_router` 3-tab shell ([ADR-0002](adr/0002-navigation-go-router.md)), `gen-l10n` + ARB + `LtrBoundary` ([ADR-0003](adr/0003-localization-and-directionality.md)), Android `minSdk = 29` & `com.mix_code.ssh_manager` ([ADR-0004](adr/0004-minimum-android-sdk.md)), `material_ui` + owned tokens & hybrid motion ([ADR-0005](adr/0005-ui-architecture-and-design-system.md)), this feature-first layout ([ADR-0006](adr/0006-code-organization-and-boundaries.md)), and `shared_preferences` UI prefs + test harness ([ADR-0007](adr/0007-preferences-boundary-and-testing-foundation.md)).
+- **Stage 2–8 (packages installed only in owning stages):** Drift ([ADR-0008](adr/0008-local-database-drift.md)), security/App Lock/backup crypto ([ADR-0009](adr/0009-security-storage-app-lock-and-backup-crypto.md)), `dartssh2` + SSH config import ([ADR-0010](adr/0010-ssh-engine-and-config-import.md)), `xterm3` + limits + history ([ADR-0011](adr/0011-terminal-renderer-limits-and-command-history.md)), and `specialUse` FGS + notifications + haptics + screen spec order ([ADR-0012](adr/0012-background-sessions-notifications-haptics-and-screen-specs.md)).
+- **Follow-ups:** Stage 6 FGS implementation spike (`flutter_foreground_task` vs thin Kotlin service); Stage 9 profiling of session/scrollback defaults.

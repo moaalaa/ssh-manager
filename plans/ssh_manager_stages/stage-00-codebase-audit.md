@@ -1,7 +1,7 @@
 # Stage 0 — Read-Only Codebase Audit
 
-- **Status:** Completed (Pending User Acceptance)
-- **User Accepted:** No
+- **Status:** Accepted
+- **User Accepted:** Yes
 
 ## Objective
 
@@ -18,7 +18,7 @@ Establish a verified baseline between the agreed SSH Manager product specificati
 | Area | Verified current state | Consequence |
 |---|---|---|
 | Flutter app | `lib/main.dart` contains only a minimal MaterialApp/Scaffold and “Hello World!” | No product screens, navigation, state, or feature modules exist yet. |
-| Dependencies | `pubspec.yaml` contains Flutter SDK, `material_ui: ^1.1.0`, `flutter_test`, and `flutter_lints` only | No selected database, router, state-management, secure-storage, SSH, terminal, localization, or notification packages are present. |
+| Dependencies | `pubspec.yaml` contains Flutter SDK, `material_ui: ^1.1.0` (resolved `1.14.0` — Flutter's official decoupled Material Design library from `flutter/packages`), `flutter_test`, and `flutter_lints` only | No database, router, state-management, secure-storage, SSH, terminal, localization, or notification packages are installed yet (all selections now approved in `ADR-0001`–`ADR-0012`). |
 | Version | `0.1.0+1` | Documentation must use the version source; do not invent future feature versions. |
 | Tests | No `test/` or `integration_test/` paths exist in the repository tree | Test harness and feature test structure must be established in an implementation stage. |
 | Product docs | Requirements, screen inventory, design system, architecture proposal, code structure, and workflow documents exist | These are planning references; several explicitly remain proposals/inventory, not approved technical decisions. |
@@ -35,7 +35,7 @@ Establish a verified baseline between the agreed SSH Manager product specificati
 | Verified path | Current contract | Reuse decision |
 |---|---|---|
 | `lib/main.dart` | Minimal app entry point and root widget | Preserve the entry point concept; replace scaffold composition when Stage 1 is accepted. |
-| `pubspec.yaml` | Flutter SDK, `material_ui`, Flutter test SDK, lints | Evaluate `material_ui`; no other package is currently selected. |
+| `pubspec.yaml` | Flutter SDK, `material_ui` (`^1.1.0`, resolved `1.14.0` — official decoupled Material library), Flutter test SDK, lints | Retain `material_ui` as the structural/accessibility foundation per approved [ADR-0005](../../docs/architecture/adr/0005-ui-architecture-and-design-system.md). |
 | `android/app/src/main/AndroidManifest.xml` | Generated launcher Activity and Flutter embedding metadata | Extend only for justified Android feature requirements. |
 | `android/app/src/main/kotlin/com/example/ssh_manager/MainActivity.kt` | Default FlutterActivity | Keep unless a concrete platform-channel/service integration requires changes. |
 | `docs/design/design-system.md` | Approved hybrid direction; tokens and component catalog remain unapproved | Use as visual direction; resolve values and APIs through decisions. |
@@ -116,27 +116,29 @@ SFTP-specific models, transfer-job schemas, services, and UI are not part of Pha
 
 ## 6. Open Decisions
 
-All items remain unconfirmed until the user explicitly responds.
+All items `SSHM-01`–`SSHM-17` (plus Localization in [ADR-0003](../../docs/architecture/adr/0003-localization-and-directionality.md)) and Stage 0 itself are **Accepted** (`User Accepted: Yes`) by the Product Owner and recorded in `docs/architecture/adr/`.
 
-| ID | Topic | Finding / Question | Recommendation | Confirmed? |
+| ID | Topic | Confirmed Decision | ADR Reference | Confirmed? |
 |---|---|---|---|---|
-| SSHM-01 | State management | No state-management package or pattern is installed. | Compare a small number of Flutter-native options against feature scope and testability; select one ADR. | No |
-| SSHM-02 | Navigation | No router is installed. | Select declarative routing with explicit route/state restoration behavior. | No |
-| SSHM-03 | Local database | No database package/schema exists. | Compare SQLite/Drift and alternatives for migrations, relations, local-first use, and tests. | No |
-| SSHM-04 | Secure storage | No secure-storage package exists. | Select Android Keystore-backed storage and define key-material handling and recovery constraints. | No |
-| SSHM-05 | SSH engine | No SSH package is installed. | Evaluate direct SSH support, key formats, host-key callbacks, PTY, stream behavior, and Android compatibility. | No |
-| SSHM-06 | Terminal renderer | No terminal emulator package exists. | Evaluate mature terminal emulation/rendering options against interactive TUI compatibility, ANSI, selection, input, and Flutter integration. | No |
-| SSHM-07 | Background sessions | No Android foreground service integration exists. | Validate Android version/target SDK requirements, service type, notification permission, and lifecycle constraints before committing. | No |
-| SSHM-08 | App lock implementation | Biometric + PIN fallback is required, but PIN derivation/storage and recovery behavior are unspecified. | Define secure PIN verifier, biometric integration, lockout policy, and device capability behavior. | No |
-| SSHM-09 | Session limit | Configurable maximum is required; default is unspecified. | Choose a conservative default after measuring memory and connection behavior on target devices. | No |
-| SSHM-10 | Terminal output cap | Per-tab cap is required; default and whether measured in bytes/characters/terminal cells are unspecified. | Define bounded buffer semantics and choose a tested default. | No |
-| SSHM-11 | Command history | Product text mentions history is not copied during project duplication but does not define whether/how history persists. | Confirm whether command history exists, its retention, privacy, and per-tab scope; default recommendation is no persisted terminal output and a separately bounded command history only if desired. | No |
-| SSHM-12 | Backup cryptography | Encrypted backup contents are defined, but file format, KDF, cipher, versioning, and recovery behavior are not. | Define a versioned authenticated-encryption format using a password-based KDF; review implementation and test vectors before use. | No |
-| SSHM-13 | SSH config import | Supported directives are listed, but parsing edge cases, Include expansion, quoting, and unsupported directives need policy. | Support the documented subset, report unsupported directives explicitly, and never silently claim fidelity. | No |
-| SSHM-14 | UI tokens/components | Hybrid direction is approved; exact semantic token values and component APIs are intentionally pending. | Inventory screens first, then approve tokens and reusable component contracts based on actual repeated needs. | No |
-| SSHM-15 | Screen specification order | Initial screen inventory exists, but details/states/routes are not fully specified. | Specify the primary Servers → Projects → Terminal flow first, then supporting screens before their implementation stages. | No |
-| SSHM-16 | Android minimum support | Gradle currently inherits Flutter min/target SDK values; no product Android support matrix is documented. | Confirm minimum supported Android version and target-device constraints before plugin/platform selection. | No |
-| SSHM-17 | Haptics and notification behavior | Preferences are required, but exact notification channels/actions and haptic mapping are not detailed. | Define per-project notification settings and app-level haptic mapping in the relevant screen specs. | No |
+| SSHM-01 | State management | `flutter_riverpod: ^3.5.0` without code generation; idiomatic Riverpod 3 APIs only; pure-Dart domain/data/SSH layers. | [ADR-0001](../../docs/architecture/adr/0001-state-management-riverpod.md) | Yes |
+| SSHM-02 | Navigation | `go_router: ^18.2.1`, 3-tab bottom `NavigationBar` (`Servers`, `Sessions`, `Settings`), full-screen pushed Projects/Terminal routes, native overlays, Terminal tabs NOT routes. | [ADR-0002](../../docs/architecture/adr/0002-navigation-go-router.md) | Yes |
+| SSHM-03 | Local database | Drift (`drift` + `drift_flutter` + `sqlite3_flutter_libs`) starting in Stage 2; `drift_dev` codegen scoped strictly to DB layer; lightweight UI prefs use `shared_preferences` (`ADR-0007`). | [ADR-0008](../../docs/architecture/adr/0008-local-database-drift.md) | Yes |
+| SSHM-04 | Secure storage | `flutter_secure_storage` v10 (`RSA-OAEP` + `AES-GCM` Android Keystore, `android:allowBackup="false"`) plus Keystore-wrapped AES-GCM app-private files for oversized private keys (Stage 2). | [ADR-0009](../../docs/architecture/adr/0009-security-storage-app-lock-and-backup-crypto.md) | Yes |
+| SSHM-05 | SSH engine | `dartssh2` (`^4.5.1`) pure-Dart client behind domain transport interface, isolate-offloaded key decryption, explicit `onVerifyHostKey` SHA-256 verification, PTY + SFTPv3-ready (Stage 3). | [ADR-0010](../../docs/architecture/adr/0010-ssh-engine-and-config-import.md) | Yes |
+| SSHM-06 | Terminal renderer | `xterm3` (`^6.4.0`, headless Dart emulation core + 60fps Flutter `TerminalView`) behind our own `TerminalSession` contract (Stage 5). | [ADR-0011](../../docs/architecture/adr/0011-terminal-renderer-limits-and-command-history.md) | Yes |
+| SSHM-07 | Background sessions | Android Foreground Service using `specialUse` type + `PROPERTY_SPECIAL_USE_FGS_SUBTYPE` (avoids `dataSync` 6h cap); choose `flutter_foreground_task` vs thin Kotlin service in Stage 6 spike. | [ADR-0012](../../docs/architecture/adr/0012-background-sessions-notifications-haptics-and-screen-specs.md) | Yes |
+| SSHM-08 | App lock implementation | `local_auth` v3 (`FlutterFragmentActivity` + `BiometricPrompt`) + app-managed 6-digit (or 4–8 digit) fallback PIN hashed with Argon2id + progressive cooldown after 5 failed tries (`30s → 1m → 5m`), no auto-wipe (Stage 2). | [ADR-0009](../../docs/architecture/adr/0009-security-storage-app-lock-and-backup-crypto.md) | Yes |
+| SSHM-09 | Session limit | Initial testing default max `5` active sessions (configurable `1–15`, never auto-evicting); tune after Stage 9 profiling. | [ADR-0011](../../docs/architecture/adr/0011-terminal-renderer-limits-and-command-history.md) | Yes |
+| SSHM-10 | Terminal output cap | Scrollback lines (`maxLines`), memory-only, initial default `5,000` lines/tab (configurable `1,000–25,000`, oldest trimmed first); tune after Stage 9 profiling. | [ADR-0011](../../docs/architecture/adr/0011-terminal-renderer-limits-and-command-history.md) | Yes |
+| SSHM-11 | Command history | Reconciled with `docs/idea/README.md` §15.3: local, Project-level persistent across restarts, shared across Project tabs, insert-only, excluded from duplication, capped at `500` entries/Project (FIFO + consecutive dedupe), skipping no-echo/password input (Stage 7). | [ADR-0011](../../docs/architecture/adr/0011-terminal-renderer-limits-and-command-history.md) | Yes |
+| SSHM-12 | Backup cryptography | Versioned authenticated-encryption envelope using Argon2id (OWASP memory-hard KDF, random 16B salt) + AES-256-GCM (random 12B nonce, 128-bit tag) via `cryptography` + `cryptography_flutter`; JSON export strictly excludes secrets (Stages 2 & 8). | [ADR-0009](../../docs/architecture/adr/0009-security-storage-app-lock-and-backup-crypto.md) | Yes |
+| SSHM-13 | SSH config import | Parse `Host`, `HostName`, `Port`, `User`, `IdentityFile` with explicit user-visible warnings for unsupported `ProxyJump`, `Include`, and wildcards (Stage 3). | [ADR-0010](../../docs/architecture/adr/0010-ssh-engine-and-config-import.md) | Yes |
+| SSHM-14 | UI tokens/components | Retain official `material_ui`, owned `ThemeExtension` tokens (Neutral Zinc/Slate + Blue accent, 5 independent terminal themes), 4 Stage 1 primitives only, hybrid tactile motion (`0ms` press-scale ~`0.97` + springs at `150–250ms`), Reduce Motion, truthful SSH feedback. | [ADR-0005](../../docs/architecture/adr/0005-ui-architecture-and-design-system.md) | Yes |
+| SSHM-15 | Screen specification order | Specify primary flow screens first (`Servers → Projects → Project Terminal`) right before their owning stages, then supporting screens before their stages. | [ADR-0012](../../docs/architecture/adr/0012-background-sessions-notifications-haptics-and-screen-specs.md) | Yes |
+| SSHM-16 | Android minimum support | Pin `minSdk = 29` (Android 10) and set final `namespace`/`applicationId = "com.mix_code.ssh_manager"` in Stage 1 (`android/app/build.gradle.kts` + `MainActivity.kt` package move; `FlutterActivity` → `FlutterFragmentActivity` stays in Stage 2). Keep `compileSdk`/`targetSdk` inheriting `flutter.*` (`36`). | [ADR-0004](../../docs/architecture/adr/0004-minimum-android-sdk.md) | Yes |
+| SSHM-17 | Haptics and notification behavior | `flutter_local_notifications` with separate channels (persistent active-sessions channel vs per-Project background-only command-completion channel) + Flutter `HapticFeedback` honoring app-level toggle (Stages 6–8). | [ADR-0012](../../docs/architecture/adr/0012-background-sessions-notifications-haptics-and-screen-specs.md) | Yes |
+
+*Note: Localization strategy (not originally assigned an `SSHM-*` ID in Stage 0) is approved in [ADR-0003](../../docs/architecture/adr/0003-localization-and-directionality.md) (`gen-l10n` + ARB + `LtrBoundary`), code organization in [ADR-0006](../../docs/architecture/adr/0006-code-organization-and-boundaries.md), and Stage 1 `shared_preferences` UI persistence + testing foundation (`v0.1.0` doc version) in [ADR-0007](../../docs/architecture/adr/0007-preferences-boundary-and-testing-foundation.md).*
 
 ## 7. Out of Scope for Stage 0
 
@@ -157,10 +159,10 @@ All items remain unconfirmed until the user explicitly responds.
 - [x] Map product requirements to current code and proposed implementation stages.
 - [x] Identify candidate models/enums and strict secret/transient-data boundaries.
 - [x] Separate explicitly deferred SFTP into a reserved track.
-- [ ] User confirms/accepts Stage 0 and open decisions SSHM-01–SSHM-17.
+- [x] User confirms/accepts Stage 0 and open decisions SSHM-01–SSHM-17.
 
 ## Stage 0 Result
 
-The repository is currently a Flutter starter scaffold, not a partially implemented SSH client. The approved hybrid visual direction and product requirements are documented, but the technical stack and several operational defaults are still open. The proposed Phase A sequence is designed to build a complete, testable user workflow incrementally without introducing dependencies on the deferred SFTP feature.
+The repository is currently a Flutter starter scaffold, not a partially implemented SSH client. The approved hybrid visual direction and product requirements are documented, and all Stage 0 decisions (`SSHM-01`–`SSHM-17` plus Localization) are now accepted and recorded in `ADR-0001`–`ADR-0012`.
 
-**Stop here:** Stage 1 must not begin until Stage 0 is accepted and the blocking open decisions are resolved or explicitly deferred by the user.
+**Gate cleared:** Stage 0 is accepted (`User Accepted: Yes`). Stage 1 (`stage-01-technical-foundation.md`) is unblocked and ready to begin on explicit Product Owner authorization.

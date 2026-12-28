@@ -12,9 +12,16 @@
 
 See [Code Structure](code-structure.md) for the proposed feature-first layout and responsibility boundaries.
 
-## Decisions still requiring review
+## Recorded ADRs
 
-Do not assume a state-management library, router, dependency-injection framework, database, SSH package, or terminal-rendering package has been selected. Evaluate and record those choices separately with short Architecture Decision Records (ADRs).
+See the [ADR Index](adr/README.md) — all 12 core architecture decisions (`ADR-0001`–`ADR-0012`) are now **Approved**:
+- **Stage 1 Foundation (`ADR-0001`–`ADR-0007`):** Riverpod without codegen ([ADR-0001](adr/0001-state-management-riverpod.md)), `go_router` 3-tab shell & terminal tab boundary ([ADR-0002](adr/0002-navigation-go-router.md)), Flutter `gen-l10n` + ARB + `LtrBoundary` ([ADR-0003](adr/0003-localization-and-directionality.md)), Android `minSdk = 29` & `com.mix_code.ssh_manager` ([ADR-0004](adr/0004-minimum-android-sdk.md)), retain `material_ui` + owned Zinc/Slate + Blue tokens & hybrid tactile motion ([ADR-0005](adr/0005-ui-architecture-and-design-system.md)), feature-first code organization & boundaries ([ADR-0006](adr/0006-code-organization-and-boundaries.md)), and `shared_preferences` UI prefs + fake-first testing foundation ([ADR-0007](adr/0007-preferences-boundary-and-testing-foundation.md)).
+- **Stage 2–8 Architecture (`ADR-0008`–`ADR-0012`, installed only in their owning stages):** Drift DB ([ADR-0008](adr/0008-local-database-drift.md)), `flutter_secure_storage` + `local_auth`/Argon2id PIN + Argon2id/AES-256-GCM backup ([ADR-0009](adr/0009-security-storage-app-lock-and-backup-crypto.md)), `dartssh2` + SSH config import policy ([ADR-0010](adr/0010-ssh-engine-and-config-import.md)), `xterm3` + limits + command history ([ADR-0011](adr/0011-terminal-renderer-limits-and-command-history.md)), and `specialUse` FGS + notifications + haptics + screen spec order ([ADR-0012](adr/0012-background-sessions-notifications-haptics-and-screen-specs.md)).
+
+## Remaining Follow-Ups
+
+- Stage 6 spike inside [ADR-0012](adr/0012-background-sessions-notifications-haptics-and-screen-specs.md): `flutter_foreground_task` vs thin native Kotlin `specialUse` Foreground Service.
+- Stage 9 profiling: validate/tune initial testing defaults (`5` active sessions, `5,000` scrollback lines/tab).
 
 ## Non-negotiable product boundaries
 
