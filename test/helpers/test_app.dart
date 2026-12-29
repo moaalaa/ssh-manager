@@ -1,3 +1,6 @@
+import 'dart:io';
+
+import 'package:drift/native.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:material_ui/material_ui.dart';
@@ -8,21 +11,31 @@ import 'package:ssh_manager/app/navigation/app_routes.dart';
 import 'package:ssh_manager/app/theme/app_theme.dart';
 import 'package:ssh_manager/core/preferences/app_preferences.dart';
 import 'package:ssh_manager/core/security/argon2_config.dart';
+import 'package:ssh_manager/core/security/key_material_store.dart';
 import 'package:ssh_manager/core/security/pin_hasher.dart';
 import 'package:ssh_manager/core/security/screen_security_service.dart';
 import 'package:ssh_manager/core/security/secret_store.dart';
+import 'package:ssh_manager/core/storage/app_database.dart'
+    hide AppLockConfig, DiagnosticEntry;
 import 'package:ssh_manager/core/storage/app_lock_config_repository.dart';
 import 'package:ssh_manager/core/storage/models/app_lock_config.dart';
 import 'package:ssh_manager/core/time/clock.dart';
 import 'package:ssh_manager/features/app_lock/domain/app_lock_service.dart';
 import 'package:ssh_manager/features/app_lock/domain/biometric_authenticator.dart';
 import 'package:ssh_manager/features/app_lock/presentation/app_lock_providers.dart';
+import 'package:ssh_manager/features/ssh/domain/ssh_transport.dart';
+import 'package:ssh_manager/features/ssh_keys/domain/device_file_picker.dart';
+import 'package:ssh_manager/features/ssh_keys/presentation/ssh_keys_providers.dart';
 import 'package:ssh_manager/l10n/app_localizations.dart';
 
+import 'fake_app_private_directory.dart';
 import 'fake_biometric_authenticator.dart';
 import 'fake_clock.dart';
+import 'fake_device_file_picker.dart';
+import 'fake_id_generator.dart';
 import 'fake_screen_security_service.dart';
 import 'fake_secret_store.dart';
+import 'fake_ssh_transport.dart';
 import 'in_memory_app_preferences_repository.dart';
 
 /// Fast Argon2id parameters strictly for unit/widget tests.
@@ -48,8 +61,8 @@ class InMemoryAppLockConfigRepository implements AppLockConfigRepository {
   }
 }
 
-/// Pumps [SshManagerApp] with fake preferences storage and an unlocked
-/// default App Lock state (so Stage 1 shell/router tests remain unaffected).
+/// Pumps [SshManagerApp] with fake preferences storage, an in-memory Drift DB,
+/// fake SSH transport / file picker, and an unlocked default App Lock state.
 ///
 /// Set [enableLockRedirect] to `true` to exercise the real `goRouterProvider`
 /// redirect gate and App Lock setup/unlock flows.
@@ -62,12 +75,17 @@ Future<InMemoryAppPreferencesRepository> pumpSshManagerApp(
   TextScaler? textScaler,
   bool? disableAnimations,
   AppLockState? initialAppLockState,
+  AppDatabase? database,
   AppLockConfigRepository? lockConfigRepository,
   SecretStore? secretStore,
+  AppPrivateDirectoryProvider? privateDirectoryProvider,
   BiometricAuthenticator? biometricAuthenticator,
   ScreenSecurityService? screenSecurityService,
   Clock? clock,
   AppLockService? appLockService,
+  SshTransport? sshTransport,
+  DeviceFilePicker? deviceFilePicker,
+  FakeIdGenerator? idGenerator,
   bool enableLockRedirect = false,
 }) async {
   if (deviceLocale != null) {
@@ -82,7 +100,25 @@ Future<InMemoryAppPreferencesRepository> pumpSshManagerApp(
   }
 
   final effectiveClock = clock ?? FakeClock();
+  final effectiveDb = database ?? AppDatabase(NativeDatabase.memory());
+  if (database == null) {
+    addTearDown(effectiveDb.close);
+  }
   final effectiveSecretStore = secretStore ?? FakeSecretStore();
+  late final AppPrivateDirectoryProvider effectiveDirProvider;
+  if (privateDirectoryProvider != null) {
+    effectiveDirProvider = privateDirectoryProvider;
+  } else {
+    final tempDir = Directory.systemTemp.createTempSync(
+      'ssh_manager_app_test_',
+    );
+    addTearDown(() {
+      if (tempDir.existsSync()) {
+        tempDir.deleteSync(recursive: true);
+      }
+    });
+    effectiveDirProvider = FakeAppPrivateDirectory(tempDir);
+  }
   final effectiveBiometrics =
       biometricAuthenticator ?? FakeBiometricAuthenticator();
   final effectiveScreenSecurity =
@@ -108,6 +144,9 @@ Future<InMemoryAppPreferencesRepository> pumpSshManagerApp(
         ),
         biometricAvailability: BiometricAvailability.available,
       );
+  final effectiveTransport = sshTransport ?? FakeSshTransport();
+  final effectivePicker = deviceFilePicker ?? FakeDeviceFilePicker();
+  final effectiveIdGen = idGenerator ?? FakeIdGenerator();
 
   final repository = InMemoryAppPreferencesRepository(
     initial: initialPreferences,
@@ -116,13 +155,18 @@ Future<InMemoryAppPreferencesRepository> pumpSshManagerApp(
   final overrides = [
     appPreferencesRepositoryProvider.overrideWithValue(repository),
     initialAppPreferencesProvider.overrideWithValue(initialPreferences),
+    appDatabaseProvider.overrideWithValue(effectiveDb),
     clockProvider.overrideWithValue(effectiveClock),
     secretStoreProvider.overrideWithValue(effectiveSecretStore),
+    appPrivateDirectoryProvider.overrideWithValue(effectiveDirProvider),
     biometricAuthenticatorProvider.overrideWithValue(effectiveBiometrics),
     screenSecurityServiceProvider.overrideWithValue(effectiveScreenSecurity),
     appLockConfigRepositoryProvider.overrideWithValue(effectiveLockConfigRepo),
     appLockServiceProvider.overrideWithValue(effectiveLockService),
     initialAppLockStateProvider.overrideWithValue(effectiveLockState),
+    sshTransportProvider.overrideWithValue(effectiveTransport),
+    deviceFilePickerProvider.overrideWithValue(effectivePicker),
+    idGeneratorProvider.overrideWithValue(effectiveIdGen),
   ];
 
   if (!enableLockRedirect) {

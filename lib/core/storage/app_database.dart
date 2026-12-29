@@ -49,19 +49,111 @@ class DiagnosticEntries extends Table {
   Set<Column<Object>> get primaryKey => <Column<Object>>{id};
 }
 
+/// User-defined Server Groups (e.g., Production, Development, Personal).
+@DataClassName('ServerGroupRow')
+class ServerGroups extends Table {
+  TextColumn get id => text()();
+  TextColumn get name => text().unique()();
+  IntColumn get createdAtEpochMs => integer()();
+  IntColumn get updatedAtEpochMs => integer()();
+
+  @override
+  Set<Column<Object>> get primaryKey => <Column<Object>>{id};
+}
+
+/// Non-secret SSH Server configuration records (schema v2).
+///
+/// Server passwords are NEVER stored in SQLite; they live strictly in
+/// platform secure storage under `server_password_<serverId>` (ADR-0009).
+@DataClassName('ServerRow')
+class Servers extends Table {
+  TextColumn get id => text()();
+  TextColumn get name => text()();
+  TextColumn get host => text()();
+  IntColumn get port => integer()();
+  TextColumn get username => text()();
+  TextColumn get authMethodValue => text()();
+  TextColumn get sshKeyId => text().nullable().references(
+    SshKeyMetadataEntries,
+    #id,
+    onDelete: KeyAction.setNull,
+  )();
+  TextColumn get groupId => text().nullable().references(
+    ServerGroups,
+    #id,
+    onDelete: KeyAction.setNull,
+  )();
+  IntColumn get createdAtEpochMs => integer()();
+  IntColumn get updatedAtEpochMs => integer()();
+
+  @override
+  Set<Column<Object>> get primaryKey => <Column<Object>>{id};
+}
+
+/// Flexible user-defined tags for Servers.
+@DataClassName('ServerTagRow')
+class ServerTags extends Table {
+  TextColumn get id => text()();
+  TextColumn get name => text().unique()();
+  IntColumn get createdAtEpochMs => integer()();
+
+  @override
+  Set<Column<Object>> get primaryKey => <Column<Object>>{id};
+}
+
+/// Many-to-many join table between [Servers] and [ServerTags].
+@DataClassName('ServerTagLinkRow')
+class ServerTagLinks extends Table {
+  TextColumn get serverId =>
+      text().references(Servers, #id, onDelete: KeyAction.cascade)();
+  TextColumn get tagId =>
+      text().references(ServerTags, #id, onDelete: KeyAction.cascade)();
+
+  @override
+  Set<Column<Object>> get primaryKey => <Column<Object>>{serverId, tagId};
+}
+
+/// Locally pinned SSH host key fingerprints keyed by normalized `host:port`.
+@DataClassName('TrustedHostFingerprintRow')
+class TrustedHostFingerprints extends Table {
+  TextColumn get hostKey => text()();
+  TextColumn get host => text()();
+  IntColumn get port => integer()();
+  TextColumn get keyType => text()();
+  TextColumn get fingerprint => text()();
+  IntColumn get trustedAtEpochMs => integer()();
+  IntColumn get updatedAtEpochMs => integer()();
+
+  @override
+  Set<Column<Object>> get primaryKey => <Column<Object>>{hostKey};
+}
+
 /// Versioned local relational database for SSH Manager (ADR-0008).
 ///
-/// Schema v1 holds Stage 2 foundation tables only (no Server/Project tables,
-/// zero secret columns, and zero Phase B / SFTP tables).
+/// - Schema v1 (Stage 2): `AppLockConfigs`, `SshKeyMetadataEntries`,
+///   `DiagnosticEntries`.
+/// - Schema v2 (Stage 3): `ServerGroups`, `Servers`, `ServerTags`,
+///   `ServerTagLinks`, `TrustedHostFingerprints`.
+///
+/// Contains zero secret columns and zero Phase B / SFTP tables.
 @DriftDatabase(
-  tables: <Type>[AppLockConfigs, SshKeyMetadataEntries, DiagnosticEntries],
+  tables: <Type>[
+    AppLockConfigs,
+    SshKeyMetadataEntries,
+    DiagnosticEntries,
+    ServerGroups,
+    Servers,
+    ServerTags,
+    ServerTagLinks,
+    TrustedHostFingerprints,
+  ],
 )
 class AppDatabase extends _$AppDatabase {
   AppDatabase(super.executor);
 
   AppDatabase.defaults() : super(driftDatabase(name: 'ssh_manager'));
 
-  static const int currentSchemaVersion = 1;
+  static const int currentSchemaVersion = 2;
 
   @override
   int get schemaVersion => currentSchemaVersion;
@@ -72,10 +164,16 @@ class AppDatabase extends _$AppDatabase {
       await migrator.createAll();
     },
     onUpgrade: (migrator, from, to) async {
-      // Explicit step-by-step schema migrations are added here when
-      // schemaVersion increments in later stages (Stage 3+).
       if (from < 1) {
         await migrator.createAll();
+        return;
+      }
+      if (from < 2) {
+        await migrator.createTable(serverGroups);
+        await migrator.createTable(servers);
+        await migrator.createTable(serverTags);
+        await migrator.createTable(serverTagLinks);
+        await migrator.createTable(trustedHostFingerprints);
       }
     },
     beforeOpen: (details) async {

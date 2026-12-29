@@ -267,5 +267,208 @@
   "settingsAppLockSubtitle": "Control inactivity lock timeout and biometric unlock.",
   "@settingsAppLockSubtitle": {
     "description": "Subtitle for the App Lock card in Settings"
-  }
+  },
+  "actionCancel": "Cancel",
+  "actionSave": "Save",
+  "actionDelete": "Delete",
+  "actionEdit": "Edit",
+  "actionAdd": "Add",
+  "actionClose": "Close",
+  "actionRetry": "Retry",
+  "actionClearFilters": "Clear filters",
+  "settingsKeysTitle": "SSH Key Library",
+  "settingsKeysSubtitle": "Import, replace, inspect usage, and securely delete private keys.",
+  "settingsKeysAction": "Manage Keys",
+  "serversAddAction": "Add Server",
+  "serversImportConfigAction": "Import Config",
+  "serversManageGroupsTagsAction": "Groups & Tags",
+  "serversSearchHint": "Search name, host, user, or tag",
+  "serversEmptyTitleV2": "No servers yet",
+  "serversEmptyDescriptionV2": "Add a direct SSH server or import an OpenSSH config file to get started.",
+  "serversFilteredEmptyTitle": "No matching servers",
+  "serversFilteredEmptyDescription": "Adjust your search or clear active group and tag filters.",
+  "serverStatusDisconnected": "Disconnected",
+  "serverStatusConnecting": "Connecting",
+  "serverStatusConnected": "Connected",
+  "serverStatusReconnecting": "Reconnecting",
+  "serverStatusFailed": "Failed",
+  "projectCount": "{count, plural, =0{0 projects} =1{1 project} other{{count} projects}}",
+  "@projectCount": {
+    "description": "Pluralized count of projects associated with a server",
+    "placeholders": {
+      "count": {
+        "type": "int",
+        "example": "2"
+      }
+    }
+  },
+  "serverFormAddTitle": "Add Server",
+  "serverFormEditTitle": "Edit Server",
+  "serverFieldNameLabel": "Server name",
+  "serverFieldHostLabel": "Host or IP address",
+  "serverFieldPortLabel": "Port",
+  "serverFieldUsernameLabel": "Username",
+  "serverFieldAuthMethodLabel": "Authentication method",
+  "authMethodPassword": "Password",
+  "authMethodPrivateKey": "Private key",
+  "serverFieldPasswordLabel": "SSH password",
+  "serverFieldPasswordSavedHint": "A password is already saved. Leave blank to keep it.",
+  "serverFieldKeyLabel": "SSH private key",
+  "serverFieldKeyNoneOption": "Select a key from the library",
+  "serverFieldNoKeysHint": "No SSH keys imported yet.",
+  "serverFieldGroupLabel": "Group (optional)",
+  "serverFieldNoGroupOption": "No group",
+  "serverFieldTagsLabel": "Tags",
+  "serverFieldNoTagsHint": "No tags created yet.",
+  "serverTestConnectionAction": "Test Connection",
+  "serverTestingConnection": "Testing direct SSH connection...",
+  "serverTestSucceeded": "Connection and authentication succeeded.",
+  "serverTestFailedPrefix": "Connection test failed",
+  "serverTestFailedAuth": "Authentication was rejected by the server.",
+  "serverTestFailedPassphrase": "A passphrase is required to unlock the selected key.",
+  "serverTestFailedInvalidKey": "The selected private key could not be read.",
+  "serverTestFailedRefused": "Connection was refused by the server.",
+  "serverTestFailedUnreachable": "Host could not be reached from this device.",
+  "serverTestFailedTimeout": "Connection timed out.",
+  "serverTestFailedProtocol": "SSH protocol error occurred.",
+  "serverTestFailedUntrusted": "Connection cancelled because the host key was not trusted.",
+  "serverTestFailedChanged": "Connection blocked because the host fingerprint changed.",
+  "serverTestFailedUnknown": "Unable to complete the connection test.",
+  "serverTestUnsavedNote": "Testing never saves unsaved server details.",
+  "serverErrorNameRequired": "Enter a server name.",
+  "serverErrorNameTooLong": "Server name must be 100 characters or fewer.",
+  "serverErrorHostRequired": "Enter a host or IP address.",
+  "serverErrorHostInvalid": "Host cannot contain spaces or control characters.",
+  "serverErrorPortInvalid": "Enter a port between 1 and 65535.",
+  "serverErrorUsernameRequired": "Enter a username.",
+  "serverErrorUsernameInvalid": "Username cannot contain spaces or control characters.",
+  "serverErrorPasswordRequired": "Enter an SSH password.",
+  "serverErrorSshKeyRequired": "Select an SSH private key.",
+  "serverDetailsTitle": "Server Details",
+  "serverDetailsNotFound": "Server not found.",
+  "serverDetailsEndpointLabel": "Endpoint",
+  "serverDetailsAuthLabel": "Authentication",
+  "serverDetailsGroupLabel": "Group",
+  "serverDetailsTagsLabel": "Tags",
+  "serverDetailsTrustedHostTitle": "Trusted Host Fingerprint",
+  "serverDetailsNoTrustedHost": "No fingerprint trusted yet. Test or connect to verify the host key.",
+  "serverDetailsRevokeTrustAction": "Revoke Trust",
+  "serverDetailsRevokeTrustConfirmTitle": "Revoke trusted host key?",
+  "serverDetailsRevokeTrustConfirmBody": "The next connection will require verifying the server fingerprint again.",
+  "serverDetailsProjectsTitle": "Projects",
+  "serverDetailsProjectsPlaceholder": "No projects yet. Project management arrives in Stage 4.",
+  "serverDeleteConfirmTitle": "Delete server?",
+  "serverDeleteConfirmBody": "This removes \"{name}\" and any saved password for it. Shared SSH keys are kept.",
+  "@serverDeleteConfirmBody": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "groupsTagsSheetTitle": "Manage Groups & Tags",
+  "groupsSectionTitle": "Server Groups",
+  "tagsSectionTitle": "Server Tags",
+  "groupNameHint": "New group name",
+  "tagNameHint": "New tag name",
+  "groupDeleteConfirmNote": "Deleting a group keeps its servers ungrouped.",
+  "hostTrustFirstTitle": "Verify SSH Host Key",
+  "hostTrustFirstBadge": "First connection",
+  "hostTrustFirstDescription": "Verify this fingerprint with your server administrator before trusting it.",
+  "hostTrustChangedTitle": "Host Fingerprint Changed!",
+  "hostTrustChangedBadge": "Connection blocked",
+  "hostTrustChangedDescription": "The server presented a different host key than the one previously trusted. This may indicate a man-in-the-middle attack or a rebuilt server.",
+  "hostTrustEndpointLabel": "Host & key type",
+  "hostTrustFingerprintLabel": "SHA-256 fingerprint",
+  "hostTrustPreviousFingerprintLabel": "Previously trusted fingerprint",
+  "hostTrustNewFingerprintLabel": "New presented fingerprint",
+  "hostTrustAcceptAction": "Trust & Continue",
+  "hostTrustReplaceAction": "Replace Trust",
+  "sshKeysTitle": "SSH Key Library",
+  "sshKeysImportAction": "Import Key",
+  "sshKeysEmptyTitle": "No SSH keys imported",
+  "sshKeysEmptyDescription": "Import a private key file to create a secure internal copy without modifying the original file.",
+  "sshKeysPassphraseSaved": "Passphrase saved",
+  "sshKeysPassphrasePrompt": "Prompt on connect",
+  "sshKeysPassphraseNone": "No passphrase",
+  "sshKeysReplaceAction": "Replace",
+  "sshKeysImportDialogTitle": "Import Private Key",
+  "sshKeysReplaceDialogTitle": "Replace Private Key",
+  "sshKeysNameLabel": "Key name",
+  "sshKeysPassphraseLabel": "Key passphrase",
+  "sshKeysSavePassphraseLabel": "Save passphrase securely on this device",
+  "sshKeysPassphrasePromptTitle": "Enter Key Passphrase",
+  "sshKeysPassphrasePromptDescription": "This private key is encrypted. Enter its passphrase to continue.",
+  "sshKeysInvalidKeyError": "Could not import key. Ensure it is a valid OpenSSH, RSA, or ECDSA private key.",
+  "sshKeysDeleteConfirmTitle": "Delete SSH key?",
+  "sshKeysDeleteUnusedBody": "Remove \"{name}\" and its encrypted key copy permanently?",
+  "@sshKeysDeleteUnusedBody": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "sshKeysDeleteInUseBody": "\"{name}\" is currently referenced by:",
+  "@sshKeysDeleteInUseBody": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "sshKeysUsageServerLabel": "Server",
+  "sshKeysUsageProjectLabel": "Project",
+  "sshConfigImportTitle": "Import SSH Config",
+  "sshConfigPickFileAction": "Choose File",
+  "sshConfigEmptyTitle": "Select an OpenSSH config file",
+  "sshConfigEmptyDescription": "Supported fields: Host, HostName, Port, User, and IdentityFile. Unsupported directives such as ProxyJump are reported explicitly.",
+  "sshConfigNoEntries": "No importable host entries were found in this file.",
+  "sshConfigWarningsTitle": "Import warnings",
+  "sshConfigProxyJumpWarning": "ProxyJump is not supported. SSH Manager requires direct device-to-server reachability.",
+  "sshConfigIncludeWarning": "Include directives are not expanded automatically on Android.",
+  "sshConfigWildcardWarning": "Wildcard Host entry skipped: {detail}",
+  "@sshConfigWildcardWarning": {
+    "placeholders": {
+      "detail": {
+        "type": "String"
+      }
+    }
+  },
+  "sshConfigInvalidPortWarning": "Invalid Port value ignored: {detail}",
+  "@sshConfigInvalidPortWarning": {
+    "placeholders": {
+      "detail": {
+        "type": "String"
+      }
+    }
+  },
+  "sshConfigUnsupportedDirectiveWarning": "Unsupported directive ignored: {directive}",
+  "@sshConfigUnsupportedDirectiveWarning": {
+    "placeholders": {
+      "directive": {
+        "type": "String"
+      }
+    }
+  },
+  "sshConfigIdentityHintLabel": "IdentityFile",
+  "sshConfigImportKeyFileAction": "Import Key File",
+  "sshConfigKeyLinkedLabel": "Key linked",
+  "sshConfigSaveSelectedAction": "Save Selected ({count})",
+  "@sshConfigSaveSelectedAction": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "sshConfigSavedMessage": "Saved {count} server(s).",
+  "@sshConfigSavedMessage": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "sshConfigValidationError": "Check selected entries: name, host, valid port, username, and SSH key are required."
 }

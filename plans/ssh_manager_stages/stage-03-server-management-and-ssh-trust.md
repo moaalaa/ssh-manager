@@ -1,7 +1,7 @@
 # Stage 3 — Server Management & SSH Trust
 
-- **Status:** Pending
-- **User Accepted:** No
+- **Status:** Accepted
+- **User Accepted:** Yes
 
 ## Objective
 

@@ -5,6 +5,10 @@ import 'package:material_ui/material_ui.dart';
 import '../../features/app_lock/presentation/app_lock_providers.dart';
 import '../../features/app_lock/presentation/app_lock_screen.dart';
 import '../../features/app_lock/presentation/app_lock_setup_screen.dart';
+import '../../features/servers/presentation/server_details_screen.dart';
+import '../../features/servers/presentation/server_form_screen.dart';
+import '../../features/servers/presentation/ssh_config_import_screen.dart';
+import '../../features/ssh_keys/presentation/ssh_key_library_screen.dart';
 import '../shell/app_shell_scaffold.dart';
 import '../shell/route_error_screen.dart';
 import '../shell/servers_shell_view.dart';
@@ -74,6 +78,34 @@ GoRouter createAppRouter({
         path: AppRoutes.lock,
         parentNavigatorKey: rootNavigatorKey,
         builder: (context, state) => const _AppLockGateRoute(),
+      ),
+      // Static Stage 3 routes MUST appear before parameterized `/servers/:serverId`.
+      GoRoute(
+        path: AppRoutes.serverNew,
+        parentNavigatorKey: rootNavigatorKey,
+        builder: (context, state) => const ServerFormScreen(),
+      ),
+      GoRoute(
+        path: AppRoutes.serverImportConfig,
+        parentNavigatorKey: rootNavigatorKey,
+        builder: (context, state) => const SshConfigImportScreen(),
+      ),
+      GoRoute(
+        path: AppRoutes.sshKeys,
+        parentNavigatorKey: rootNavigatorKey,
+        builder: (context, state) => const SshKeyLibraryScreen(),
+      ),
+      GoRoute(
+        path: AppRoutes.serverEdit,
+        parentNavigatorKey: rootNavigatorKey,
+        builder: (context, state) =>
+            ServerFormScreen(serverId: state.pathParameters['serverId']),
+      ),
+      GoRoute(
+        path: AppRoutes.serverDetails,
+        parentNavigatorKey: rootNavigatorKey,
+        builder: (context, state) =>
+            ServerDetailsScreen(serverId: state.pathParameters['serverId']!),
       ),
       StatefulShellRoute.indexedStack(
         builder: (context, state, navigationShell) {

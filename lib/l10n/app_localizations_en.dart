@@ -223,4 +223,474 @@ class AppLocalizationsEn extends AppLocalizations {
   @override
   String get settingsAppLockSubtitle =>
       'Control inactivity lock timeout and biometric unlock.';
+
+  @override
+  String get actionCancel => 'Cancel';
+
+  @override
+  String get actionSave => 'Save';
+
+  @override
+  String get actionDelete => 'Delete';
+
+  @override
+  String get actionEdit => 'Edit';
+
+  @override
+  String get actionAdd => 'Add';
+
+  @override
+  String get actionClose => 'Close';
+
+  @override
+  String get actionRetry => 'Retry';
+
+  @override
+  String get actionClearFilters => 'Clear filters';
+
+  @override
+  String get settingsKeysTitle => 'SSH Key Library';
+
+  @override
+  String get settingsKeysSubtitle =>
+      'Import, replace, inspect usage, and securely delete private keys.';
+
+  @override
+  String get settingsKeysAction => 'Manage Keys';
+
+  @override
+  String get serversAddAction => 'Add Server';
+
+  @override
+  String get serversImportConfigAction => 'Import Config';
+
+  @override
+  String get serversManageGroupsTagsAction => 'Groups & Tags';
+
+  @override
+  String get serversSearchHint => 'Search name, host, user, or tag';
+
+  @override
+  String get serversEmptyTitleV2 => 'No servers yet';
+
+  @override
+  String get serversEmptyDescriptionV2 =>
+      'Add a direct SSH server or import an OpenSSH config file to get started.';
+
+  @override
+  String get serversFilteredEmptyTitle => 'No matching servers';
+
+  @override
+  String get serversFilteredEmptyDescription =>
+      'Adjust your search or clear active group and tag filters.';
+
+  @override
+  String get serverStatusDisconnected => 'Disconnected';
+
+  @override
+  String get serverStatusConnecting => 'Connecting';
+
+  @override
+  String get serverStatusConnected => 'Connected';
+
+  @override
+  String get serverStatusReconnecting => 'Reconnecting';
+
+  @override
+  String get serverStatusFailed => 'Failed';
+
+  @override
+  String projectCount(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count projects',
+      one: '1 project',
+      zero: '0 projects',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get serverFormAddTitle => 'Add Server';
+
+  @override
+  String get serverFormEditTitle => 'Edit Server';
+
+  @override
+  String get serverFieldNameLabel => 'Server name';
+
+  @override
+  String get serverFieldHostLabel => 'Host or IP address';
+
+  @override
+  String get serverFieldPortLabel => 'Port';
+
+  @override
+  String get serverFieldUsernameLabel => 'Username';
+
+  @override
+  String get serverFieldAuthMethodLabel => 'Authentication method';
+
+  @override
+  String get authMethodPassword => 'Password';
+
+  @override
+  String get authMethodPrivateKey => 'Private key';
+
+  @override
+  String get serverFieldPasswordLabel => 'SSH password';
+
+  @override
+  String get serverFieldPasswordSavedHint =>
+      'A password is already saved. Leave blank to keep it.';
+
+  @override
+  String get serverFieldKeyLabel => 'SSH private key';
+
+  @override
+  String get serverFieldKeyNoneOption => 'Select a key from the library';
+
+  @override
+  String get serverFieldNoKeysHint => 'No SSH keys imported yet.';
+
+  @override
+  String get serverFieldGroupLabel => 'Group (optional)';
+
+  @override
+  String get serverFieldNoGroupOption => 'No group';
+
+  @override
+  String get serverFieldTagsLabel => 'Tags';
+
+  @override
+  String get serverFieldNoTagsHint => 'No tags created yet.';
+
+  @override
+  String get serverTestConnectionAction => 'Test Connection';
+
+  @override
+  String get serverTestingConnection => 'Testing direct SSH connection...';
+
+  @override
+  String get serverTestSucceeded => 'Connection and authentication succeeded.';
+
+  @override
+  String get serverTestFailedPrefix => 'Connection test failed';
+
+  @override
+  String get serverTestFailedAuth =>
+      'Authentication was rejected by the server.';
+
+  @override
+  String get serverTestFailedPassphrase =>
+      'A passphrase is required to unlock the selected key.';
+
+  @override
+  String get serverTestFailedInvalidKey =>
+      'The selected private key could not be read.';
+
+  @override
+  String get serverTestFailedRefused => 'Connection was refused by the server.';
+
+  @override
+  String get serverTestFailedUnreachable =>
+      'Host could not be reached from this device.';
+
+  @override
+  String get serverTestFailedTimeout => 'Connection timed out.';
+
+  @override
+  String get serverTestFailedProtocol => 'SSH protocol error occurred.';
+
+  @override
+  String get serverTestFailedUntrusted =>
+      'Connection cancelled because the host key was not trusted.';
+
+  @override
+  String get serverTestFailedChanged =>
+      'Connection blocked because the host fingerprint changed.';
+
+  @override
+  String get serverTestFailedUnknown =>
+      'Unable to complete the connection test.';
+
+  @override
+  String get serverTestUnsavedNote =>
+      'Testing never saves unsaved server details.';
+
+  @override
+  String get serverErrorNameRequired => 'Enter a server name.';
+
+  @override
+  String get serverErrorNameTooLong =>
+      'Server name must be 100 characters or fewer.';
+
+  @override
+  String get serverErrorHostRequired => 'Enter a host or IP address.';
+
+  @override
+  String get serverErrorHostInvalid =>
+      'Host cannot contain spaces or control characters.';
+
+  @override
+  String get serverErrorPortInvalid => 'Enter a port between 1 and 65535.';
+
+  @override
+  String get serverErrorUsernameRequired => 'Enter a username.';
+
+  @override
+  String get serverErrorUsernameInvalid =>
+      'Username cannot contain spaces or control characters.';
+
+  @override
+  String get serverErrorPasswordRequired => 'Enter an SSH password.';
+
+  @override
+  String get serverErrorSshKeyRequired => 'Select an SSH private key.';
+
+  @override
+  String get serverDetailsTitle => 'Server Details';
+
+  @override
+  String get serverDetailsNotFound => 'Server not found.';
+
+  @override
+  String get serverDetailsEndpointLabel => 'Endpoint';
+
+  @override
+  String get serverDetailsAuthLabel => 'Authentication';
+
+  @override
+  String get serverDetailsGroupLabel => 'Group';
+
+  @override
+  String get serverDetailsTagsLabel => 'Tags';
+
+  @override
+  String get serverDetailsTrustedHostTitle => 'Trusted Host Fingerprint';
+
+  @override
+  String get serverDetailsNoTrustedHost =>
+      'No fingerprint trusted yet. Test or connect to verify the host key.';
+
+  @override
+  String get serverDetailsRevokeTrustAction => 'Revoke Trust';
+
+  @override
+  String get serverDetailsRevokeTrustConfirmTitle => 'Revoke trusted host key?';
+
+  @override
+  String get serverDetailsRevokeTrustConfirmBody =>
+      'The next connection will require verifying the server fingerprint again.';
+
+  @override
+  String get serverDetailsProjectsTitle => 'Projects';
+
+  @override
+  String get serverDetailsProjectsPlaceholder =>
+      'No projects yet. Project management arrives in Stage 4.';
+
+  @override
+  String get serverDeleteConfirmTitle => 'Delete server?';
+
+  @override
+  String serverDeleteConfirmBody(String name) {
+    return 'This removes \"$name\" and any saved password for it. Shared SSH keys are kept.';
+  }
+
+  @override
+  String get groupsTagsSheetTitle => 'Manage Groups & Tags';
+
+  @override
+  String get groupsSectionTitle => 'Server Groups';
+
+  @override
+  String get tagsSectionTitle => 'Server Tags';
+
+  @override
+  String get groupNameHint => 'New group name';
+
+  @override
+  String get tagNameHint => 'New tag name';
+
+  @override
+  String get groupDeleteConfirmNote =>
+      'Deleting a group keeps its servers ungrouped.';
+
+  @override
+  String get hostTrustFirstTitle => 'Verify SSH Host Key';
+
+  @override
+  String get hostTrustFirstBadge => 'First connection';
+
+  @override
+  String get hostTrustFirstDescription =>
+      'Verify this fingerprint with your server administrator before trusting it.';
+
+  @override
+  String get hostTrustChangedTitle => 'Host Fingerprint Changed!';
+
+  @override
+  String get hostTrustChangedBadge => 'Connection blocked';
+
+  @override
+  String get hostTrustChangedDescription =>
+      'The server presented a different host key than the one previously trusted. This may indicate a man-in-the-middle attack or a rebuilt server.';
+
+  @override
+  String get hostTrustEndpointLabel => 'Host & key type';
+
+  @override
+  String get hostTrustFingerprintLabel => 'SHA-256 fingerprint';
+
+  @override
+  String get hostTrustPreviousFingerprintLabel =>
+      'Previously trusted fingerprint';
+
+  @override
+  String get hostTrustNewFingerprintLabel => 'New presented fingerprint';
+
+  @override
+  String get hostTrustAcceptAction => 'Trust & Continue';
+
+  @override
+  String get hostTrustReplaceAction => 'Replace Trust';
+
+  @override
+  String get sshKeysTitle => 'SSH Key Library';
+
+  @override
+  String get sshKeysImportAction => 'Import Key';
+
+  @override
+  String get sshKeysEmptyTitle => 'No SSH keys imported';
+
+  @override
+  String get sshKeysEmptyDescription =>
+      'Import a private key file to create a secure internal copy without modifying the original file.';
+
+  @override
+  String get sshKeysPassphraseSaved => 'Passphrase saved';
+
+  @override
+  String get sshKeysPassphrasePrompt => 'Prompt on connect';
+
+  @override
+  String get sshKeysPassphraseNone => 'No passphrase';
+
+  @override
+  String get sshKeysReplaceAction => 'Replace';
+
+  @override
+  String get sshKeysImportDialogTitle => 'Import Private Key';
+
+  @override
+  String get sshKeysReplaceDialogTitle => 'Replace Private Key';
+
+  @override
+  String get sshKeysNameLabel => 'Key name';
+
+  @override
+  String get sshKeysPassphraseLabel => 'Key passphrase';
+
+  @override
+  String get sshKeysSavePassphraseLabel =>
+      'Save passphrase securely on this device';
+
+  @override
+  String get sshKeysPassphrasePromptTitle => 'Enter Key Passphrase';
+
+  @override
+  String get sshKeysPassphrasePromptDescription =>
+      'This private key is encrypted. Enter its passphrase to continue.';
+
+  @override
+  String get sshKeysInvalidKeyError =>
+      'Could not import key. Ensure it is a valid OpenSSH, RSA, or ECDSA private key.';
+
+  @override
+  String get sshKeysDeleteConfirmTitle => 'Delete SSH key?';
+
+  @override
+  String sshKeysDeleteUnusedBody(String name) {
+    return 'Remove \"$name\" and its encrypted key copy permanently?';
+  }
+
+  @override
+  String sshKeysDeleteInUseBody(String name) {
+    return '\"$name\" is currently referenced by:';
+  }
+
+  @override
+  String get sshKeysUsageServerLabel => 'Server';
+
+  @override
+  String get sshKeysUsageProjectLabel => 'Project';
+
+  @override
+  String get sshConfigImportTitle => 'Import SSH Config';
+
+  @override
+  String get sshConfigPickFileAction => 'Choose File';
+
+  @override
+  String get sshConfigEmptyTitle => 'Select an OpenSSH config file';
+
+  @override
+  String get sshConfigEmptyDescription =>
+      'Supported fields: Host, HostName, Port, User, and IdentityFile. Unsupported directives such as ProxyJump are reported explicitly.';
+
+  @override
+  String get sshConfigNoEntries =>
+      'No importable host entries were found in this file.';
+
+  @override
+  String get sshConfigWarningsTitle => 'Import warnings';
+
+  @override
+  String get sshConfigProxyJumpWarning =>
+      'ProxyJump is not supported. SSH Manager requires direct device-to-server reachability.';
+
+  @override
+  String get sshConfigIncludeWarning =>
+      'Include directives are not expanded automatically on Android.';
+
+  @override
+  String sshConfigWildcardWarning(String detail) {
+    return 'Wildcard Host entry skipped: $detail';
+  }
+
+  @override
+  String sshConfigInvalidPortWarning(String detail) {
+    return 'Invalid Port value ignored: $detail';
+  }
+
+  @override
+  String sshConfigUnsupportedDirectiveWarning(String directive) {
+    return 'Unsupported directive ignored: $directive';
+  }
+
+  @override
+  String get sshConfigIdentityHintLabel => 'IdentityFile';
+
+  @override
+  String get sshConfigImportKeyFileAction => 'Import Key File';
+
+  @override
+  String get sshConfigKeyLinkedLabel => 'Key linked';
+
+  @override
+  String sshConfigSaveSelectedAction(int count) {
+    return 'Save Selected ($count)';
+  }
+
+  @override
+  String sshConfigSavedMessage(int count) {
+    return 'Saved $count server(s).';
+  }
+
+  @override
+  String get sshConfigValidationError =>
+      'Check selected entries: name, host, valid port, username, and SSH key are required.';
 }

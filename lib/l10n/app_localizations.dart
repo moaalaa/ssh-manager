@@ -478,6 +478,834 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Control inactivity lock timeout and biometric unlock.'**
   String get settingsAppLockSubtitle;
+
+  /// No description provided for @actionCancel.
+  ///
+  /// In en, this message translates to:
+  /// **'Cancel'**
+  String get actionCancel;
+
+  /// No description provided for @actionSave.
+  ///
+  /// In en, this message translates to:
+  /// **'Save'**
+  String get actionSave;
+
+  /// No description provided for @actionDelete.
+  ///
+  /// In en, this message translates to:
+  /// **'Delete'**
+  String get actionDelete;
+
+  /// No description provided for @actionEdit.
+  ///
+  /// In en, this message translates to:
+  /// **'Edit'**
+  String get actionEdit;
+
+  /// No description provided for @actionAdd.
+  ///
+  /// In en, this message translates to:
+  /// **'Add'**
+  String get actionAdd;
+
+  /// No description provided for @actionClose.
+  ///
+  /// In en, this message translates to:
+  /// **'Close'**
+  String get actionClose;
+
+  /// No description provided for @actionRetry.
+  ///
+  /// In en, this message translates to:
+  /// **'Retry'**
+  String get actionRetry;
+
+  /// No description provided for @actionClearFilters.
+  ///
+  /// In en, this message translates to:
+  /// **'Clear filters'**
+  String get actionClearFilters;
+
+  /// No description provided for @settingsKeysTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'SSH Key Library'**
+  String get settingsKeysTitle;
+
+  /// No description provided for @settingsKeysSubtitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Import, replace, inspect usage, and securely delete private keys.'**
+  String get settingsKeysSubtitle;
+
+  /// No description provided for @settingsKeysAction.
+  ///
+  /// In en, this message translates to:
+  /// **'Manage Keys'**
+  String get settingsKeysAction;
+
+  /// No description provided for @serversAddAction.
+  ///
+  /// In en, this message translates to:
+  /// **'Add Server'**
+  String get serversAddAction;
+
+  /// No description provided for @serversImportConfigAction.
+  ///
+  /// In en, this message translates to:
+  /// **'Import Config'**
+  String get serversImportConfigAction;
+
+  /// No description provided for @serversManageGroupsTagsAction.
+  ///
+  /// In en, this message translates to:
+  /// **'Groups & Tags'**
+  String get serversManageGroupsTagsAction;
+
+  /// No description provided for @serversSearchHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Search name, host, user, or tag'**
+  String get serversSearchHint;
+
+  /// No description provided for @serversEmptyTitleV2.
+  ///
+  /// In en, this message translates to:
+  /// **'No servers yet'**
+  String get serversEmptyTitleV2;
+
+  /// No description provided for @serversEmptyDescriptionV2.
+  ///
+  /// In en, this message translates to:
+  /// **'Add a direct SSH server or import an OpenSSH config file to get started.'**
+  String get serversEmptyDescriptionV2;
+
+  /// No description provided for @serversFilteredEmptyTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'No matching servers'**
+  String get serversFilteredEmptyTitle;
+
+  /// No description provided for @serversFilteredEmptyDescription.
+  ///
+  /// In en, this message translates to:
+  /// **'Adjust your search or clear active group and tag filters.'**
+  String get serversFilteredEmptyDescription;
+
+  /// No description provided for @serverStatusDisconnected.
+  ///
+  /// In en, this message translates to:
+  /// **'Disconnected'**
+  String get serverStatusDisconnected;
+
+  /// No description provided for @serverStatusConnecting.
+  ///
+  /// In en, this message translates to:
+  /// **'Connecting'**
+  String get serverStatusConnecting;
+
+  /// No description provided for @serverStatusConnected.
+  ///
+  /// In en, this message translates to:
+  /// **'Connected'**
+  String get serverStatusConnected;
+
+  /// No description provided for @serverStatusReconnecting.
+  ///
+  /// In en, this message translates to:
+  /// **'Reconnecting'**
+  String get serverStatusReconnecting;
+
+  /// No description provided for @serverStatusFailed.
+  ///
+  /// In en, this message translates to:
+  /// **'Failed'**
+  String get serverStatusFailed;
+
+  /// Pluralized count of projects associated with a server
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =0{0 projects} =1{1 project} other{{count} projects}}'**
+  String projectCount(int count);
+
+  /// No description provided for @serverFormAddTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Add Server'**
+  String get serverFormAddTitle;
+
+  /// No description provided for @serverFormEditTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Edit Server'**
+  String get serverFormEditTitle;
+
+  /// No description provided for @serverFieldNameLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Server name'**
+  String get serverFieldNameLabel;
+
+  /// No description provided for @serverFieldHostLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Host or IP address'**
+  String get serverFieldHostLabel;
+
+  /// No description provided for @serverFieldPortLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Port'**
+  String get serverFieldPortLabel;
+
+  /// No description provided for @serverFieldUsernameLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Username'**
+  String get serverFieldUsernameLabel;
+
+  /// No description provided for @serverFieldAuthMethodLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Authentication method'**
+  String get serverFieldAuthMethodLabel;
+
+  /// No description provided for @authMethodPassword.
+  ///
+  /// In en, this message translates to:
+  /// **'Password'**
+  String get authMethodPassword;
+
+  /// No description provided for @authMethodPrivateKey.
+  ///
+  /// In en, this message translates to:
+  /// **'Private key'**
+  String get authMethodPrivateKey;
+
+  /// No description provided for @serverFieldPasswordLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'SSH password'**
+  String get serverFieldPasswordLabel;
+
+  /// No description provided for @serverFieldPasswordSavedHint.
+  ///
+  /// In en, this message translates to:
+  /// **'A password is already saved. Leave blank to keep it.'**
+  String get serverFieldPasswordSavedHint;
+
+  /// No description provided for @serverFieldKeyLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'SSH private key'**
+  String get serverFieldKeyLabel;
+
+  /// No description provided for @serverFieldKeyNoneOption.
+  ///
+  /// In en, this message translates to:
+  /// **'Select a key from the library'**
+  String get serverFieldKeyNoneOption;
+
+  /// No description provided for @serverFieldNoKeysHint.
+  ///
+  /// In en, this message translates to:
+  /// **'No SSH keys imported yet.'**
+  String get serverFieldNoKeysHint;
+
+  /// No description provided for @serverFieldGroupLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Group (optional)'**
+  String get serverFieldGroupLabel;
+
+  /// No description provided for @serverFieldNoGroupOption.
+  ///
+  /// In en, this message translates to:
+  /// **'No group'**
+  String get serverFieldNoGroupOption;
+
+  /// No description provided for @serverFieldTagsLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Tags'**
+  String get serverFieldTagsLabel;
+
+  /// No description provided for @serverFieldNoTagsHint.
+  ///
+  /// In en, this message translates to:
+  /// **'No tags created yet.'**
+  String get serverFieldNoTagsHint;
+
+  /// No description provided for @serverTestConnectionAction.
+  ///
+  /// In en, this message translates to:
+  /// **'Test Connection'**
+  String get serverTestConnectionAction;
+
+  /// No description provided for @serverTestingConnection.
+  ///
+  /// In en, this message translates to:
+  /// **'Testing direct SSH connection...'**
+  String get serverTestingConnection;
+
+  /// No description provided for @serverTestSucceeded.
+  ///
+  /// In en, this message translates to:
+  /// **'Connection and authentication succeeded.'**
+  String get serverTestSucceeded;
+
+  /// No description provided for @serverTestFailedPrefix.
+  ///
+  /// In en, this message translates to:
+  /// **'Connection test failed'**
+  String get serverTestFailedPrefix;
+
+  /// No description provided for @serverTestFailedAuth.
+  ///
+  /// In en, this message translates to:
+  /// **'Authentication was rejected by the server.'**
+  String get serverTestFailedAuth;
+
+  /// No description provided for @serverTestFailedPassphrase.
+  ///
+  /// In en, this message translates to:
+  /// **'A passphrase is required to unlock the selected key.'**
+  String get serverTestFailedPassphrase;
+
+  /// No description provided for @serverTestFailedInvalidKey.
+  ///
+  /// In en, this message translates to:
+  /// **'The selected private key could not be read.'**
+  String get serverTestFailedInvalidKey;
+
+  /// No description provided for @serverTestFailedRefused.
+  ///
+  /// In en, this message translates to:
+  /// **'Connection was refused by the server.'**
+  String get serverTestFailedRefused;
+
+  /// No description provided for @serverTestFailedUnreachable.
+  ///
+  /// In en, this message translates to:
+  /// **'Host could not be reached from this device.'**
+  String get serverTestFailedUnreachable;
+
+  /// No description provided for @serverTestFailedTimeout.
+  ///
+  /// In en, this message translates to:
+  /// **'Connection timed out.'**
+  String get serverTestFailedTimeout;
+
+  /// No description provided for @serverTestFailedProtocol.
+  ///
+  /// In en, this message translates to:
+  /// **'SSH protocol error occurred.'**
+  String get serverTestFailedProtocol;
+
+  /// No description provided for @serverTestFailedUntrusted.
+  ///
+  /// In en, this message translates to:
+  /// **'Connection cancelled because the host key was not trusted.'**
+  String get serverTestFailedUntrusted;
+
+  /// No description provided for @serverTestFailedChanged.
+  ///
+  /// In en, this message translates to:
+  /// **'Connection blocked because the host fingerprint changed.'**
+  String get serverTestFailedChanged;
+
+  /// No description provided for @serverTestFailedUnknown.
+  ///
+  /// In en, this message translates to:
+  /// **'Unable to complete the connection test.'**
+  String get serverTestFailedUnknown;
+
+  /// No description provided for @serverTestUnsavedNote.
+  ///
+  /// In en, this message translates to:
+  /// **'Testing never saves unsaved server details.'**
+  String get serverTestUnsavedNote;
+
+  /// No description provided for @serverErrorNameRequired.
+  ///
+  /// In en, this message translates to:
+  /// **'Enter a server name.'**
+  String get serverErrorNameRequired;
+
+  /// No description provided for @serverErrorNameTooLong.
+  ///
+  /// In en, this message translates to:
+  /// **'Server name must be 100 characters or fewer.'**
+  String get serverErrorNameTooLong;
+
+  /// No description provided for @serverErrorHostRequired.
+  ///
+  /// In en, this message translates to:
+  /// **'Enter a host or IP address.'**
+  String get serverErrorHostRequired;
+
+  /// No description provided for @serverErrorHostInvalid.
+  ///
+  /// In en, this message translates to:
+  /// **'Host cannot contain spaces or control characters.'**
+  String get serverErrorHostInvalid;
+
+  /// No description provided for @serverErrorPortInvalid.
+  ///
+  /// In en, this message translates to:
+  /// **'Enter a port between 1 and 65535.'**
+  String get serverErrorPortInvalid;
+
+  /// No description provided for @serverErrorUsernameRequired.
+  ///
+  /// In en, this message translates to:
+  /// **'Enter a username.'**
+  String get serverErrorUsernameRequired;
+
+  /// No description provided for @serverErrorUsernameInvalid.
+  ///
+  /// In en, this message translates to:
+  /// **'Username cannot contain spaces or control characters.'**
+  String get serverErrorUsernameInvalid;
+
+  /// No description provided for @serverErrorPasswordRequired.
+  ///
+  /// In en, this message translates to:
+  /// **'Enter an SSH password.'**
+  String get serverErrorPasswordRequired;
+
+  /// No description provided for @serverErrorSshKeyRequired.
+  ///
+  /// In en, this message translates to:
+  /// **'Select an SSH private key.'**
+  String get serverErrorSshKeyRequired;
+
+  /// No description provided for @serverDetailsTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Server Details'**
+  String get serverDetailsTitle;
+
+  /// No description provided for @serverDetailsNotFound.
+  ///
+  /// In en, this message translates to:
+  /// **'Server not found.'**
+  String get serverDetailsNotFound;
+
+  /// No description provided for @serverDetailsEndpointLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Endpoint'**
+  String get serverDetailsEndpointLabel;
+
+  /// No description provided for @serverDetailsAuthLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Authentication'**
+  String get serverDetailsAuthLabel;
+
+  /// No description provided for @serverDetailsGroupLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Group'**
+  String get serverDetailsGroupLabel;
+
+  /// No description provided for @serverDetailsTagsLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Tags'**
+  String get serverDetailsTagsLabel;
+
+  /// No description provided for @serverDetailsTrustedHostTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Trusted Host Fingerprint'**
+  String get serverDetailsTrustedHostTitle;
+
+  /// No description provided for @serverDetailsNoTrustedHost.
+  ///
+  /// In en, this message translates to:
+  /// **'No fingerprint trusted yet. Test or connect to verify the host key.'**
+  String get serverDetailsNoTrustedHost;
+
+  /// No description provided for @serverDetailsRevokeTrustAction.
+  ///
+  /// In en, this message translates to:
+  /// **'Revoke Trust'**
+  String get serverDetailsRevokeTrustAction;
+
+  /// No description provided for @serverDetailsRevokeTrustConfirmTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Revoke trusted host key?'**
+  String get serverDetailsRevokeTrustConfirmTitle;
+
+  /// No description provided for @serverDetailsRevokeTrustConfirmBody.
+  ///
+  /// In en, this message translates to:
+  /// **'The next connection will require verifying the server fingerprint again.'**
+  String get serverDetailsRevokeTrustConfirmBody;
+
+  /// No description provided for @serverDetailsProjectsTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Projects'**
+  String get serverDetailsProjectsTitle;
+
+  /// No description provided for @serverDetailsProjectsPlaceholder.
+  ///
+  /// In en, this message translates to:
+  /// **'No projects yet. Project management arrives in Stage 4.'**
+  String get serverDetailsProjectsPlaceholder;
+
+  /// No description provided for @serverDeleteConfirmTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Delete server?'**
+  String get serverDeleteConfirmTitle;
+
+  /// No description provided for @serverDeleteConfirmBody.
+  ///
+  /// In en, this message translates to:
+  /// **'This removes \"{name}\" and any saved password for it. Shared SSH keys are kept.'**
+  String serverDeleteConfirmBody(String name);
+
+  /// No description provided for @groupsTagsSheetTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Manage Groups & Tags'**
+  String get groupsTagsSheetTitle;
+
+  /// No description provided for @groupsSectionTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Server Groups'**
+  String get groupsSectionTitle;
+
+  /// No description provided for @tagsSectionTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Server Tags'**
+  String get tagsSectionTitle;
+
+  /// No description provided for @groupNameHint.
+  ///
+  /// In en, this message translates to:
+  /// **'New group name'**
+  String get groupNameHint;
+
+  /// No description provided for @tagNameHint.
+  ///
+  /// In en, this message translates to:
+  /// **'New tag name'**
+  String get tagNameHint;
+
+  /// No description provided for @groupDeleteConfirmNote.
+  ///
+  /// In en, this message translates to:
+  /// **'Deleting a group keeps its servers ungrouped.'**
+  String get groupDeleteConfirmNote;
+
+  /// No description provided for @hostTrustFirstTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Verify SSH Host Key'**
+  String get hostTrustFirstTitle;
+
+  /// No description provided for @hostTrustFirstBadge.
+  ///
+  /// In en, this message translates to:
+  /// **'First connection'**
+  String get hostTrustFirstBadge;
+
+  /// No description provided for @hostTrustFirstDescription.
+  ///
+  /// In en, this message translates to:
+  /// **'Verify this fingerprint with your server administrator before trusting it.'**
+  String get hostTrustFirstDescription;
+
+  /// No description provided for @hostTrustChangedTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Host Fingerprint Changed!'**
+  String get hostTrustChangedTitle;
+
+  /// No description provided for @hostTrustChangedBadge.
+  ///
+  /// In en, this message translates to:
+  /// **'Connection blocked'**
+  String get hostTrustChangedBadge;
+
+  /// No description provided for @hostTrustChangedDescription.
+  ///
+  /// In en, this message translates to:
+  /// **'The server presented a different host key than the one previously trusted. This may indicate a man-in-the-middle attack or a rebuilt server.'**
+  String get hostTrustChangedDescription;
+
+  /// No description provided for @hostTrustEndpointLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Host & key type'**
+  String get hostTrustEndpointLabel;
+
+  /// No description provided for @hostTrustFingerprintLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'SHA-256 fingerprint'**
+  String get hostTrustFingerprintLabel;
+
+  /// No description provided for @hostTrustPreviousFingerprintLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Previously trusted fingerprint'**
+  String get hostTrustPreviousFingerprintLabel;
+
+  /// No description provided for @hostTrustNewFingerprintLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'New presented fingerprint'**
+  String get hostTrustNewFingerprintLabel;
+
+  /// No description provided for @hostTrustAcceptAction.
+  ///
+  /// In en, this message translates to:
+  /// **'Trust & Continue'**
+  String get hostTrustAcceptAction;
+
+  /// No description provided for @hostTrustReplaceAction.
+  ///
+  /// In en, this message translates to:
+  /// **'Replace Trust'**
+  String get hostTrustReplaceAction;
+
+  /// No description provided for @sshKeysTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'SSH Key Library'**
+  String get sshKeysTitle;
+
+  /// No description provided for @sshKeysImportAction.
+  ///
+  /// In en, this message translates to:
+  /// **'Import Key'**
+  String get sshKeysImportAction;
+
+  /// No description provided for @sshKeysEmptyTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'No SSH keys imported'**
+  String get sshKeysEmptyTitle;
+
+  /// No description provided for @sshKeysEmptyDescription.
+  ///
+  /// In en, this message translates to:
+  /// **'Import a private key file to create a secure internal copy without modifying the original file.'**
+  String get sshKeysEmptyDescription;
+
+  /// No description provided for @sshKeysPassphraseSaved.
+  ///
+  /// In en, this message translates to:
+  /// **'Passphrase saved'**
+  String get sshKeysPassphraseSaved;
+
+  /// No description provided for @sshKeysPassphrasePrompt.
+  ///
+  /// In en, this message translates to:
+  /// **'Prompt on connect'**
+  String get sshKeysPassphrasePrompt;
+
+  /// No description provided for @sshKeysPassphraseNone.
+  ///
+  /// In en, this message translates to:
+  /// **'No passphrase'**
+  String get sshKeysPassphraseNone;
+
+  /// No description provided for @sshKeysReplaceAction.
+  ///
+  /// In en, this message translates to:
+  /// **'Replace'**
+  String get sshKeysReplaceAction;
+
+  /// No description provided for @sshKeysImportDialogTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Import Private Key'**
+  String get sshKeysImportDialogTitle;
+
+  /// No description provided for @sshKeysReplaceDialogTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Replace Private Key'**
+  String get sshKeysReplaceDialogTitle;
+
+  /// No description provided for @sshKeysNameLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Key name'**
+  String get sshKeysNameLabel;
+
+  /// No description provided for @sshKeysPassphraseLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Key passphrase'**
+  String get sshKeysPassphraseLabel;
+
+  /// No description provided for @sshKeysSavePassphraseLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Save passphrase securely on this device'**
+  String get sshKeysSavePassphraseLabel;
+
+  /// No description provided for @sshKeysPassphrasePromptTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Enter Key Passphrase'**
+  String get sshKeysPassphrasePromptTitle;
+
+  /// No description provided for @sshKeysPassphrasePromptDescription.
+  ///
+  /// In en, this message translates to:
+  /// **'This private key is encrypted. Enter its passphrase to continue.'**
+  String get sshKeysPassphrasePromptDescription;
+
+  /// No description provided for @sshKeysInvalidKeyError.
+  ///
+  /// In en, this message translates to:
+  /// **'Could not import key. Ensure it is a valid OpenSSH, RSA, or ECDSA private key.'**
+  String get sshKeysInvalidKeyError;
+
+  /// No description provided for @sshKeysDeleteConfirmTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Delete SSH key?'**
+  String get sshKeysDeleteConfirmTitle;
+
+  /// No description provided for @sshKeysDeleteUnusedBody.
+  ///
+  /// In en, this message translates to:
+  /// **'Remove \"{name}\" and its encrypted key copy permanently?'**
+  String sshKeysDeleteUnusedBody(String name);
+
+  /// No description provided for @sshKeysDeleteInUseBody.
+  ///
+  /// In en, this message translates to:
+  /// **'\"{name}\" is currently referenced by:'**
+  String sshKeysDeleteInUseBody(String name);
+
+  /// No description provided for @sshKeysUsageServerLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Server'**
+  String get sshKeysUsageServerLabel;
+
+  /// No description provided for @sshKeysUsageProjectLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Project'**
+  String get sshKeysUsageProjectLabel;
+
+  /// No description provided for @sshConfigImportTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Import SSH Config'**
+  String get sshConfigImportTitle;
+
+  /// No description provided for @sshConfigPickFileAction.
+  ///
+  /// In en, this message translates to:
+  /// **'Choose File'**
+  String get sshConfigPickFileAction;
+
+  /// No description provided for @sshConfigEmptyTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Select an OpenSSH config file'**
+  String get sshConfigEmptyTitle;
+
+  /// No description provided for @sshConfigEmptyDescription.
+  ///
+  /// In en, this message translates to:
+  /// **'Supported fields: Host, HostName, Port, User, and IdentityFile. Unsupported directives such as ProxyJump are reported explicitly.'**
+  String get sshConfigEmptyDescription;
+
+  /// No description provided for @sshConfigNoEntries.
+  ///
+  /// In en, this message translates to:
+  /// **'No importable host entries were found in this file.'**
+  String get sshConfigNoEntries;
+
+  /// No description provided for @sshConfigWarningsTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Import warnings'**
+  String get sshConfigWarningsTitle;
+
+  /// No description provided for @sshConfigProxyJumpWarning.
+  ///
+  /// In en, this message translates to:
+  /// **'ProxyJump is not supported. SSH Manager requires direct device-to-server reachability.'**
+  String get sshConfigProxyJumpWarning;
+
+  /// No description provided for @sshConfigIncludeWarning.
+  ///
+  /// In en, this message translates to:
+  /// **'Include directives are not expanded automatically on Android.'**
+  String get sshConfigIncludeWarning;
+
+  /// No description provided for @sshConfigWildcardWarning.
+  ///
+  /// In en, this message translates to:
+  /// **'Wildcard Host entry skipped: {detail}'**
+  String sshConfigWildcardWarning(String detail);
+
+  /// No description provided for @sshConfigInvalidPortWarning.
+  ///
+  /// In en, this message translates to:
+  /// **'Invalid Port value ignored: {detail}'**
+  String sshConfigInvalidPortWarning(String detail);
+
+  /// No description provided for @sshConfigUnsupportedDirectiveWarning.
+  ///
+  /// In en, this message translates to:
+  /// **'Unsupported directive ignored: {directive}'**
+  String sshConfigUnsupportedDirectiveWarning(String directive);
+
+  /// No description provided for @sshConfigIdentityHintLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'IdentityFile'**
+  String get sshConfigIdentityHintLabel;
+
+  /// No description provided for @sshConfigImportKeyFileAction.
+  ///
+  /// In en, this message translates to:
+  /// **'Import Key File'**
+  String get sshConfigImportKeyFileAction;
+
+  /// No description provided for @sshConfigKeyLinkedLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Key linked'**
+  String get sshConfigKeyLinkedLabel;
+
+  /// No description provided for @sshConfigSaveSelectedAction.
+  ///
+  /// In en, this message translates to:
+  /// **'Save Selected ({count})'**
+  String sshConfigSaveSelectedAction(int count);
+
+  /// No description provided for @sshConfigSavedMessage.
+  ///
+  /// In en, this message translates to:
+  /// **'Saved {count} server(s).'**
+  String sshConfigSavedMessage(int count);
+
+  /// No description provided for @sshConfigValidationError.
+  ///
+  /// In en, this message translates to:
+  /// **'Check selected entries: name, host, valid port, username, and SSH key are required.'**
+  String get sshConfigValidationError;
 }
 
 class _AppLocalizationsDelegate

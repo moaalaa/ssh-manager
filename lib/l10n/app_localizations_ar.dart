@@ -225,4 +225,472 @@ class AppLocalizationsAr extends AppLocalizations {
   @override
   String get settingsAppLockSubtitle =>
       'تحكم في مهلة القفل التلقائي والمصادقة الحيوية.';
+
+  @override
+  String get actionCancel => 'إلغاء';
+
+  @override
+  String get actionSave => 'حفظ';
+
+  @override
+  String get actionDelete => 'حذف';
+
+  @override
+  String get actionEdit => 'تعديل';
+
+  @override
+  String get actionAdd => 'إضافة';
+
+  @override
+  String get actionClose => 'إغلاق';
+
+  @override
+  String get actionRetry => 'إعادة المحاولة';
+
+  @override
+  String get actionClearFilters => 'مسح التصفية';
+
+  @override
+  String get settingsKeysTitle => 'مكتبة مفاتيح SSH';
+
+  @override
+  String get settingsKeysSubtitle =>
+      'استيراد المفاتيح الخاصة واستبدالها وعرض استخدامها وحذفها بأمان.';
+
+  @override
+  String get settingsKeysAction => 'إدارة المفاتيح';
+
+  @override
+  String get serversAddAction => 'إضافة خادم';
+
+  @override
+  String get serversImportConfigAction => 'استيراد إعدادات';
+
+  @override
+  String get serversManageGroupsTagsAction => 'المجموعات والوسوم';
+
+  @override
+  String get serversSearchHint => 'ابحث بالاسم أو المضيف أو المستخدم أو الوسم';
+
+  @override
+  String get serversEmptyTitleV2 => 'لا توجد خوادم بعد';
+
+  @override
+  String get serversEmptyDescriptionV2 =>
+      'أضف خادم SSH مباشر أو استورد ملف إعدادات OpenSSH للبدء.';
+
+  @override
+  String get serversFilteredEmptyTitle => 'لا توجد خوادم مطابقة';
+
+  @override
+  String get serversFilteredEmptyDescription =>
+      'عدّل البحث أو امسح عوامل تصفية المجموعات والوسوم.';
+
+  @override
+  String get serverStatusDisconnected => 'غير متصل';
+
+  @override
+  String get serverStatusConnecting => 'جارٍ الاتصال';
+
+  @override
+  String get serverStatusConnected => 'متصل';
+
+  @override
+  String get serverStatusReconnecting => 'إعادة الاتصال';
+
+  @override
+  String get serverStatusFailed => 'فشل';
+
+  @override
+  String projectCount(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count مشروع',
+      many: '$count مشروعًا',
+      few: '$count مشاريع',
+      two: 'مشروعان',
+      one: 'مشروع واحد',
+      zero: 'لا توجد مشاريع',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get serverFormAddTitle => 'إضافة خادم';
+
+  @override
+  String get serverFormEditTitle => 'تعديل خادم';
+
+  @override
+  String get serverFieldNameLabel => 'اسم الخادم';
+
+  @override
+  String get serverFieldHostLabel => 'المضيف أو عنوان IP';
+
+  @override
+  String get serverFieldPortLabel => 'المنفذ';
+
+  @override
+  String get serverFieldUsernameLabel => 'اسم المستخدم';
+
+  @override
+  String get serverFieldAuthMethodLabel => 'طريقة المصادقة';
+
+  @override
+  String get authMethodPassword => 'كلمة المرور';
+
+  @override
+  String get authMethodPrivateKey => 'مفتاح خاص';
+
+  @override
+  String get serverFieldPasswordLabel => 'كلمة مرور SSH';
+
+  @override
+  String get serverFieldPasswordSavedHint =>
+      'توجد كلمة مرور محفوظة. اترك الحقل فارغًا للإبقاء عليها.';
+
+  @override
+  String get serverFieldKeyLabel => 'مفتاح SSH الخاص';
+
+  @override
+  String get serverFieldKeyNoneOption => 'اختر مفتاحًا من المكتبة';
+
+  @override
+  String get serverFieldNoKeysHint => 'لم يتم استيراد أي مفاتيح SSH بعد.';
+
+  @override
+  String get serverFieldGroupLabel => 'المجموعة (اختياري)';
+
+  @override
+  String get serverFieldNoGroupOption => 'بدون مجموعة';
+
+  @override
+  String get serverFieldTagsLabel => 'الوسوم';
+
+  @override
+  String get serverFieldNoTagsHint => 'لم يتم إنشاء وسوم بعد.';
+
+  @override
+  String get serverTestConnectionAction => 'اختبار الاتصال';
+
+  @override
+  String get serverTestingConnection => 'جارٍ اختبار اتصال SSH المباشر...';
+
+  @override
+  String get serverTestSucceeded => 'نجح الاتصال والمصادقة.';
+
+  @override
+  String get serverTestFailedPrefix => 'فشل اختبار الاتصال';
+
+  @override
+  String get serverTestFailedAuth => 'رفض الخادم بيانات المصادقة.';
+
+  @override
+  String get serverTestFailedPassphrase =>
+      'مطلوب عبارة مرور لفك تشفير المفتاح المحدد.';
+
+  @override
+  String get serverTestFailedInvalidKey => 'تعذرت قراءة المفتاح الخاص المحدد.';
+
+  @override
+  String get serverTestFailedRefused => 'رفض الخادم الاتصال.';
+
+  @override
+  String get serverTestFailedUnreachable =>
+      'تعذر الوصول إلى المضيف من هذا الجهاز.';
+
+  @override
+  String get serverTestFailedTimeout => 'انتهت مهلة الاتصال.';
+
+  @override
+  String get serverTestFailedProtocol => 'حدث خطأ في بروتوكول SSH.';
+
+  @override
+  String get serverTestFailedUntrusted =>
+      'تم إلغاء الاتصال لأن مفتاح المضيف غير موثوق.';
+
+  @override
+  String get serverTestFailedChanged =>
+      'تم حظر الاتصال لأن بصمة المضيف قد تغيرت.';
+
+  @override
+  String get serverTestFailedUnknown => 'تعذر إكمال اختبار الاتصال.';
+
+  @override
+  String get serverTestUnsavedNote =>
+      'الاختبار لا يحفظ تفاصيل الخادم غير المحفوظة.';
+
+  @override
+  String get serverErrorNameRequired => 'أدخل اسم الخادم.';
+
+  @override
+  String get serverErrorNameTooLong => 'يجب ألا يزيد اسم الخادم عن 100 حرف.';
+
+  @override
+  String get serverErrorHostRequired => 'أدخل المضيف أو عنوان IP.';
+
+  @override
+  String get serverErrorHostInvalid =>
+      'لا يمكن أن يحتوي المضيف على مسافات أو أحرف تحكم.';
+
+  @override
+  String get serverErrorPortInvalid => 'أدخل منفذًا بين 1 و65535.';
+
+  @override
+  String get serverErrorUsernameRequired => 'أدخل اسم المستخدم.';
+
+  @override
+  String get serverErrorUsernameInvalid =>
+      'لا يمكن أن يحتوي اسم المستخدم على مسافات أو أحرف تحكم.';
+
+  @override
+  String get serverErrorPasswordRequired => 'أدخل كلمة مرور SSH.';
+
+  @override
+  String get serverErrorSshKeyRequired => 'اختر مفتاح SSH خاصًا.';
+
+  @override
+  String get serverDetailsTitle => 'تفاصيل الخادم';
+
+  @override
+  String get serverDetailsNotFound => 'الخادم غير موجود.';
+
+  @override
+  String get serverDetailsEndpointLabel => 'نقطة الاتصال';
+
+  @override
+  String get serverDetailsAuthLabel => 'المصادقة';
+
+  @override
+  String get serverDetailsGroupLabel => 'المجموعة';
+
+  @override
+  String get serverDetailsTagsLabel => 'الوسوم';
+
+  @override
+  String get serverDetailsTrustedHostTitle => 'بصمة المضيف الموثوقة';
+
+  @override
+  String get serverDetailsNoTrustedHost =>
+      'لا توجد بصمة موثوقة بعد. اختبر الاتصال للتحقق من مفتاح المضيف.';
+
+  @override
+  String get serverDetailsRevokeTrustAction => 'إلغاء الثقة';
+
+  @override
+  String get serverDetailsRevokeTrustConfirmTitle =>
+      'إلغاء الثقة بمفتاح المضيف؟';
+
+  @override
+  String get serverDetailsRevokeTrustConfirmBody =>
+      'سيتطلب الاتصال القادم التحقق من بصمة الخادم مجددًا.';
+
+  @override
+  String get serverDetailsProjectsTitle => 'المشاريع';
+
+  @override
+  String get serverDetailsProjectsPlaceholder =>
+      'لا توجد مشاريع بعد. ستُضاف إدارة المشاريع في المرحلة الرابعة.';
+
+  @override
+  String get serverDeleteConfirmTitle => 'حذف الخادم؟';
+
+  @override
+  String serverDeleteConfirmBody(String name) {
+    return 'سيؤدي هذا إلى حذف \"$name\" وكلمة المرور المحفوظة له. تبقى مفاتيح SSH المشتركة محفوظة.';
+  }
+
+  @override
+  String get groupsTagsSheetTitle => 'إدارة المجموعات والوسوم';
+
+  @override
+  String get groupsSectionTitle => 'مجموعات الخوادم';
+
+  @override
+  String get tagsSectionTitle => 'وسوم الخوادم';
+
+  @override
+  String get groupNameHint => 'اسم مجموعة جديدة';
+
+  @override
+  String get tagNameHint => 'اسم وسم جديد';
+
+  @override
+  String get groupDeleteConfirmNote => 'حذف المجموعة يبقي خوادمها بدون مجموعة.';
+
+  @override
+  String get hostTrustFirstTitle => 'التحقق من مفتاح مضيف SSH';
+
+  @override
+  String get hostTrustFirstBadge => 'أول اتصال';
+
+  @override
+  String get hostTrustFirstDescription =>
+      'تحقق من هذه البصمة مع مسؤول الخادم قبل الوثوق بها.';
+
+  @override
+  String get hostTrustChangedTitle => 'تغيرت بصمة المضيف!';
+
+  @override
+  String get hostTrustChangedBadge => 'تم حظر الاتصال';
+
+  @override
+  String get hostTrustChangedDescription =>
+      'قدّم الخادم مفتاح مضيف مختلفًا عن المفتاح الموثوق سابقًا. قد يشير ذلك إلى هجوم وسيط أو إعادة بناء الخادم.';
+
+  @override
+  String get hostTrustEndpointLabel => 'المضيف ونوع المفتاح';
+
+  @override
+  String get hostTrustFingerprintLabel => 'بصمة SHA-256';
+
+  @override
+  String get hostTrustPreviousFingerprintLabel => 'البصمة الموثوقة سابقًا';
+
+  @override
+  String get hostTrustNewFingerprintLabel => 'البصمة الجديدة المقدّمة';
+
+  @override
+  String get hostTrustAcceptAction => 'الوثوق والمتابعة';
+
+  @override
+  String get hostTrustReplaceAction => 'استبدال الثقة';
+
+  @override
+  String get sshKeysTitle => 'مكتبة مفاتيح SSH';
+
+  @override
+  String get sshKeysImportAction => 'استيراد مفتاح';
+
+  @override
+  String get sshKeysEmptyTitle => 'لا توجد مفاتيح SSH مستوردة';
+
+  @override
+  String get sshKeysEmptyDescription =>
+      'استورد ملف مفتاح خاص لإنشاء نسخة داخلية آمنة دون تعديل الملف الأصلي.';
+
+  @override
+  String get sshKeysPassphraseSaved => 'عبارة المرور محفوظة';
+
+  @override
+  String get sshKeysPassphrasePrompt => 'تُطلب عند الاتصال';
+
+  @override
+  String get sshKeysPassphraseNone => 'بدون عبارة مرور';
+
+  @override
+  String get sshKeysReplaceAction => 'استبدال';
+
+  @override
+  String get sshKeysImportDialogTitle => 'استيراد مفتاح خاص';
+
+  @override
+  String get sshKeysReplaceDialogTitle => 'استبدال مفتاح خاص';
+
+  @override
+  String get sshKeysNameLabel => 'اسم المفتاح';
+
+  @override
+  String get sshKeysPassphraseLabel => 'عبارة مرور المفتاح';
+
+  @override
+  String get sshKeysSavePassphraseLabel =>
+      'حفظ عبارة المرور بأمان على هذا الجهاز';
+
+  @override
+  String get sshKeysPassphrasePromptTitle => 'أدخل عبارة مرور المفتاح';
+
+  @override
+  String get sshKeysPassphrasePromptDescription =>
+      'هذا المفتاح الخاص مشفر. أدخل عبارة المرور للمتابعة.';
+
+  @override
+  String get sshKeysInvalidKeyError =>
+      'تعذر استيراد المفتاح. تأكد أنه مفتاح OpenSSH أو RSA أو ECDSA صالح.';
+
+  @override
+  String get sshKeysDeleteConfirmTitle => 'حذف مفتاح SSH؟';
+
+  @override
+  String sshKeysDeleteUnusedBody(String name) {
+    return 'هل تريد حذف \"$name\" ونسخته المشفرة نهائيًا؟';
+  }
+
+  @override
+  String sshKeysDeleteInUseBody(String name) {
+    return 'المفتاح \"$name\" مستخدم حاليًا بواسطة:';
+  }
+
+  @override
+  String get sshKeysUsageServerLabel => 'خادم';
+
+  @override
+  String get sshKeysUsageProjectLabel => 'مشروع';
+
+  @override
+  String get sshConfigImportTitle => 'استيراد إعدادات SSH';
+
+  @override
+  String get sshConfigPickFileAction => 'اختيار ملف';
+
+  @override
+  String get sshConfigEmptyTitle => 'اختر ملف إعدادات OpenSSH';
+
+  @override
+  String get sshConfigEmptyDescription =>
+      'الحقول المدعومة: Host وHostName وPort وUser وIdentityFile. يتم الإبلاغ صراحةً عن التوجيهات غير المدعومة مثل ProxyJump.';
+
+  @override
+  String get sshConfigNoEntries =>
+      'لم يتم العثور على إدخالات مضيف قابلة للاستيراد في هذا الملف.';
+
+  @override
+  String get sshConfigWarningsTitle => 'تحذيرات الاستيراد';
+
+  @override
+  String get sshConfigProxyJumpWarning =>
+      'توجيه ProxyJump غير مدعوم. يتطلب SSH Manager اتصالًا مباشرًا بين الجهاز والخادم.';
+
+  @override
+  String get sshConfigIncludeWarning =>
+      'لا يتم توسيع توجيهات Include تلقائيًا على Android.';
+
+  @override
+  String sshConfigWildcardWarning(String detail) {
+    return 'تم تخطي إدخال Host عام: $detail';
+  }
+
+  @override
+  String sshConfigInvalidPortWarning(String detail) {
+    return 'تم تجاهل قيمة منفذ غير صالحة: $detail';
+  }
+
+  @override
+  String sshConfigUnsupportedDirectiveWarning(String directive) {
+    return 'تم تجاهل توجيه غير مدعوم: $directive';
+  }
+
+  @override
+  String get sshConfigIdentityHintLabel => 'IdentityFile';
+
+  @override
+  String get sshConfigImportKeyFileAction => 'استيراد ملف المفتاح';
+
+  @override
+  String get sshConfigKeyLinkedLabel => 'تم ربط المفتاح';
+
+  @override
+  String sshConfigSaveSelectedAction(int count) {
+    return 'حفظ المحدد ($count)';
+  }
+
+  @override
+  String sshConfigSavedMessage(int count) {
+    return 'تم حفظ $count خادم/خوادم.';
+  }
+
+  @override
+  String get sshConfigValidationError =>
+      'راجع الإدخالات المحددة: الاسم والمضيف ومنفذ صالح واسم المستخدم ومفتاح SSH مطلوبة.';
 }

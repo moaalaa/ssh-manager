@@ -1,5 +1,8 @@
 import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:go_router/go_router.dart';
 import 'package:material_ui/material_ui.dart';
+
+import '../navigation/app_routes.dart';
 
 import '../../core/preferences/app_locale.dart';
 import '../../core/preferences/app_preferences.dart';
@@ -154,6 +157,18 @@ class SettingsShellView extends ConsumerWidget {
             ),
           ),
         ],
+        SizedBox(height: spacing.sectionGap),
+        _SectionCard(
+          title: l10n.settingsKeysTitle,
+          subtitle: l10n.settingsKeysSubtitle,
+          child: AppButton(
+            key: const Key('settings_manage_keys_button'),
+            label: l10n.settingsKeysAction,
+            variant: AppButtonVariant.outlined,
+            leadingIcon: Icons.vpn_key_outlined,
+            onPressed: () => context.push(AppRoutes.sshKeys),
+          ),
+        ),
       ],
     );
   }

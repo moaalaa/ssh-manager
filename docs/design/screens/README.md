@@ -11,9 +11,9 @@ Primary flow: Servers → Projects → Project Terminal. A server can contain mu
 | Area | Screen | Purpose / key content | Status |
 |---|---|---|---|
 | Onboarding | Welcome / setup | Optional guided setup | Inventory |
-| Servers | Servers list | Server name, project count, connection state, groups/tags, search, CRUD | Inventory |
-| Servers | Add / edit server | Host, port, username, authentication, grouping/tags, connection test, save | Inventory |
-| Servers | Server details | Server configuration and related projects/actions | Layout decision needed |
+| Servers | Servers list | Server name, project count, connection state, groups/tags, search, CRUD | [Specified](servers.md#1-servers-list-servers-via-serversshellview) |
+| Servers | Add / edit server | Host, port, username, authentication, grouping/tags, connection test, save | [Specified](servers.md#2-add--edit-server-serversnew-serversserveridedit) |
+| Servers | Server details | Server configuration and related projects/actions | [Specified](servers.md#3-server-details-serversserverid) |
 | Projects | Projects list | Project name, path, type, state, search, create/edit/duplicate/delete | Inventory |
 | Projects | Add / edit project | Name, path, type/template, key reference, shortcuts, connection behavior, notes/settings | Inventory |
 | Projects | Project details / notes | Project metadata and persistent plain-text notes | Layout decision needed |
@@ -23,8 +23,8 @@ Primary flow: Servers → Projects → Project Terminal. A server can contain mu
 | Shortcuts | Shortcuts browser | Global/project shortcuts, groups, favorites, variables, insert into input | Inventory |
 | Shortcuts | Shortcut editor | Create/edit/delete snippets and group/favorite settings | Inventory |
 | Templates | Templates browser/editor | Built-in and custom project templates; edit and reuse | Inventory |
-| Keys | SSH key library | Import, replace, inspect usage, safely delete keys | Inventory |
-| Import | SSH config import | Parse device config, review/edit entries, import available keys, surface unsupported ProxyJump | Inventory |
+| Keys | SSH key library | Import, replace, inspect usage, safely delete keys | [Specified](servers.md#5-ssh-key-library-keys) |
+| Import | SSH config import | Parse device config, review/edit entries, import available keys, surface unsupported ProxyJump | [Specified](servers.md#6-ssh-config-import-review-serversimport-config) |
 | Search | Global search | Search servers, projects, and shortcuts | Global interaction |
 | Settings | App settings | Theme, language, haptics, app lock timeout, session limit, diagnostics, onboarding replay | Inventory |
 | Security | App lock | Biometric/PIN authentication and fallback | Mandatory gate |

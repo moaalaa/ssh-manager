@@ -13,6 +13,16 @@ final class AppRoutes {
   // Reserved paths for subsequent stages (not registered in Stage 1):
   // Stage 2 — Mandatory App Lock gate
   static const String lock = '/lock';
+  // Stage 3 — Server Management & SSH Key Library
+  static const String serverNew = '/servers/new';
+  static const String serverImportConfig = '/servers/import-config';
+  static const String serverDetails = '/servers/:serverId';
+  static const String serverEdit = '/servers/:serverId/edit';
+  static const String sshKeys = '/keys';
+
+  static String serverDetailsPath(String serverId) => '/servers/$serverId';
+  static String serverEditPath(String serverId) => '/servers/$serverId/edit';
+
   // Stage 4 — Projects list for a Server
   static const String serverProjects = '/servers/:serverId/projects';
   // Stage 5+ — Full-screen interactive Project Terminal (?tabId=<id>)

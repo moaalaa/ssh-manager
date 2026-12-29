@@ -55,4 +55,5 @@ Provides SSH Manager's versioned, backwards-compatible local relational database
 ## Notes
 
 - **Explicit `sqlite3_flutter_libs` omitted from `pubspec.yaml`:** `drift_flutter ^0.3.1` requires `sqlite3_flutter_libs ^0.6.0+eol` transitively, so declaring `^0.5.0` directly caused a solver conflict. Relying on `drift_flutter`'s transitive dependency resolves cleanly and passes `NativeDatabase.memory()` tests on Windows.
-- **Stage 3+ migrations:** Increment `AppDatabase.currentSchemaVersion` and add explicit step-by-step branches inside `MigrationStrategy.onUpgrade` when Server, Group, Tag, Project, Template, Shortcut, Tab, and History tables land.
+- **Stage 3+ migrations:** Increment `AppDatabase.currentSchemaVersion` and add explicit step-by-step branches inside `MigrationStrategy.onUpgrade` when Project, Template, Shortcut, Tab, and History tables land.
+- **Changed in v0.1.0:** Stage 3 upgraded `AppDatabase.currentSchemaVersion` from `1` to `2` with explicit `onUpgrade` migration adding `server_groups`, `servers`, `server_tags`, `server_tag_links`, and `trusted_host_fingerprints` (all using `@DataClassName('*Row')` suffixes, zero secret columns, `ON DELETE SET NULL` for `servers.group_id` and `servers.ssh_key_id`, and `ON DELETE CASCADE` for `server_tag_links`). Verified by `test/core/storage/app_database_migration_v2_test.dart`.

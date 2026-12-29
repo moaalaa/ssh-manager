@@ -27,54 +27,62 @@ void main() {
   });
 
   group('AppDatabase schema & pragmas', () {
-    test('uses schemaVersion 1 and enables PRAGMA foreign_keys', () async {
-      expect(db.schemaVersion, 1);
+    test('uses schemaVersion 2 and enables PRAGMA foreign_keys', () async {
+      expect(db.schemaVersion, 2);
       final row = await db.customSelect('PRAGMA foreign_keys').getSingle();
       expect(row.read<int>('foreign_keys'), 1);
     });
 
     test(
-      'contains no secret columns in AppLockConfigs or SshKeyMetadataEntries',
+      'contains no secret columns across all schema v1 and v2 tables',
       () async {
-        final lockCols =
-            (await db.customSelect('PRAGMA table_info(app_lock_configs)').get())
-                .map((r) => r.read<String>('name').toLowerCase())
-                .toList();
-        final keyCols =
-            (await db
-                    .customSelect('PRAGMA table_info(ssh_key_metadata_entries)')
-                    .get())
-                .map((r) => r.read<String>('name').toLowerCase())
-                .toList();
-
         final allowedMetadataFlags = <String>{
           'has_passphrase',
           'passphrase_saved',
         };
-        for (final forbidden in <String>[
-          'password',
-          'passphrase',
-          'private_key',
-          'privatekey',
-          'pin',
-          'hash',
-          'secret',
-          'token',
-        ]) {
-          expect(lockCols.any((c) => c.contains(forbidden)), isFalse);
-          expect(
-            keyCols.any(
-              (c) => !allowedMetadataFlags.contains(c) && c.contains(forbidden),
-            ),
-            isFalse,
-          );
+        const tablesToCheck = <String>[
+          'app_lock_configs',
+          'ssh_key_metadata_entries',
+          'diagnostic_entries',
+          'server_groups',
+          'servers',
+          'server_tags',
+          'server_tag_links',
+          'trusted_host_fingerprints',
+        ];
+        for (final table in tablesToCheck) {
+          final cols =
+              (await db.customSelect('PRAGMA table_info($table)').get())
+                  .map((r) => r.read<String>('name').toLowerCase())
+                  .toList();
+          expect(cols, isNotEmpty, reason: 'Expected table $table to exist');
+          for (final forbidden in <String>[
+            'password',
+            'passphrase',
+            'private_key',
+            'privatekey',
+            'pin',
+            'hash',
+            'secret',
+            'token',
+          ]) {
+            expect(
+              cols.any(
+                (c) =>
+                    !allowedMetadataFlags.contains(c) && c.contains(forbidden),
+              ),
+              isFalse,
+              reason:
+                  'Unexpected secret-like column in $table for "$forbidden"',
+            );
+          }
         }
       },
     );
 
-    test('onUpgrade from v0 creates all v1 tables cleanly', () async {
+    test('onUpgrade from v0 creates all v1 and v2 tables cleanly', () async {
       final migrator = db.createMigrator();
-      await db.migration.onUpgrade(migrator, 0, 1);
+      await db.migration.onUpgrade(migrator, 0, 2);
       final tables =
           (await db
                   .customSelect(
@@ -89,6 +97,11 @@ void main() {
           'app_lock_configs',
           'ssh_key_metadata_entries',
           'diagnostic_entries',
+          'server_groups',
+          'servers',
+          'server_tags',
+          'server_tag_links',
+          'trusted_host_fingerprints',
         ]),
       );
     });
