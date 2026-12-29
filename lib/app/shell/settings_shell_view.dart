@@ -169,6 +169,18 @@ class SettingsShellView extends ConsumerWidget {
             onPressed: () => context.push(AppRoutes.sshKeys),
           ),
         ),
+        SizedBox(height: spacing.sectionGap),
+        _SectionCard(
+          title: l10n.settingsTemplatesTitle,
+          subtitle: l10n.settingsTemplatesSubtitle,
+          child: AppButton(
+            key: const Key('settings_manage_templates_button'),
+            label: l10n.settingsTemplatesAction,
+            variant: AppButtonVariant.outlined,
+            leadingIcon: Icons.layers_outlined,
+            onPressed: () => context.push(AppRoutes.templates),
+          ),
+        ),
       ],
     );
   }

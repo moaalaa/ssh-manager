@@ -31,7 +31,7 @@ Allowed status transitions:
 | 1 | [stage-01-technical-foundation.md](stage-01-technical-foundation.md) | Accepted | Yes |
 | 2 | [stage-02-local-data-and-security.md](stage-02-local-data-and-security.md) | Accepted | Yes |
 | 3 | [stage-03-server-management-and-ssh-trust.md](stage-03-server-management-and-ssh-trust.md) | Accepted | Yes |
-| 4 | [stage-04-projects-and-templates.md](stage-04-projects-and-templates.md) | Pending | No |
+| 4 | [stage-04-projects-and-templates.md](stage-04-projects-and-templates.md) | Accepted | Yes |
 | 5 | [stage-05-interactive-terminal-core.md](stage-05-interactive-terminal-core.md) | Pending | No |
 | 6 | [stage-06-terminal-tabs-and-session-lifecycle.md](stage-06-terminal-tabs-and-session-lifecycle.md) | Pending | No |
 | 7 | [stage-07-terminal-productivity.md](stage-07-terminal-productivity.md) | Pending | No |
@@ -71,7 +71,7 @@ Allowed status transitions:
 - The hybrid visual direction is approved: shadcn-inspired general app UI and a purpose-built Warp-inspired Terminal, sharing semantic design tokens.
 - All 12 core architecture decisions (`ADR-0001`–`ADR-0012`) and all Stage 0 decisions (`SSHM-01`–`SSHM-17`, plus Localization in [ADR-0003](../../docs/architecture/adr/0003-localization-and-directionality.md)) are now **Approved** by the Product Owner.
 - Stage 1 ([stage-01-technical-foundation.md](stage-01-technical-foundation.md)) is execution-ready and incorporates all approved Stage 1 decisions (`minSdk = 29`, `applicationId = "com.mix_code.ssh_manager"`, Concept B "Pure Prompt" adaptive icon, `shared_preferences: ^2.5.6`, 3-tab bottom `NavigationBar` with quick 1-tap theme toggle, token-driven `AppTheme.fromTokens` with Neutral Zinc/Slate + Blue palette, hybrid tactile motion, `v0.1.0` doc version).
-- Stage 0, Stage 1, Stage 2, and Stage 3 are now **Accepted** (`User Accepted: Yes`) in this README and their respective stage files. Stage 4 is ready to begin.
+- Stage 0, Stage 1, Stage 2, Stage 3, and Stage 4 are now **Accepted** (`User Accepted: Yes`) in this README and their respective stage files. Stage 5 is ready to begin.
 - Cross-document notes retained for visibility (do not silently alter approved requirements):
   - `SSHM-11` is now reconciled with `docs/idea/README.md` §15.3 (local, Project-level persistent insert-only command history, capped at `500` entries/Project, skipping no-echo/password input).
   - `docs/design/README.md` and `docs/design/design-system.md` still carry stale "proposal" wording for the approved hybrid visual direction.

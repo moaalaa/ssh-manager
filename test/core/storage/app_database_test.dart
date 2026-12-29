@@ -27,14 +27,14 @@ void main() {
   });
 
   group('AppDatabase schema & pragmas', () {
-    test('uses schemaVersion 2 and enables PRAGMA foreign_keys', () async {
-      expect(db.schemaVersion, 2);
+    test('uses schemaVersion 3 and enables PRAGMA foreign_keys', () async {
+      expect(db.schemaVersion, 3);
       final row = await db.customSelect('PRAGMA foreign_keys').getSingle();
       expect(row.read<int>('foreign_keys'), 1);
     });
 
     test(
-      'contains no secret columns across all schema v1 and v2 tables',
+      'contains no secret columns across all schema v1, v2, and v3 tables',
       () async {
         final allowedMetadataFlags = <String>{
           'has_passphrase',
@@ -49,6 +49,13 @@ void main() {
           'server_tags',
           'server_tag_links',
           'trusted_host_fingerprints',
+          'projects',
+          'project_notes',
+          'project_shortcut_groups',
+          'project_shortcuts',
+          'project_templates',
+          'template_shortcut_groups',
+          'template_shortcuts',
         ];
         for (final table in tablesToCheck) {
           final cols =
@@ -80,31 +87,41 @@ void main() {
       },
     );
 
-    test('onUpgrade from v0 creates all v1 and v2 tables cleanly', () async {
-      final migrator = db.createMigrator();
-      await db.migration.onUpgrade(migrator, 0, 2);
-      final tables =
-          (await db
-                  .customSelect(
-                    "SELECT name FROM sqlite_master WHERE type='table'",
-                  )
-                  .get())
-              .map((r) => r.read<String>('name'))
-              .toSet();
-      expect(
-        tables,
-        containsAll(<String>[
-          'app_lock_configs',
-          'ssh_key_metadata_entries',
-          'diagnostic_entries',
-          'server_groups',
-          'servers',
-          'server_tags',
-          'server_tag_links',
-          'trusted_host_fingerprints',
-        ]),
-      );
-    });
+    test(
+      'onUpgrade from v0 creates all v1, v2, and v3 tables cleanly',
+      () async {
+        final migrator = db.createMigrator();
+        await db.migration.onUpgrade(migrator, 0, 3);
+        final tables =
+            (await db
+                    .customSelect(
+                      "SELECT name FROM sqlite_master WHERE type='table'",
+                    )
+                    .get())
+                .map((r) => r.read<String>('name'))
+                .toSet();
+        expect(
+          tables,
+          containsAll(<String>[
+            'app_lock_configs',
+            'ssh_key_metadata_entries',
+            'diagnostic_entries',
+            'server_groups',
+            'servers',
+            'server_tags',
+            'server_tag_links',
+            'trusted_host_fingerprints',
+            'projects',
+            'project_notes',
+            'project_shortcut_groups',
+            'project_shortcuts',
+            'project_templates',
+            'template_shortcut_groups',
+            'template_shortcuts',
+          ]),
+        );
+      },
+    );
   });
 
   group('AppLockTimeout & AppLockConfig', () {

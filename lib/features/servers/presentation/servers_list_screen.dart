@@ -199,6 +199,9 @@ class _ServersListScreenState extends ConsumerState<ServersListScreen> {
                   _ServerCard(
                     summary: summary,
                     onTap: () => context.push(
+                      AppRoutes.serverProjectsPath(summary.server.id),
+                    ),
+                    onDetailsTap: () => context.push(
                       AppRoutes.serverDetailsPath(summary.server.id),
                     ),
                   ),
@@ -227,10 +230,15 @@ class _ServersListScreenState extends ConsumerState<ServersListScreen> {
 }
 
 class _ServerCard extends StatelessWidget {
-  const _ServerCard({required this.summary, required this.onTap});
+  const _ServerCard({
+    required this.summary,
+    required this.onTap,
+    required this.onDetailsTap,
+  });
 
   final ServerSummary summary;
   final VoidCallback onTap;
+  final VoidCallback onDetailsTap;
 
   @override
   Widget build(BuildContext context) {
@@ -284,6 +292,12 @@ class _ServerCard extends StatelessWidget {
               ),
               SizedBox(width: spacing.xs),
               AppStatusBadge(label: statusLabel, tone: statusTone),
+              IconButton(
+                key: Key('server_details_icon_${summary.server.id}'),
+                tooltip: l10n.serverDetailsActionTooltip,
+                icon: const Icon(Icons.settings_outlined),
+                onPressed: onDetailsTap,
+              ),
             ],
           ),
           SizedBox(height: spacing.xxs),

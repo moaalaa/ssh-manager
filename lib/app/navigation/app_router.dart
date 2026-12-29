@@ -5,6 +5,11 @@ import 'package:material_ui/material_ui.dart';
 import '../../features/app_lock/presentation/app_lock_providers.dart';
 import '../../features/app_lock/presentation/app_lock_screen.dart';
 import '../../features/app_lock/presentation/app_lock_setup_screen.dart';
+import '../../features/projects/presentation/project_details_screen.dart';
+import '../../features/projects/presentation/project_form_screen.dart';
+import '../../features/projects/presentation/projects_list_screen.dart';
+import '../../features/projects/presentation/template_form_screen.dart';
+import '../../features/projects/presentation/templates_screen.dart';
 import '../../features/servers/presentation/server_details_screen.dart';
 import '../../features/servers/presentation/server_form_screen.dart';
 import '../../features/servers/presentation/ssh_config_import_screen.dart';
@@ -94,6 +99,52 @@ GoRouter createAppRouter({
         path: AppRoutes.sshKeys,
         parentNavigatorKey: rootNavigatorKey,
         builder: (context, state) => const SshKeyLibraryScreen(),
+      ),
+      // Static Stage 4 template routes before parameterized edit route.
+      GoRoute(
+        path: AppRoutes.templateNew,
+        parentNavigatorKey: rootNavigatorKey,
+        builder: (context, state) => const TemplateFormScreen(),
+      ),
+      GoRoute(
+        path: AppRoutes.templateEdit,
+        parentNavigatorKey: rootNavigatorKey,
+        builder: (context, state) =>
+            TemplateFormScreen(templateId: state.pathParameters['templateId']),
+      ),
+      GoRoute(
+        path: AppRoutes.templates,
+        parentNavigatorKey: rootNavigatorKey,
+        builder: (context, state) => const TemplatesScreen(),
+      ),
+      // Stage 4 project routes (static `/new` before `/:projectId`).
+      GoRoute(
+        path: AppRoutes.projectNew,
+        parentNavigatorKey: rootNavigatorKey,
+        builder: (context, state) =>
+            ProjectFormScreen(serverId: state.pathParameters['serverId']!),
+      ),
+      GoRoute(
+        path: AppRoutes.projectEdit,
+        parentNavigatorKey: rootNavigatorKey,
+        builder: (context, state) => ProjectFormScreen(
+          serverId: state.pathParameters['serverId']!,
+          projectId: state.pathParameters['projectId'],
+        ),
+      ),
+      GoRoute(
+        path: AppRoutes.projectDetails,
+        parentNavigatorKey: rootNavigatorKey,
+        builder: (context, state) => ProjectDetailsScreen(
+          serverId: state.pathParameters['serverId']!,
+          projectId: state.pathParameters['projectId']!,
+        ),
+      ),
+      GoRoute(
+        path: AppRoutes.serverProjects,
+        parentNavigatorKey: rootNavigatorKey,
+        builder: (context, state) =>
+            ProjectsListScreen(serverId: state.pathParameters['serverId']!),
       ),
       GoRoute(
         path: AppRoutes.serverEdit,

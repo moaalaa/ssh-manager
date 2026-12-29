@@ -236,12 +236,14 @@ class _ServerDetailsScreenState extends ConsumerState<ServerDetailsScreen> {
                     ),
                   ],
                 ),
-                SizedBox(height: spacing.xs),
-                Text(
-                  l10n.serverDetailsProjectsPlaceholder,
-                  style: textTheme.bodySmall?.copyWith(
-                    color: colors.mutedForeground,
-                  ),
+                SizedBox(height: spacing.sm),
+                AppButton(
+                  key: const Key('server_open_projects_button'),
+                  label: l10n.serverOpenProjectsAction,
+                  variant: AppButtonVariant.outlined,
+                  leadingIcon: Icons.folder_outlined,
+                  onPressed: () =>
+                      context.push(AppRoutes.serverProjectsPath(server.id)),
                 ),
               ],
             ),

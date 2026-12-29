@@ -693,4 +693,249 @@ class AppLocalizationsEn extends AppLocalizations {
   @override
   String get sshConfigValidationError =>
       'Check selected entries: name, host, valid port, username, and SSH key are required.';
+
+  @override
+  String get settingsTemplatesTitle => 'Project Templates';
+
+  @override
+  String get settingsTemplatesSubtitle =>
+      'Browse built-in templates and manage reusable custom shortcut templates.';
+
+  @override
+  String get settingsTemplatesAction => 'Manage Templates';
+
+  @override
+  String get serverOpenProjectsAction => 'Open Projects';
+
+  @override
+  String get serverDetailsActionTooltip => 'Server details';
+
+  @override
+  String get projectsAddAction => 'Add Project';
+
+  @override
+  String get projectsSearchHint => 'Search project name, path, or type';
+
+  @override
+  String get projectsEmptyTitle => 'No projects on this server';
+
+  @override
+  String get projectsEmptyDescription =>
+      'Create a project to store its remote path, template shortcuts, notes, and connection behavior.';
+
+  @override
+  String get projectsFilteredEmptyTitle => 'No matching projects';
+
+  @override
+  String get projectsFilteredEmptyDescription =>
+      'Adjust your search or clear the query.';
+
+  @override
+  String get projectTypeLaravel => 'Laravel';
+
+  @override
+  String get projectTypeNode => 'Node.js';
+
+  @override
+  String get projectTypeFlutter => 'Flutter';
+
+  @override
+  String get projectTypeCustom => 'Custom';
+
+  @override
+  String get connectionBehaviorManual => 'Manual';
+
+  @override
+  String get connectionBehaviorAutoConnect => 'Auto Connect';
+
+  @override
+  String get projectFormAddTitle => 'Add Project';
+
+  @override
+  String get projectFormEditTitle => 'Edit Project';
+
+  @override
+  String get projectFieldTemplateLabel => 'Start from template (optional)';
+
+  @override
+  String get projectFieldTemplateNone => 'Choose a template to apply shortcuts';
+
+  @override
+  String get projectFieldNameLabel => 'Project name';
+
+  @override
+  String get projectFieldRemotePathLabel => 'Remote path';
+
+  @override
+  String get projectFieldTypeLabel => 'Project type';
+
+  @override
+  String get projectFieldKeyLabel => 'SSH key reference (optional)';
+
+  @override
+  String get projectFieldKeyNone => 'Use server authentication';
+
+  @override
+  String get projectFieldConnectionBehaviorLabel => 'Connection behavior';
+
+  @override
+  String get projectFieldNotifyLabel => 'Background command notifications';
+
+  @override
+  String get projectFieldNotifySubtitle =>
+      'Notify when commands finish while app is in the background.';
+
+  @override
+  String get projectErrorNameRequired => 'Enter a project name.';
+
+  @override
+  String get projectErrorNameTooLong =>
+      'Project name must be 100 characters or fewer.';
+
+  @override
+  String get projectErrorRemotePathRequired => 'Enter the remote project path.';
+
+  @override
+  String get projectErrorRemotePathInvalid =>
+      'Remote path must be a single line without null characters.';
+
+  @override
+  String get projectErrorShortcutsInvalid =>
+      'Every shortcut group needs a name, and every shortcut needs a name and single-line command.';
+
+  @override
+  String get shortcutsEditorTitle => 'Shortcut Groups & Commands';
+
+  @override
+  String get shortcutsEditorHint =>
+      'Selecting a shortcut inserts it into Command Input for review; it never auto-executes.';
+
+  @override
+  String get shortcutAddGroupAction => 'Add Group';
+
+  @override
+  String get shortcutAddItemAction => 'Add Shortcut';
+
+  @override
+  String get shortcutGroupNameLabel => 'Group name';
+
+  @override
+  String get shortcutNameLabel => 'Shortcut name';
+
+  @override
+  String get shortcutCommandLabel => 'Single command';
+
+  @override
+  String get shortcutFavoriteTooltip => 'Toggle favorite';
+
+  @override
+  String get shortcutMoveUpTooltip => 'Move up';
+
+  @override
+  String get shortcutMoveDownTooltip => 'Move down';
+
+  @override
+  String get projectDetailsTitle => 'Project Details';
+
+  @override
+  String get projectDetailsNotFound => 'Project not found.';
+
+  @override
+  String get projectDetailsTerminalTitle => 'Interactive Terminal';
+
+  @override
+  String get projectDetailsTerminalPlaceholder =>
+      'Live SSH PTY terminal and tabs arrive in Stages 5–6.';
+
+  @override
+  String get projectDetailsNotesTitle => 'Project Notes';
+
+  @override
+  String get projectDetailsNotesHint =>
+      'Plain-text notes saved separately from terminal output and history.';
+
+  @override
+  String get projectDetailsSaveNotesAction => 'Save Notes';
+
+  @override
+  String get projectDetailsNotesSaved => 'Project notes saved.';
+
+  @override
+  String get projectDetailsDuplicateAction => 'Duplicate Project';
+
+  @override
+  String get projectDetailsSaveTemplateAction => 'Save as Template';
+
+  @override
+  String get projectDeleteConfirmTitle => 'Delete project?';
+
+  @override
+  String projectDeleteConfirmBody(String name) {
+    return 'This removes \"$name\", its notes, and shortcuts. Its server will NOT be deleted.';
+  }
+
+  @override
+  String get projectDuplicateDialogTitle => 'Duplicate Project';
+
+  @override
+  String get projectDuplicateDialogNote =>
+      'Copies configuration, shortcuts, and a valid SSH key reference. Terminal sessions and command history are excluded.';
+
+  @override
+  String get projectDuplicateDestinationServerLabel => 'Destination server';
+
+  @override
+  String get projectDuplicateAction => 'Duplicate';
+
+  @override
+  String get projectDuplicateSuccess => 'Project duplicated.';
+
+  @override
+  String get templatesTitle => 'Project Templates';
+
+  @override
+  String get templatesBuiltInSection => 'Built-in Templates';
+
+  @override
+  String get templatesCustomSection => 'Custom Templates';
+
+  @override
+  String get templatesCustomEmpty =>
+      'No custom templates yet. Create one or save from an existing project.';
+
+  @override
+  String get templatesBuiltInBadge => 'Built-in';
+
+  @override
+  String get templatesCustomBadge => 'Custom';
+
+  @override
+  String get templatesAddAction => 'New Template';
+
+  @override
+  String get templateFormAddTitle => 'New Template';
+
+  @override
+  String get templateFormEditTitle => 'Edit Template';
+
+  @override
+  String get templateFieldNameLabel => 'Template name';
+
+  @override
+  String get templateFieldDescriptionLabel => 'Description (optional)';
+
+  @override
+  String get templateNoSecretsNote =>
+      'Templates contain only shortcut groups and commands — never credentials or secrets.';
+
+  @override
+  String get templateDeleteConfirmTitle => 'Delete template?';
+
+  @override
+  String templateDeleteConfirmBody(String name) {
+    return 'Remove custom template \"$name\" permanently?';
+  }
+
+  @override
+  String get templateSavedMessage => 'Template saved.';
 }

@@ -23,8 +23,27 @@ final class AppRoutes {
   static String serverDetailsPath(String serverId) => '/servers/$serverId';
   static String serverEditPath(String serverId) => '/servers/$serverId/edit';
 
-  // Stage 4 — Projects list for a Server
+  // Stage 4 — Projects & Templates
+  static const String templates = '/templates';
+  static const String templateNew = '/templates/new';
+  static const String templateEdit = '/templates/:templateId/edit';
   static const String serverProjects = '/servers/:serverId/projects';
+  static const String projectNew = '/servers/:serverId/projects/new';
+  static const String projectEdit =
+      '/servers/:serverId/projects/:projectId/edit';
+  static const String projectDetails = '/servers/:serverId/projects/:projectId';
+
+  static String templateEditPath(String templateId) =>
+      '/templates/$templateId/edit';
+  static String serverProjectsPath(String serverId) =>
+      '/servers/$serverId/projects';
+  static String projectNewPath(String serverId) =>
+      '/servers/$serverId/projects/new';
+  static String projectDetailsPath(String serverId, String projectId) =>
+      '/servers/$serverId/projects/$projectId';
+  static String projectEditPath(String serverId, String projectId) =>
+      '/servers/$serverId/projects/$projectId/edit';
+
   // Stage 5+ — Full-screen interactive Project Terminal (?tabId=<id>)
   static const String projectTerminal =
       '/servers/:serverId/projects/:projectId/terminal';

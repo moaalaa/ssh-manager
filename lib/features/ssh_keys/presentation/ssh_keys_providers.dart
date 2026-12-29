@@ -3,6 +3,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import '../../../core/id/id_generator.dart';
 import '../../../core/storage/models/ssh_key_metadata.dart';
 import '../../app_lock/presentation/app_lock_providers.dart';
+import '../../projects/data/drift_project_repository.dart';
 import '../../servers/data/drift_server_repository.dart';
 import '../../ssh/data/dartssh2_transport.dart';
 import '../../ssh/data/drift_trusted_host_repository.dart';
@@ -51,11 +52,32 @@ final sshConnectionServiceProvider = Provider<SshConnectionService>((ref) {
   );
 });
 
-/// Key usage lookup backed by [DriftServerRepository] (extended in Stage 4
-/// to also report referencing Projects).
-final sshKeyUsageLookupProvider = Provider<SshKeyUsageLookup>(
-  (ref) => DriftServerRepository(ref.watch(appDatabaseProvider)),
-);
+/// Combines referencing Servers (Stage 3) and Projects (Stage 4) when
+/// checking SSH key usage prior to deletion.
+class CompositeSshKeyUsageLookup implements SshKeyUsageLookup {
+  const CompositeSshKeyUsageLookup(this._lookups);
+
+  final List<SshKeyUsageLookup> _lookups;
+
+  @override
+  Future<List<SshKeyUsageReference>> findUsages(String keyId) async {
+    final results = <SshKeyUsageReference>[];
+    for (final lookup in _lookups) {
+      results.addAll(await lookup.findUsages(keyId));
+    }
+    return List<SshKeyUsageReference>.unmodifiable(results);
+  }
+}
+
+/// Key usage lookup combining [DriftServerRepository] and
+/// [DriftProjectRepository].
+final sshKeyUsageLookupProvider = Provider<SshKeyUsageLookup>((ref) {
+  final db = ref.watch(appDatabaseProvider);
+  return CompositeSshKeyUsageLookup(<SshKeyUsageLookup>[
+    DriftServerRepository(db),
+    DriftProjectRepository(db),
+  ]);
+});
 
 /// Shared SSH Key Library service.
 final sshKeyLibraryServiceProvider = Provider<SshKeyLibraryService>((ref) {

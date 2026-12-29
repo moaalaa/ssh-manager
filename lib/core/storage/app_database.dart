@@ -128,12 +128,134 @@ class TrustedHostFingerprints extends Table {
   Set<Column<Object>> get primaryKey => <Column<Object>>{hostKey};
 }
 
+/// Non-secret Project records owned by a Server (schema v3).
+@DataClassName('ProjectRow')
+class Projects extends Table {
+  TextColumn get id => text()();
+  TextColumn get serverId =>
+      text().references(Servers, #id, onDelete: KeyAction.cascade)();
+  TextColumn get name => text()();
+  TextColumn get remotePath => text()();
+  TextColumn get projectTypeValue => text()();
+  TextColumn get sshKeyId => text().nullable().references(
+    SshKeyMetadataEntries,
+    #id,
+    onDelete: KeyAction.setNull,
+  )();
+  TextColumn get connectionBehaviorValue => text()();
+  BoolColumn get notifyOnCommandComplete =>
+      boolean().withDefault(const Constant(true))();
+  IntColumn get createdAtEpochMs => integer()();
+  IntColumn get updatedAtEpochMs => integer()();
+
+  @override
+  Set<Column<Object>> get primaryKey => <Column<Object>>{id};
+}
+
+/// Separately persisted plain-text Project Notes (schema v3).
+@DataClassName('ProjectNoteRow')
+class ProjectNotes extends Table {
+  TextColumn get projectId =>
+      text().references(Projects, #id, onDelete: KeyAction.cascade)();
+  TextColumn get content => text().withDefault(const Constant(''))();
+  IntColumn get updatedAtEpochMs => integer()();
+
+  @override
+  Set<Column<Object>> get primaryKey => <Column<Object>>{projectId};
+}
+
+/// Project-specific Shortcut Groups (schema v3).
+@DataClassName('ProjectShortcutGroupRow')
+class ProjectShortcutGroups extends Table {
+  TextColumn get id => text()();
+  TextColumn get projectId =>
+      text().references(Projects, #id, onDelete: KeyAction.cascade)();
+  TextColumn get name => text()();
+  IntColumn get sortOrder => integer()();
+  IntColumn get createdAtEpochMs => integer()();
+  IntColumn get updatedAtEpochMs => integer()();
+
+  @override
+  Set<Column<Object>> get primaryKey => <Column<Object>>{id};
+}
+
+/// Project-specific command Shortcuts (schema v3).
+@DataClassName('ProjectShortcutRow')
+class ProjectShortcuts extends Table {
+  TextColumn get id => text()();
+  TextColumn get projectId =>
+      text().references(Projects, #id, onDelete: KeyAction.cascade)();
+  TextColumn get groupId => text().references(
+    ProjectShortcutGroups,
+    #id,
+    onDelete: KeyAction.cascade,
+  )();
+  TextColumn get name => text()();
+  TextColumn get command => text()();
+  BoolColumn get isFavorite => boolean().withDefault(const Constant(false))();
+  IntColumn get sortOrder => integer()();
+  IntColumn get createdAtEpochMs => integer()();
+  IntColumn get updatedAtEpochMs => integer()();
+
+  @override
+  Set<Column<Object>> get primaryKey => <Column<Object>>{id};
+}
+
+/// User-defined secret-free Project Templates (schema v3).
+@DataClassName('ProjectTemplateRow')
+class ProjectTemplates extends Table {
+  TextColumn get id => text()();
+  TextColumn get name => text()();
+  TextColumn get projectTypeValue => text()();
+  TextColumn get description => text().withDefault(const Constant(''))();
+  IntColumn get createdAtEpochMs => integer()();
+  IntColumn get updatedAtEpochMs => integer()();
+
+  @override
+  Set<Column<Object>> get primaryKey => <Column<Object>>{id};
+}
+
+/// Shortcut Groups inside a custom Project Template (schema v3).
+@DataClassName('TemplateShortcutGroupRow')
+class TemplateShortcutGroups extends Table {
+  TextColumn get id => text()();
+  TextColumn get templateId =>
+      text().references(ProjectTemplates, #id, onDelete: KeyAction.cascade)();
+  TextColumn get name => text()();
+  IntColumn get sortOrder => integer()();
+
+  @override
+  Set<Column<Object>> get primaryKey => <Column<Object>>{id};
+}
+
+/// Shortcut items inside a custom Project Template (schema v3).
+@DataClassName('TemplateShortcutRow')
+class TemplateShortcuts extends Table {
+  TextColumn get id => text()();
+  TextColumn get templateId =>
+      text().references(ProjectTemplates, #id, onDelete: KeyAction.cascade)();
+  TextColumn get groupId => text().references(
+    TemplateShortcutGroups,
+    #id,
+    onDelete: KeyAction.cascade,
+  )();
+  TextColumn get name => text()();
+  TextColumn get command => text()();
+  IntColumn get sortOrder => integer()();
+
+  @override
+  Set<Column<Object>> get primaryKey => <Column<Object>>{id};
+}
+
 /// Versioned local relational database for SSH Manager (ADR-0008).
 ///
 /// - Schema v1 (Stage 2): `AppLockConfigs`, `SshKeyMetadataEntries`,
 ///   `DiagnosticEntries`.
 /// - Schema v2 (Stage 3): `ServerGroups`, `Servers`, `ServerTags`,
 ///   `ServerTagLinks`, `TrustedHostFingerprints`.
+/// - Schema v3 (Stage 4): `Projects`, `ProjectNotes`, `ProjectShortcutGroups`,
+///   `ProjectShortcuts`, `ProjectTemplates`, `TemplateShortcutGroups`,
+///   `TemplateShortcuts`.
 ///
 /// Contains zero secret columns and zero Phase B / SFTP tables.
 @DriftDatabase(
@@ -146,6 +268,13 @@ class TrustedHostFingerprints extends Table {
     ServerTags,
     ServerTagLinks,
     TrustedHostFingerprints,
+    Projects,
+    ProjectNotes,
+    ProjectShortcutGroups,
+    ProjectShortcuts,
+    ProjectTemplates,
+    TemplateShortcutGroups,
+    TemplateShortcuts,
   ],
 )
 class AppDatabase extends _$AppDatabase {
@@ -153,7 +282,7 @@ class AppDatabase extends _$AppDatabase {
 
   AppDatabase.defaults() : super(driftDatabase(name: 'ssh_manager'));
 
-  static const int currentSchemaVersion = 2;
+  static const int currentSchemaVersion = 3;
 
   @override
   int get schemaVersion => currentSchemaVersion;
@@ -174,6 +303,15 @@ class AppDatabase extends _$AppDatabase {
         await migrator.createTable(serverTags);
         await migrator.createTable(serverTagLinks);
         await migrator.createTable(trustedHostFingerprints);
+      }
+      if (from < 3) {
+        await migrator.createTable(projects);
+        await migrator.createTable(projectNotes);
+        await migrator.createTable(projectShortcutGroups);
+        await migrator.createTable(projectShortcuts);
+        await migrator.createTable(projectTemplates);
+        await migrator.createTable(templateShortcutGroups);
+        await migrator.createTable(templateShortcuts);
       }
     },
     beforeOpen: (details) async {

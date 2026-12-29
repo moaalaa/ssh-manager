@@ -1,7 +1,7 @@
 # Stage 4 — Projects, Templates & Project Settings
 
-- **Status:** Pending
-- **User Accepted:** No
+- **Status:** Accepted
+- **User Accepted:** Yes
 
 ## Objective
 

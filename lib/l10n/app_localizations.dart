@@ -1306,6 +1306,462 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Check selected entries: name, host, valid port, username, and SSH key are required.'**
   String get sshConfigValidationError;
+
+  /// No description provided for @settingsTemplatesTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Project Templates'**
+  String get settingsTemplatesTitle;
+
+  /// No description provided for @settingsTemplatesSubtitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Browse built-in templates and manage reusable custom shortcut templates.'**
+  String get settingsTemplatesSubtitle;
+
+  /// No description provided for @settingsTemplatesAction.
+  ///
+  /// In en, this message translates to:
+  /// **'Manage Templates'**
+  String get settingsTemplatesAction;
+
+  /// No description provided for @serverOpenProjectsAction.
+  ///
+  /// In en, this message translates to:
+  /// **'Open Projects'**
+  String get serverOpenProjectsAction;
+
+  /// No description provided for @serverDetailsActionTooltip.
+  ///
+  /// In en, this message translates to:
+  /// **'Server details'**
+  String get serverDetailsActionTooltip;
+
+  /// No description provided for @projectsAddAction.
+  ///
+  /// In en, this message translates to:
+  /// **'Add Project'**
+  String get projectsAddAction;
+
+  /// No description provided for @projectsSearchHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Search project name, path, or type'**
+  String get projectsSearchHint;
+
+  /// No description provided for @projectsEmptyTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'No projects on this server'**
+  String get projectsEmptyTitle;
+
+  /// No description provided for @projectsEmptyDescription.
+  ///
+  /// In en, this message translates to:
+  /// **'Create a project to store its remote path, template shortcuts, notes, and connection behavior.'**
+  String get projectsEmptyDescription;
+
+  /// No description provided for @projectsFilteredEmptyTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'No matching projects'**
+  String get projectsFilteredEmptyTitle;
+
+  /// No description provided for @projectsFilteredEmptyDescription.
+  ///
+  /// In en, this message translates to:
+  /// **'Adjust your search or clear the query.'**
+  String get projectsFilteredEmptyDescription;
+
+  /// No description provided for @projectTypeLaravel.
+  ///
+  /// In en, this message translates to:
+  /// **'Laravel'**
+  String get projectTypeLaravel;
+
+  /// No description provided for @projectTypeNode.
+  ///
+  /// In en, this message translates to:
+  /// **'Node.js'**
+  String get projectTypeNode;
+
+  /// No description provided for @projectTypeFlutter.
+  ///
+  /// In en, this message translates to:
+  /// **'Flutter'**
+  String get projectTypeFlutter;
+
+  /// No description provided for @projectTypeCustom.
+  ///
+  /// In en, this message translates to:
+  /// **'Custom'**
+  String get projectTypeCustom;
+
+  /// No description provided for @connectionBehaviorManual.
+  ///
+  /// In en, this message translates to:
+  /// **'Manual'**
+  String get connectionBehaviorManual;
+
+  /// No description provided for @connectionBehaviorAutoConnect.
+  ///
+  /// In en, this message translates to:
+  /// **'Auto Connect'**
+  String get connectionBehaviorAutoConnect;
+
+  /// No description provided for @projectFormAddTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Add Project'**
+  String get projectFormAddTitle;
+
+  /// No description provided for @projectFormEditTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Edit Project'**
+  String get projectFormEditTitle;
+
+  /// No description provided for @projectFieldTemplateLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Start from template (optional)'**
+  String get projectFieldTemplateLabel;
+
+  /// No description provided for @projectFieldTemplateNone.
+  ///
+  /// In en, this message translates to:
+  /// **'Choose a template to apply shortcuts'**
+  String get projectFieldTemplateNone;
+
+  /// No description provided for @projectFieldNameLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Project name'**
+  String get projectFieldNameLabel;
+
+  /// No description provided for @projectFieldRemotePathLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Remote path'**
+  String get projectFieldRemotePathLabel;
+
+  /// No description provided for @projectFieldTypeLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Project type'**
+  String get projectFieldTypeLabel;
+
+  /// No description provided for @projectFieldKeyLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'SSH key reference (optional)'**
+  String get projectFieldKeyLabel;
+
+  /// No description provided for @projectFieldKeyNone.
+  ///
+  /// In en, this message translates to:
+  /// **'Use server authentication'**
+  String get projectFieldKeyNone;
+
+  /// No description provided for @projectFieldConnectionBehaviorLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Connection behavior'**
+  String get projectFieldConnectionBehaviorLabel;
+
+  /// No description provided for @projectFieldNotifyLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Background command notifications'**
+  String get projectFieldNotifyLabel;
+
+  /// No description provided for @projectFieldNotifySubtitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Notify when commands finish while app is in the background.'**
+  String get projectFieldNotifySubtitle;
+
+  /// No description provided for @projectErrorNameRequired.
+  ///
+  /// In en, this message translates to:
+  /// **'Enter a project name.'**
+  String get projectErrorNameRequired;
+
+  /// No description provided for @projectErrorNameTooLong.
+  ///
+  /// In en, this message translates to:
+  /// **'Project name must be 100 characters or fewer.'**
+  String get projectErrorNameTooLong;
+
+  /// No description provided for @projectErrorRemotePathRequired.
+  ///
+  /// In en, this message translates to:
+  /// **'Enter the remote project path.'**
+  String get projectErrorRemotePathRequired;
+
+  /// No description provided for @projectErrorRemotePathInvalid.
+  ///
+  /// In en, this message translates to:
+  /// **'Remote path must be a single line without null characters.'**
+  String get projectErrorRemotePathInvalid;
+
+  /// No description provided for @projectErrorShortcutsInvalid.
+  ///
+  /// In en, this message translates to:
+  /// **'Every shortcut group needs a name, and every shortcut needs a name and single-line command.'**
+  String get projectErrorShortcutsInvalid;
+
+  /// No description provided for @shortcutsEditorTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Shortcut Groups & Commands'**
+  String get shortcutsEditorTitle;
+
+  /// No description provided for @shortcutsEditorHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Selecting a shortcut inserts it into Command Input for review; it never auto-executes.'**
+  String get shortcutsEditorHint;
+
+  /// No description provided for @shortcutAddGroupAction.
+  ///
+  /// In en, this message translates to:
+  /// **'Add Group'**
+  String get shortcutAddGroupAction;
+
+  /// No description provided for @shortcutAddItemAction.
+  ///
+  /// In en, this message translates to:
+  /// **'Add Shortcut'**
+  String get shortcutAddItemAction;
+
+  /// No description provided for @shortcutGroupNameLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Group name'**
+  String get shortcutGroupNameLabel;
+
+  /// No description provided for @shortcutNameLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Shortcut name'**
+  String get shortcutNameLabel;
+
+  /// No description provided for @shortcutCommandLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Single command'**
+  String get shortcutCommandLabel;
+
+  /// No description provided for @shortcutFavoriteTooltip.
+  ///
+  /// In en, this message translates to:
+  /// **'Toggle favorite'**
+  String get shortcutFavoriteTooltip;
+
+  /// No description provided for @shortcutMoveUpTooltip.
+  ///
+  /// In en, this message translates to:
+  /// **'Move up'**
+  String get shortcutMoveUpTooltip;
+
+  /// No description provided for @shortcutMoveDownTooltip.
+  ///
+  /// In en, this message translates to:
+  /// **'Move down'**
+  String get shortcutMoveDownTooltip;
+
+  /// No description provided for @projectDetailsTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Project Details'**
+  String get projectDetailsTitle;
+
+  /// No description provided for @projectDetailsNotFound.
+  ///
+  /// In en, this message translates to:
+  /// **'Project not found.'**
+  String get projectDetailsNotFound;
+
+  /// No description provided for @projectDetailsTerminalTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Interactive Terminal'**
+  String get projectDetailsTerminalTitle;
+
+  /// No description provided for @projectDetailsTerminalPlaceholder.
+  ///
+  /// In en, this message translates to:
+  /// **'Live SSH PTY terminal and tabs arrive in Stages 5–6.'**
+  String get projectDetailsTerminalPlaceholder;
+
+  /// No description provided for @projectDetailsNotesTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Project Notes'**
+  String get projectDetailsNotesTitle;
+
+  /// No description provided for @projectDetailsNotesHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Plain-text notes saved separately from terminal output and history.'**
+  String get projectDetailsNotesHint;
+
+  /// No description provided for @projectDetailsSaveNotesAction.
+  ///
+  /// In en, this message translates to:
+  /// **'Save Notes'**
+  String get projectDetailsSaveNotesAction;
+
+  /// No description provided for @projectDetailsNotesSaved.
+  ///
+  /// In en, this message translates to:
+  /// **'Project notes saved.'**
+  String get projectDetailsNotesSaved;
+
+  /// No description provided for @projectDetailsDuplicateAction.
+  ///
+  /// In en, this message translates to:
+  /// **'Duplicate Project'**
+  String get projectDetailsDuplicateAction;
+
+  /// No description provided for @projectDetailsSaveTemplateAction.
+  ///
+  /// In en, this message translates to:
+  /// **'Save as Template'**
+  String get projectDetailsSaveTemplateAction;
+
+  /// No description provided for @projectDeleteConfirmTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Delete project?'**
+  String get projectDeleteConfirmTitle;
+
+  /// No description provided for @projectDeleteConfirmBody.
+  ///
+  /// In en, this message translates to:
+  /// **'This removes \"{name}\", its notes, and shortcuts. Its server will NOT be deleted.'**
+  String projectDeleteConfirmBody(String name);
+
+  /// No description provided for @projectDuplicateDialogTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Duplicate Project'**
+  String get projectDuplicateDialogTitle;
+
+  /// No description provided for @projectDuplicateDialogNote.
+  ///
+  /// In en, this message translates to:
+  /// **'Copies configuration, shortcuts, and a valid SSH key reference. Terminal sessions and command history are excluded.'**
+  String get projectDuplicateDialogNote;
+
+  /// No description provided for @projectDuplicateDestinationServerLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Destination server'**
+  String get projectDuplicateDestinationServerLabel;
+
+  /// No description provided for @projectDuplicateAction.
+  ///
+  /// In en, this message translates to:
+  /// **'Duplicate'**
+  String get projectDuplicateAction;
+
+  /// No description provided for @projectDuplicateSuccess.
+  ///
+  /// In en, this message translates to:
+  /// **'Project duplicated.'**
+  String get projectDuplicateSuccess;
+
+  /// No description provided for @templatesTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Project Templates'**
+  String get templatesTitle;
+
+  /// No description provided for @templatesBuiltInSection.
+  ///
+  /// In en, this message translates to:
+  /// **'Built-in Templates'**
+  String get templatesBuiltInSection;
+
+  /// No description provided for @templatesCustomSection.
+  ///
+  /// In en, this message translates to:
+  /// **'Custom Templates'**
+  String get templatesCustomSection;
+
+  /// No description provided for @templatesCustomEmpty.
+  ///
+  /// In en, this message translates to:
+  /// **'No custom templates yet. Create one or save from an existing project.'**
+  String get templatesCustomEmpty;
+
+  /// No description provided for @templatesBuiltInBadge.
+  ///
+  /// In en, this message translates to:
+  /// **'Built-in'**
+  String get templatesBuiltInBadge;
+
+  /// No description provided for @templatesCustomBadge.
+  ///
+  /// In en, this message translates to:
+  /// **'Custom'**
+  String get templatesCustomBadge;
+
+  /// No description provided for @templatesAddAction.
+  ///
+  /// In en, this message translates to:
+  /// **'New Template'**
+  String get templatesAddAction;
+
+  /// No description provided for @templateFormAddTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'New Template'**
+  String get templateFormAddTitle;
+
+  /// No description provided for @templateFormEditTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Edit Template'**
+  String get templateFormEditTitle;
+
+  /// No description provided for @templateFieldNameLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Template name'**
+  String get templateFieldNameLabel;
+
+  /// No description provided for @templateFieldDescriptionLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Description (optional)'**
+  String get templateFieldDescriptionLabel;
+
+  /// No description provided for @templateNoSecretsNote.
+  ///
+  /// In en, this message translates to:
+  /// **'Templates contain only shortcut groups and commands — never credentials or secrets.'**
+  String get templateNoSecretsNote;
+
+  /// No description provided for @templateDeleteConfirmTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Delete template?'**
+  String get templateDeleteConfirmTitle;
+
+  /// No description provided for @templateDeleteConfirmBody.
+  ///
+  /// In en, this message translates to:
+  /// **'Remove custom template \"{name}\" permanently?'**
+  String templateDeleteConfirmBody(String name);
+
+  /// No description provided for @templateSavedMessage.
+  ///
+  /// In en, this message translates to:
+  /// **'Template saved.'**
+  String get templateSavedMessage;
 }
 
 class _AppLocalizationsDelegate

@@ -1,6 +1,7 @@
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../../app_lock/presentation/app_lock_providers.dart';
+import '../../projects/data/drift_project_repository.dart';
 import '../../ssh/domain/host_fingerprint.dart';
 import '../../ssh/domain/ssh_transport.dart';
 import '../../ssh_keys/domain/ssh_key_usage.dart';
@@ -32,7 +33,7 @@ final serverCredentialStoreProvider = Provider<ServerCredentialStore>(
 );
 
 final serverProjectCountProvider = Provider<ServerProjectCountProvider>(
-  (ref) => const ZeroServerProjectCountProvider(),
+  (ref) => DriftProjectRepository(ref.watch(appDatabaseProvider)),
 );
 
 final serverConnectionStatusProvider = Provider<ServerConnectionStatusProvider>(

@@ -51,3 +51,4 @@ Provides the shared local SSH Key Library (`Product Requirements §6.2–6.3`): 
 
 - Original private key files on device storage are never modified or deleted.
 - When a key is deleted, referencing Servers remain intact with `sshKeyId` set to `null` via SQLite `ON DELETE SET NULL`.
+- **Changed in v0.1.0:** Stage 4 switched `sshKeyUsageLookupProvider` to `CompositeSshKeyUsageLookup` combining `DriftServerRepository` and `DriftProjectRepository`, so delete confirmations now display both referencing Servers and referencing Projects.

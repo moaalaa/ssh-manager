@@ -693,4 +693,247 @@ class AppLocalizationsAr extends AppLocalizations {
   @override
   String get sshConfigValidationError =>
       'راجع الإدخالات المحددة: الاسم والمضيف ومنفذ صالح واسم المستخدم ومفتاح SSH مطلوبة.';
+
+  @override
+  String get settingsTemplatesTitle => 'قوالب المشاريع';
+
+  @override
+  String get settingsTemplatesSubtitle =>
+      'تصفّح القوالب المدمجة وأدر قوالب الاختصارات المخصصة.';
+
+  @override
+  String get settingsTemplatesAction => 'إدارة القوالب';
+
+  @override
+  String get serverOpenProjectsAction => 'فتح المشاريع';
+
+  @override
+  String get serverDetailsActionTooltip => 'تفاصيل الخادم';
+
+  @override
+  String get projectsAddAction => 'إضافة مشروع';
+
+  @override
+  String get projectsSearchHint => 'ابحث باسم المشروع أو المسار أو النوع';
+
+  @override
+  String get projectsEmptyTitle => 'لا توجد مشاريع على هذا الخادم';
+
+  @override
+  String get projectsEmptyDescription =>
+      'أنشئ مشروعًا لحفظ المسار البعيد واختصارات القالب والملاحظات وسلوك الاتصال.';
+
+  @override
+  String get projectsFilteredEmptyTitle => 'لا توجد مشاريع مطابقة';
+
+  @override
+  String get projectsFilteredEmptyDescription => 'عدّل البحث أو امسح النص.';
+
+  @override
+  String get projectTypeLaravel => 'Laravel';
+
+  @override
+  String get projectTypeNode => 'Node.js';
+
+  @override
+  String get projectTypeFlutter => 'Flutter';
+
+  @override
+  String get projectTypeCustom => 'مخصص';
+
+  @override
+  String get connectionBehaviorManual => 'يدوي';
+
+  @override
+  String get connectionBehaviorAutoConnect => 'اتصال تلقائي';
+
+  @override
+  String get projectFormAddTitle => 'إضافة مشروع';
+
+  @override
+  String get projectFormEditTitle => 'تعديل مشروع';
+
+  @override
+  String get projectFieldTemplateLabel => 'البدء من قالب (اختياري)';
+
+  @override
+  String get projectFieldTemplateNone => 'اختر قالبًا لتطبيق الاختصارات';
+
+  @override
+  String get projectFieldNameLabel => 'اسم المشروع';
+
+  @override
+  String get projectFieldRemotePathLabel => 'المسار البعيد';
+
+  @override
+  String get projectFieldTypeLabel => 'نوع المشروع';
+
+  @override
+  String get projectFieldKeyLabel => 'مرجع مفتاح SSH (اختياري)';
+
+  @override
+  String get projectFieldKeyNone => 'استخدام مصادقة الخادم';
+
+  @override
+  String get projectFieldConnectionBehaviorLabel => 'سلوك الاتصال';
+
+  @override
+  String get projectFieldNotifyLabel => 'إشعارات الأوامر في الخلفية';
+
+  @override
+  String get projectFieldNotifySubtitle =>
+      'إرسال إشعار عند انتهاء الأمر أثناء وجود التطبيق في الخلفية.';
+
+  @override
+  String get projectErrorNameRequired => 'أدخل اسم المشروع.';
+
+  @override
+  String get projectErrorNameTooLong => 'يجب ألا يزيد اسم المشروع عن 100 حرف.';
+
+  @override
+  String get projectErrorRemotePathRequired => 'أدخل مسار المشروع البعيد.';
+
+  @override
+  String get projectErrorRemotePathInvalid =>
+      'يجب أن يكون المسار سطرًا واحدًا بدون أحرف فارغة.';
+
+  @override
+  String get projectErrorShortcutsInvalid =>
+      'كل مجموعة اختصارات تحتاج اسمًا، وكل اختصار يحتاج اسمًا وأمرًا من سطر واحد.';
+
+  @override
+  String get shortcutsEditorTitle => 'مجموعات الاختصارات والأوامر';
+
+  @override
+  String get shortcutsEditorHint =>
+      'اختيار أي اختصار يُدرجه في حقل الأوامر للمراجعة فقط ولا ينفّذه تلقائيًا.';
+
+  @override
+  String get shortcutAddGroupAction => 'إضافة مجموعة';
+
+  @override
+  String get shortcutAddItemAction => 'إضافة اختصار';
+
+  @override
+  String get shortcutGroupNameLabel => 'اسم المجموعة';
+
+  @override
+  String get shortcutNameLabel => 'اسم الاختصار';
+
+  @override
+  String get shortcutCommandLabel => 'أمر واحد';
+
+  @override
+  String get shortcutFavoriteTooltip => 'تبديل المفضلة';
+
+  @override
+  String get shortcutMoveUpTooltip => 'تحريك لأعلى';
+
+  @override
+  String get shortcutMoveDownTooltip => 'تحريك لأسفل';
+
+  @override
+  String get projectDetailsTitle => 'تفاصيل المشروع';
+
+  @override
+  String get projectDetailsNotFound => 'المشروع غير موجود.';
+
+  @override
+  String get projectDetailsTerminalTitle => 'الطرفية التفاعلية';
+
+  @override
+  String get projectDetailsTerminalPlaceholder =>
+      'ستتوفر طرفية SSH PTY التفاعلية والتبويبات في المرحلتين الخامسة والسادسة.';
+
+  @override
+  String get projectDetailsNotesTitle => 'ملاحظات المشروع';
+
+  @override
+  String get projectDetailsNotesHint =>
+      'ملاحظات نصية تُحفظ بشكل منفصل عن مخرجات الطرفية والسجل.';
+
+  @override
+  String get projectDetailsSaveNotesAction => 'حفظ الملاحظات';
+
+  @override
+  String get projectDetailsNotesSaved => 'تم حفظ ملاحظات المشروع.';
+
+  @override
+  String get projectDetailsDuplicateAction => 'تكرار المشروع';
+
+  @override
+  String get projectDetailsSaveTemplateAction => 'حفظ كقالب';
+
+  @override
+  String get projectDeleteConfirmTitle => 'حذف المشروع؟';
+
+  @override
+  String projectDeleteConfirmBody(String name) {
+    return 'سيؤدي هذا إلى حذف \"$name\" وملاحظاته واختصاراته. لن يتم حذف الخادم التابع له.';
+  }
+
+  @override
+  String get projectDuplicateDialogTitle => 'تكرار المشروع';
+
+  @override
+  String get projectDuplicateDialogNote =>
+      'يتم نسخ الإعدادات والاختصارات ومرجع مفتاح SSH الصالح فقط، دون الجلسات أو سجل الأوامر.';
+
+  @override
+  String get projectDuplicateDestinationServerLabel => 'الخادم الهدف';
+
+  @override
+  String get projectDuplicateAction => 'تكرار';
+
+  @override
+  String get projectDuplicateSuccess => 'تم تكرار المشروع.';
+
+  @override
+  String get templatesTitle => 'قوالب المشاريع';
+
+  @override
+  String get templatesBuiltInSection => 'القوالب المدمجة';
+
+  @override
+  String get templatesCustomSection => 'القوالب المخصصة';
+
+  @override
+  String get templatesCustomEmpty =>
+      'لا توجد قوالب مخصصة بعد. أنشئ قالبًا أو احفظه من مشروع حالي.';
+
+  @override
+  String get templatesBuiltInBadge => 'مدمج';
+
+  @override
+  String get templatesCustomBadge => 'مخصص';
+
+  @override
+  String get templatesAddAction => 'قالب جديد';
+
+  @override
+  String get templateFormAddTitle => 'قالب جديد';
+
+  @override
+  String get templateFormEditTitle => 'تعديل قالب';
+
+  @override
+  String get templateFieldNameLabel => 'اسم القالب';
+
+  @override
+  String get templateFieldDescriptionLabel => 'الوصف (اختياري)';
+
+  @override
+  String get templateNoSecretsNote =>
+      'تحتوي القوالب على مجموعات الاختصارات والأوامر فقط — ولا تتضمن أي بيانات اعتماد أو أسرار.';
+
+  @override
+  String get templateDeleteConfirmTitle => 'حذف القالب؟';
+
+  @override
+  String templateDeleteConfirmBody(String name) {
+    return 'هل تريد حذف القالب المخصص \"$name\" نهائيًا؟';
+  }
+
+  @override
+  String get templateSavedMessage => 'تم حفظ القالب.';
 }
