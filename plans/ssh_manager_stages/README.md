@@ -28,7 +28,7 @@ Allowed status transitions:
 | Stage | File | Status | User Accepted |
 |---|---|---|---|
 | 0 | [stage-00-codebase-audit.md](stage-00-codebase-audit.md) | Accepted | Yes |
-| 1 | [stage-01-technical-foundation.md](stage-01-technical-foundation.md) | Completed (Pending User Acceptance) | No |
+| 1 | [stage-01-technical-foundation.md](stage-01-technical-foundation.md) | Accepted | Yes |
 | 2 | [stage-02-local-data-and-security.md](stage-02-local-data-and-security.md) | Pending | No |
 | 3 | [stage-03-server-management-and-ssh-trust.md](stage-03-server-management-and-ssh-trust.md) | Pending | No |
 | 4 | [stage-04-projects-and-templates.md](stage-04-projects-and-templates.md) | Pending | No |
@@ -71,7 +71,7 @@ Allowed status transitions:
 - The hybrid visual direction is approved: shadcn-inspired general app UI and a purpose-built Warp-inspired Terminal, sharing semantic design tokens.
 - All 12 core architecture decisions (`ADR-0001`–`ADR-0012`) and all Stage 0 decisions (`SSHM-01`–`SSHM-17`, plus Localization in [ADR-0003](../../docs/architecture/adr/0003-localization-and-directionality.md)) are now **Approved** by the Product Owner.
 - Stage 1 ([stage-01-technical-foundation.md](stage-01-technical-foundation.md)) is execution-ready and incorporates all approved Stage 1 decisions (`minSdk = 29`, `applicationId = "com.mix_code.ssh_manager"`, Concept B "Pure Prompt" adaptive icon, `shared_preferences: ^2.5.6`, 3-tab bottom `NavigationBar` with quick 1-tap theme toggle, token-driven `AppTheme.fromTokens` with Neutral Zinc/Slate + Blue palette, hybrid tactile motion, `v0.1.0` doc version).
-- Stage 0 is now **Accepted** (`User Accepted: Yes`) in both this README and `stage-00-codebase-audit.md`. Stage 1 remains `Pending` and is ready to move to `In Progress` when the Product Owner explicitly starts implementation.
+- Stage 0 and Stage 1 are now **Accepted** (`User Accepted: Yes`) in this README and their respective stage files. Stage 2 remains `Pending` and ready to be prepared/started on Product Owner go-ahead.
 - Cross-document notes retained for visibility (do not silently alter approved requirements):
   - `SSHM-11` is now reconciled with `docs/idea/README.md` §15.3 (local, Project-level persistent insert-only command history, capped at `500` entries/Project, skipping no-echo/password input).
   - `docs/design/README.md` and `docs/design/design-system.md` still carry stale "proposal" wording for the approved hybrid visual direction.
