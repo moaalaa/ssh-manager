@@ -1,7 +1,7 @@
 # Stage 5 — Interactive SSH Terminal Core
 
-- **Status:** Pending
-- **User Accepted:** No
+- **Status:** Accepted
+- **User Accepted:** Yes
 
 ## Objective
 

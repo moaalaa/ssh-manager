@@ -936,4 +936,51 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get templateSavedMessage => 'تم حفظ القالب.';
+
+  @override
+  String get terminalTitle => 'الطرفية';
+
+  @override
+  String get terminalOpenAction => 'فتح الطرفية';
+
+  @override
+  String get terminalConnectAction => 'اتصال';
+
+  @override
+  String get terminalReconnectAction => 'إعادة الاتصال';
+
+  @override
+  String get terminalDisconnectAction => 'قطع الاتصال';
+
+  @override
+  String get terminalStatusRunning => 'قيد التنفيذ';
+
+  @override
+  String get terminalStatusSucceeded => 'مكتمل';
+
+  @override
+  String get terminalStatusTimedOut => 'انتهت المهلة';
+
+  @override
+  String get terminalStatusConnectionLost => 'انقطع الاتصال';
+
+  @override
+  String get terminalInterruptedRunningCommand =>
+      'انقطع الاتصال أثناء تنفيذ أمر. انتهت جلسة الصدفة السابقة ولم تتم استعادة عمليتها. أعد الاتصال لبدء جلسة جديدة.';
+
+  @override
+  String get terminalConnectionLostMessage =>
+      'انقطع اتصال SSH. أعد الاتصال لبدء جلسة جديدة.';
+
+  @override
+  String get terminalCommandInputHint => 'أدخل الأمر (Shift+Enter لسطر جديد)';
+
+  @override
+  String get terminalSendCommandTooltip => 'تنفيذ الأمر';
+
+  @override
+  String get terminalFontDecreaseTooltip => 'تصغير خط الطرفية';
+
+  @override
+  String get terminalFontIncreaseTooltip => 'تكبير خط الطرفية';
 }

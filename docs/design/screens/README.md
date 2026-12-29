@@ -17,7 +17,7 @@ Primary flow: Servers → Projects → Project Terminal. A server can contain mu
 | Projects | Projects list | Project name, path, type, state, search, create/edit/duplicate/delete | [Specified](projects.md#1-projects-list-serversserveridprojects) |
 | Projects | Add / edit project | Name, path, type/template, key reference, shortcuts, connection behavior, notes/settings | [Specified](projects.md#2-add--edit-project-serversserveridprojectsnew-serversserveridprojectsprojectidedit) |
 | Projects | Project details / notes | Project metadata and persistent plain-text notes | [Specified](projects.md#3-project-details-notes--settings-serversserveridprojectsprojectid) |
-| Terminal | Project terminal | Connection state, tabs, output, command input, terminal toolbar, shortcuts access | Specialized screen |
+| Terminal | Project terminal | Connection state, tabs, output, command input, terminal toolbar, shortcuts access | [Specified](terminal.md) |
 | Terminal | Terminal tabs management | Create, rename, reorder, switch, close; independent sessions | Interaction spec needed |
 | Sessions | Active sessions | Sessions by server, project, tab, and status | Inventory |
 | Shortcuts | Shortcuts browser | Global/project shortcuts, groups, favorites, variables, insert into input | Inventory |

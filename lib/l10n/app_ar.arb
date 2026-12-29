@@ -277,5 +277,20 @@
   "templateNoSecretsNote": "تحتوي القوالب على مجموعات الاختصارات والأوامر فقط — ولا تتضمن أي بيانات اعتماد أو أسرار.",
   "templateDeleteConfirmTitle": "حذف القالب؟",
   "templateDeleteConfirmBody": "هل تريد حذف القالب المخصص \"{name}\" نهائيًا؟",
-  "templateSavedMessage": "تم حفظ القالب."
+  "templateSavedMessage": "تم حفظ القالب.",
+  "terminalTitle": "الطرفية",
+  "terminalOpenAction": "فتح الطرفية",
+  "terminalConnectAction": "اتصال",
+  "terminalReconnectAction": "إعادة الاتصال",
+  "terminalDisconnectAction": "قطع الاتصال",
+  "terminalStatusRunning": "قيد التنفيذ",
+  "terminalStatusSucceeded": "مكتمل",
+  "terminalStatusTimedOut": "انتهت المهلة",
+  "terminalStatusConnectionLost": "انقطع الاتصال",
+  "terminalInterruptedRunningCommand": "انقطع الاتصال أثناء تنفيذ أمر. انتهت جلسة الصدفة السابقة ولم تتم استعادة عمليتها. أعد الاتصال لبدء جلسة جديدة.",
+  "terminalConnectionLostMessage": "انقطع اتصال SSH. أعد الاتصال لبدء جلسة جديدة.",
+  "terminalCommandInputHint": "أدخل الأمر (Shift+Enter لسطر جديد)",
+  "terminalSendCommandTooltip": "تنفيذ الأمر",
+  "terminalFontDecreaseTooltip": "تصغير خط الطرفية",
+  "terminalFontIncreaseTooltip": "تكبير خط الطرفية"
 }

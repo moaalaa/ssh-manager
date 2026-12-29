@@ -50,6 +50,7 @@ Delivers Server-owned Project CRUD, independent copies across Servers, plain-tex
 - `servers_providers.dart` (`serverProjectCountProvider`) and `ssh_keys_providers.dart` (`CompositeSshKeyUsageLookup`).
 - `app_routes.dart` / `app_router.dart`, `servers_list_screen.dart`, `server_details_screen.dart`, `settings_shell_view.dart`.
 - Does **not** create live SSH sessions, terminal tabs, or command history (Stages 5–6).
+- **Changed in v0.1.0:** Stage 5 wired `ProjectsListScreen` card taps to open `ProjectTerminalScreen` (`/servers/:serverId/projects/:projectId/terminal`, with a dedicated settings icon button for `ProjectDetailsScreen`) and replaced the Stage 4 placeholder in `ProjectDetailsScreen` with an **Open Terminal** button. See [docs/terminal_session.md](terminal_session.md).
 
 ## Tests
 

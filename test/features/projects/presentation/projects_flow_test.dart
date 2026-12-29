@@ -73,8 +73,8 @@ void main() {
       expect(find.text('Laravel API'), findsOneWidget);
       expect(find.text('/var/www/api'), findsOneWidget);
 
-      // Navigate into Project Details and save plain-text notes.
-      await tester.tap(find.text('Laravel API'));
+      // Navigate into Project Details via settings icon (card opens Terminal).
+      await tester.tap(find.byKey(const Key('project_details_icon_id-1')));
       await tester.pumpAndSettle();
 
       await tester.enterText(

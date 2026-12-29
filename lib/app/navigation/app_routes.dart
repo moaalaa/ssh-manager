@@ -47,6 +47,9 @@ final class AppRoutes {
   // Stage 5+ — Full-screen interactive Project Terminal (?tabId=<id>)
   static const String projectTerminal =
       '/servers/:serverId/projects/:projectId/terminal';
+
+  static String projectTerminalPath(String serverId, String projectId) =>
+      '/servers/$serverId/projects/$projectId/terminal';
   // Stage 8 — Skippable first-launch Onboarding
   static const String onboarding = '/onboarding';
 }

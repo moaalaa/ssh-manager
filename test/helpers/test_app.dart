@@ -26,6 +26,8 @@ import 'package:ssh_manager/features/app_lock/presentation/app_lock_providers.da
 import 'package:ssh_manager/features/ssh/domain/ssh_transport.dart';
 import 'package:ssh_manager/features/ssh_keys/domain/device_file_picker.dart';
 import 'package:ssh_manager/features/ssh_keys/presentation/ssh_keys_providers.dart';
+import 'package:ssh_manager/features/terminal/domain/terminal_pty_channel.dart';
+import 'package:ssh_manager/features/terminal/presentation/terminal_providers.dart';
 import 'package:ssh_manager/l10n/app_localizations.dart';
 
 import 'fake_app_private_directory.dart';
@@ -36,6 +38,7 @@ import 'fake_id_generator.dart';
 import 'fake_screen_security_service.dart';
 import 'fake_secret_store.dart';
 import 'fake_ssh_transport.dart';
+import 'fake_terminal_pty_transport.dart';
 import 'in_memory_app_preferences_repository.dart';
 
 /// Fast Argon2id parameters strictly for unit/widget tests.
@@ -84,6 +87,7 @@ Future<InMemoryAppPreferencesRepository> pumpSshManagerApp(
   Clock? clock,
   AppLockService? appLockService,
   SshTransport? sshTransport,
+  TerminalPtyTransport? terminalPtyTransport,
   DeviceFilePicker? deviceFilePicker,
   FakeIdGenerator? idGenerator,
   bool enableLockRedirect = false,
@@ -145,6 +149,8 @@ Future<InMemoryAppPreferencesRepository> pumpSshManagerApp(
         biometricAvailability: BiometricAvailability.available,
       );
   final effectiveTransport = sshTransport ?? FakeSshTransport();
+  final effectivePtyTransport =
+      terminalPtyTransport ?? FakeTerminalPtyTransport();
   final effectivePicker = deviceFilePicker ?? FakeDeviceFilePicker();
   final effectiveIdGen = idGenerator ?? FakeIdGenerator();
 
@@ -165,6 +171,7 @@ Future<InMemoryAppPreferencesRepository> pumpSshManagerApp(
     appLockServiceProvider.overrideWithValue(effectiveLockService),
     initialAppLockStateProvider.overrideWithValue(effectiveLockState),
     sshTransportProvider.overrideWithValue(effectiveTransport),
+    terminalPtyTransportProvider.overrideWithValue(effectivePtyTransport),
     deviceFilePickerProvider.overrideWithValue(effectivePicker),
     idGeneratorProvider.overrideWithValue(effectiveIdGen),
   ];

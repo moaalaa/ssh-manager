@@ -168,6 +168,12 @@ class _ProjectsListScreenState extends ConsumerState<ProjectsListScreen> {
                   _ProjectCard(
                     project: project,
                     onTap: () => context.push(
+                      AppRoutes.projectTerminalPath(
+                        widget.serverId,
+                        project.id,
+                      ),
+                    ),
+                    onDetailsTap: () => context.push(
                       AppRoutes.projectDetailsPath(widget.serverId, project.id),
                     ),
                   ),
@@ -189,10 +195,15 @@ class _ProjectsListScreenState extends ConsumerState<ProjectsListScreen> {
 }
 
 class _ProjectCard extends StatelessWidget {
-  const _ProjectCard({required this.project, required this.onTap});
+  const _ProjectCard({
+    required this.project,
+    required this.onTap,
+    required this.onDetailsTap,
+  });
 
   final Project project;
   final VoidCallback onTap;
+  final VoidCallback onDetailsTap;
 
   @override
   Widget build(BuildContext context) {
@@ -232,6 +243,12 @@ class _ProjectCard extends StatelessWidget {
               AppStatusBadge(
                 label: l10n.serverStatusDisconnected,
                 tone: AppStatusTone.neutral,
+              ),
+              IconButton(
+                key: Key('project_details_icon_${project.id}'),
+                tooltip: l10n.projectDetailsTitle,
+                icon: const Icon(Icons.settings_outlined),
+                onPressed: onDetailsTap,
               ),
             ],
           ),

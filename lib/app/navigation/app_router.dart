@@ -14,6 +14,7 @@ import '../../features/servers/presentation/server_details_screen.dart';
 import '../../features/servers/presentation/server_form_screen.dart';
 import '../../features/servers/presentation/ssh_config_import_screen.dart';
 import '../../features/ssh_keys/presentation/ssh_key_library_screen.dart';
+import '../../features/terminal/presentation/project_terminal_screen.dart';
 import '../shell/app_shell_scaffold.dart';
 import '../shell/route_error_screen.dart';
 import '../shell/servers_shell_view.dart';
@@ -130,6 +131,14 @@ GoRouter createAppRouter({
         builder: (context, state) => ProjectFormScreen(
           serverId: state.pathParameters['serverId']!,
           projectId: state.pathParameters['projectId'],
+        ),
+      ),
+      GoRoute(
+        path: AppRoutes.projectTerminal,
+        parentNavigatorKey: rootNavigatorKey,
+        builder: (context, state) => ProjectTerminalScreen(
+          serverId: state.pathParameters['serverId']!,
+          projectId: state.pathParameters['projectId']!,
         ),
       ),
       GoRoute(

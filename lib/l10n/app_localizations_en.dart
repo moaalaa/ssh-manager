@@ -938,4 +938,52 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get templateSavedMessage => 'Template saved.';
+
+  @override
+  String get terminalTitle => 'Terminal';
+
+  @override
+  String get terminalOpenAction => 'Open Terminal';
+
+  @override
+  String get terminalConnectAction => 'Connect';
+
+  @override
+  String get terminalReconnectAction => 'Reconnect';
+
+  @override
+  String get terminalDisconnectAction => 'Disconnect';
+
+  @override
+  String get terminalStatusRunning => 'Running';
+
+  @override
+  String get terminalStatusSucceeded => 'Completed';
+
+  @override
+  String get terminalStatusTimedOut => 'Timed Out';
+
+  @override
+  String get terminalStatusConnectionLost => 'Connection Lost';
+
+  @override
+  String get terminalInterruptedRunningCommand =>
+      'Connection lost while a command was running. The previous shell session ended and its process was not restored. Reconnect to start a new shell.';
+
+  @override
+  String get terminalConnectionLostMessage =>
+      'SSH connection dropped. Reconnect to start a new Login Shell.';
+
+  @override
+  String get terminalCommandInputHint =>
+      'Enter command (Shift+Enter for newline)';
+
+  @override
+  String get terminalSendCommandTooltip => 'Run command';
+
+  @override
+  String get terminalFontDecreaseTooltip => 'Decrease terminal font size';
+
+  @override
+  String get terminalFontIncreaseTooltip => 'Increase terminal font size';
 }

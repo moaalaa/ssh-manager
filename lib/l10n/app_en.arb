@@ -560,5 +560,20 @@
       }
     }
   },
-  "templateSavedMessage": "Template saved."
+  "templateSavedMessage": "Template saved.",
+  "terminalTitle": "Terminal",
+  "terminalOpenAction": "Open Terminal",
+  "terminalConnectAction": "Connect",
+  "terminalReconnectAction": "Reconnect",
+  "terminalDisconnectAction": "Disconnect",
+  "terminalStatusRunning": "Running",
+  "terminalStatusSucceeded": "Completed",
+  "terminalStatusTimedOut": "Timed Out",
+  "terminalStatusConnectionLost": "Connection Lost",
+  "terminalInterruptedRunningCommand": "Connection lost while a command was running. The previous shell session ended and its process was not restored. Reconnect to start a new shell.",
+  "terminalConnectionLostMessage": "SSH connection dropped. Reconnect to start a new Login Shell.",
+  "terminalCommandInputHint": "Enter command (Shift+Enter for newline)",
+  "terminalSendCommandTooltip": "Run command",
+  "terminalFontDecreaseTooltip": "Decrease terminal font size",
+  "terminalFontIncreaseTooltip": "Increase terminal font size"
 }

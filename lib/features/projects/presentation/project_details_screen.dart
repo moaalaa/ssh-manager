@@ -190,11 +190,17 @@ class _ProjectDetailsScreenState extends ConsumerState<ProjectDetailsScreen> {
                         color: colors.foreground,
                       ),
                     ),
-                    SizedBox(height: spacing.xxs),
-                    Text(
-                      l10n.projectDetailsTerminalPlaceholder,
-                      style: textTheme.bodySmall?.copyWith(
-                        color: colors.mutedForeground,
+                    SizedBox(height: spacing.sm),
+                    AppButton(
+                      key: const Key('project_open_terminal_button'),
+                      label: l10n.terminalOpenAction,
+                      variant: AppButtonVariant.primary,
+                      leadingIcon: Icons.terminal,
+                      onPressed: () => context.push(
+                        AppRoutes.projectTerminalPath(
+                          widget.serverId,
+                          project.id,
+                        ),
                       ),
                     ),
                   ],

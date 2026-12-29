@@ -1762,6 +1762,96 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Template saved.'**
   String get templateSavedMessage;
+
+  /// No description provided for @terminalTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Terminal'**
+  String get terminalTitle;
+
+  /// No description provided for @terminalOpenAction.
+  ///
+  /// In en, this message translates to:
+  /// **'Open Terminal'**
+  String get terminalOpenAction;
+
+  /// No description provided for @terminalConnectAction.
+  ///
+  /// In en, this message translates to:
+  /// **'Connect'**
+  String get terminalConnectAction;
+
+  /// No description provided for @terminalReconnectAction.
+  ///
+  /// In en, this message translates to:
+  /// **'Reconnect'**
+  String get terminalReconnectAction;
+
+  /// No description provided for @terminalDisconnectAction.
+  ///
+  /// In en, this message translates to:
+  /// **'Disconnect'**
+  String get terminalDisconnectAction;
+
+  /// No description provided for @terminalStatusRunning.
+  ///
+  /// In en, this message translates to:
+  /// **'Running'**
+  String get terminalStatusRunning;
+
+  /// No description provided for @terminalStatusSucceeded.
+  ///
+  /// In en, this message translates to:
+  /// **'Completed'**
+  String get terminalStatusSucceeded;
+
+  /// No description provided for @terminalStatusTimedOut.
+  ///
+  /// In en, this message translates to:
+  /// **'Timed Out'**
+  String get terminalStatusTimedOut;
+
+  /// No description provided for @terminalStatusConnectionLost.
+  ///
+  /// In en, this message translates to:
+  /// **'Connection Lost'**
+  String get terminalStatusConnectionLost;
+
+  /// No description provided for @terminalInterruptedRunningCommand.
+  ///
+  /// In en, this message translates to:
+  /// **'Connection lost while a command was running. The previous shell session ended and its process was not restored. Reconnect to start a new shell.'**
+  String get terminalInterruptedRunningCommand;
+
+  /// No description provided for @terminalConnectionLostMessage.
+  ///
+  /// In en, this message translates to:
+  /// **'SSH connection dropped. Reconnect to start a new Login Shell.'**
+  String get terminalConnectionLostMessage;
+
+  /// No description provided for @terminalCommandInputHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Enter command (Shift+Enter for newline)'**
+  String get terminalCommandInputHint;
+
+  /// No description provided for @terminalSendCommandTooltip.
+  ///
+  /// In en, this message translates to:
+  /// **'Run command'**
+  String get terminalSendCommandTooltip;
+
+  /// No description provided for @terminalFontDecreaseTooltip.
+  ///
+  /// In en, this message translates to:
+  /// **'Decrease terminal font size'**
+  String get terminalFontDecreaseTooltip;
+
+  /// No description provided for @terminalFontIncreaseTooltip.
+  ///
+  /// In en, this message translates to:
+  /// **'Increase terminal font size'**
+  String get terminalFontIncreaseTooltip;
 }
 
 class _AppLocalizationsDelegate
