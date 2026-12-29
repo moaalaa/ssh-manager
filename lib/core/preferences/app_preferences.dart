@@ -1,0 +1,119 @@
+import 'app_locale.dart';
+import 'app_theme_preference.dart';
+import 'terminal_theme_id.dart';
+
+/// Immutable, versioned non-secret UI preferences for SSH Manager.
+///
+/// Implements value equality (`==` and `hashCode`) so Riverpod 3 skips
+/// redundant rebuilds when preferences do not change.
+class AppPreferences {
+  const AppPreferences({
+    this.locale = AppLocale.system,
+    this.themePreference = AppThemePreference.system,
+    this.terminalTheme = TerminalThemeId.dark,
+    this.schemaVersion = currentSchemaVersion,
+  });
+
+  static const int currentSchemaVersion = 1;
+
+  final AppLocale locale;
+  final AppThemePreference themePreference;
+  final TerminalThemeId terminalTheme;
+  final int schemaVersion;
+
+  AppPreferences copyWith({
+    AppLocale? locale,
+    AppThemePreference? themePreference,
+    TerminalThemeId? terminalTheme,
+    int? schemaVersion,
+  }) {
+    return AppPreferences(
+      locale: locale ?? this.locale,
+      themePreference: themePreference ?? this.themePreference,
+      terminalTheme: terminalTheme ?? this.terminalTheme,
+      schemaVersion: schemaVersion ?? this.schemaVersion,
+    );
+  }
+
+  Map<String, Object?> toJson() {
+    return <String, Object?>{
+      'schemaVersion': schemaVersion,
+      'locale': locale.value,
+      'themePreference': themePreference.value,
+      'terminalTheme': terminalTheme.value,
+    };
+  }
+
+  factory AppPreferences.fromJson(Map<String, Object?> json) {
+    final Object? rawSchemaVersion = json['schemaVersion'];
+    final int schemaVersion;
+    if (rawSchemaVersion == null) {
+      schemaVersion = currentSchemaVersion;
+    } else if (rawSchemaVersion is int) {
+      schemaVersion = rawSchemaVersion;
+    } else {
+      throw FormatException(
+        'Expected int for schemaVersion, got ${rawSchemaVersion.runtimeType}',
+      );
+    }
+
+    final Object? rawLocale = json['locale'];
+    final AppLocale locale;
+    if (rawLocale == null) {
+      locale = AppLocale.system;
+    } else if (rawLocale is String) {
+      locale = AppLocale.fromValue(rawLocale);
+    } else {
+      throw FormatException(
+        'Expected String for locale, got ${rawLocale.runtimeType}',
+      );
+    }
+
+    final Object? rawThemePreference = json['themePreference'];
+    final AppThemePreference themePreference;
+    if (rawThemePreference == null) {
+      themePreference = AppThemePreference.system;
+    } else if (rawThemePreference is String) {
+      themePreference = AppThemePreference.fromValue(rawThemePreference);
+    } else {
+      throw FormatException(
+        'Expected String for themePreference, got '
+        '${rawThemePreference.runtimeType}',
+      );
+    }
+
+    final Object? rawTerminalTheme = json['terminalTheme'];
+    final TerminalThemeId terminalTheme;
+    if (rawTerminalTheme == null) {
+      terminalTheme = TerminalThemeId.dark;
+    } else if (rawTerminalTheme is String) {
+      terminalTheme = TerminalThemeId.fromValue(rawTerminalTheme);
+    } else {
+      throw FormatException(
+        'Expected String for terminalTheme, got '
+        '${rawTerminalTheme.runtimeType}',
+      );
+    }
+
+    return AppPreferences(
+      locale: locale,
+      themePreference: themePreference,
+      terminalTheme: terminalTheme,
+      schemaVersion: schemaVersion,
+    );
+  }
+
+  @override
+  bool operator ==(Object other) {
+    return identical(this, other) ||
+        (other is AppPreferences &&
+            other.locale == locale &&
+            other.themePreference == themePreference &&
+            other.terminalTheme == terminalTheme &&
+            other.schemaVersion == schemaVersion);
+  }
+
+  @override
+  int get hashCode =>
+      Object.hash(locale, themePreference, terminalTheme, schemaVersion);
+}

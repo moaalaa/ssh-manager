@@ -1,0 +1,137 @@
+{
+  "@@locale": "en",
+  "appTitle": "SSH Manager",
+  "@appTitle": {
+    "description": "Application title"
+  },
+  "navServers": "Servers",
+  "@navServers": {
+    "description": "Bottom navigation label for Servers tab"
+  },
+  "navSessions": "Sessions",
+  "@navSessions": {
+    "description": "Bottom navigation label for Sessions tab"
+  },
+  "navSettings": "Settings",
+  "@navSettings": {
+    "description": "Bottom navigation label for Settings tab"
+  },
+  "toggleThemeTooltip": "Switch light or dark theme",
+  "@toggleThemeTooltip": {
+    "description": "Tooltip for the quick theme toggle button in the top app bar"
+  },
+  "serversEmptyTitle": "No servers configured yet",
+  "@serversEmptyTitle": {
+    "description": "Empty state title on the Servers shell screen"
+  },
+  "serversEmptyDescription": "Your direct SSH servers, projects, and terminals will appear here in upcoming stages.",
+  "@serversEmptyDescription": {
+    "description": "Empty state description on the Servers shell screen"
+  },
+  "serversFlowCaption": "Servers → Projects → Project Terminal",
+  "@serversFlowCaption": {
+    "description": "Primary product navigation flow summary shown on the Servers shell card"
+  },
+  "sessionsEmptyTitle": "No active SSH sessions",
+  "@sessionsEmptyTitle": {
+    "description": "Empty state title on the Sessions shell screen"
+  },
+  "sessionsEmptyDescription": "Open terminal sessions across servers and projects will be tracked here.",
+  "@sessionsEmptyDescription": {
+    "description": "Empty state description on the Sessions shell screen"
+  },
+  "activeSessionCount": "{count, plural, =0{No active sessions} =1{1 active session} other{{count} active sessions}}",
+  "@activeSessionCount": {
+    "description": "Pluralized count of currently active SSH sessions",
+    "placeholders": {
+      "count": {
+        "type": "int",
+        "example": "2"
+      }
+    }
+  },
+  "settingsLanguageTitle": "App Language",
+  "@settingsLanguageTitle": {
+    "description": "Heading for the language preference section"
+  },
+  "settingsLanguageSubtitle": "Choose app language independently of your device setting.",
+  "@settingsLanguageSubtitle": {
+    "description": "Subtitle explaining independent language preference"
+  },
+  "languageSystem": "System",
+  "@languageSystem": {
+    "description": "Follow system language option"
+  },
+  "languageEnglish": "English",
+  "@languageEnglish": {
+    "description": "English language option"
+  },
+  "languageArabic": "العربية",
+  "@languageArabic": {
+    "description": "Arabic language option"
+  },
+  "settingsAppThemeTitle": "App Theme",
+  "@settingsAppThemeTitle": {
+    "description": "Heading for the application theme section"
+  },
+  "settingsAppThemeSubtitle": "Changes apply immediately and are saved on this device.",
+  "@settingsAppThemeSubtitle": {
+    "description": "Subtitle explaining instant theme switching and persistence"
+  },
+  "themeSystem": "System",
+  "@themeSystem": {
+    "description": "Follow system brightness option"
+  },
+  "themeLight": "Light",
+  "@themeLight": {
+    "description": "Light theme option"
+  },
+  "themeDark": "Dark",
+  "@themeDark": {
+    "description": "Dark theme option"
+  },
+  "settingsTerminalThemeTitle": "Terminal Theme",
+  "@settingsTerminalThemeTitle": {
+    "description": "Heading for the terminal color scheme section"
+  },
+  "settingsTerminalThemeSubtitle": "Independent from the app theme. Terminal content always remains LTR.",
+  "@settingsTerminalThemeSubtitle": {
+    "description": "Subtitle explaining independent terminal theme and LTR rule"
+  },
+  "terminalThemeDark": "Dark",
+  "@terminalThemeDark": {
+    "description": "Built-in Dark terminal theme"
+  },
+  "terminalThemeLight": "Light",
+  "@terminalThemeLight": {
+    "description": "Built-in Light terminal theme"
+  },
+  "terminalThemeDracula": "Dracula",
+  "@terminalThemeDracula": {
+    "description": "Built-in Dracula terminal theme"
+  },
+  "terminalThemeNord": "Nord",
+  "@terminalThemeNord": {
+    "description": "Built-in Nord terminal theme"
+  },
+  "terminalThemeOneDark": "One Dark",
+  "@terminalThemeOneDark": {
+    "description": "Built-in One Dark terminal theme"
+  },
+  "terminalPreviewLabel": "LTR preview",
+  "@terminalPreviewLabel": {
+    "description": "Caption above the terminal theme preview swatch"
+  },
+  "routeErrorTitle": "Page not found",
+  "@routeErrorTitle": {
+    "description": "Title on the fallback unknown-route error screen"
+  },
+  "routeErrorDescription": "The requested location could not be opened.",
+  "@routeErrorDescription": {
+    "description": "Description on the fallback unknown-route error screen"
+  },
+  "backToServers": "Back to Servers",
+  "@backToServers": {
+    "description": "Action button returning from an invalid route to Servers"
+  }
+}

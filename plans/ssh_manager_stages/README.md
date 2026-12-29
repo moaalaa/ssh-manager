@@ -28,7 +28,7 @@ Allowed status transitions:
 | Stage | File | Status | User Accepted |
 |---|---|---|---|
 | 0 | [stage-00-codebase-audit.md](stage-00-codebase-audit.md) | Accepted | Yes |
-| 1 | [stage-01-technical-foundation.md](stage-01-technical-foundation.md) | Pending | No |
+| 1 | [stage-01-technical-foundation.md](stage-01-technical-foundation.md) | Completed (Pending User Acceptance) | No |
 | 2 | [stage-02-local-data-and-security.md](stage-02-local-data-and-security.md) | Pending | No |
 | 3 | [stage-03-server-management-and-ssh-trust.md](stage-03-server-management-and-ssh-trust.md) | Pending | No |
 | 4 | [stage-04-projects-and-templates.md](stage-04-projects-and-templates.md) | Pending | No |

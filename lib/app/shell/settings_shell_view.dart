@@ -1,0 +1,292 @@
+import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:material_ui/material_ui.dart';
+
+import '../../core/preferences/app_locale.dart';
+import '../../core/preferences/app_preferences.dart';
+import '../../core/preferences/app_theme_preference.dart';
+import '../../core/preferences/terminal_theme_id.dart';
+import '../../l10n/app_localizations.dart';
+import '../../shared/design_system/components/app_surface_card.dart';
+import '../../shared/design_system/components/ltr_boundary.dart';
+import '../../shared/design_system/tokens/design_system_context.dart';
+import '../../shared/design_system/tokens/terminal_theme_tokens.dart';
+import '../bootstrap/app_preferences_providers.dart';
+
+/// Stage 1 Settings shell providing working, persisted language, app theme,
+/// and independent terminal theme switching with an LTR preview swatch.
+class SettingsShellView extends ConsumerWidget {
+  const SettingsShellView({super.key});
+
+  @override
+  Widget build(BuildContext context, WidgetRef ref) {
+    final l10n = AppLocalizations.of(context)!;
+    final prefs =
+        ref.watch(appPreferencesControllerProvider).value ??
+        const AppPreferences();
+    final controller = ref.read(appPreferencesControllerProvider.notifier);
+    final spacing = context.spacing;
+
+    return ListView(
+      padding: EdgeInsetsDirectional.symmetric(
+        horizontal: spacing.screenHorizontal,
+        vertical: spacing.md,
+      ),
+      children: <Widget>[
+        _SectionCard(
+          title: l10n.settingsLanguageTitle,
+          subtitle: l10n.settingsLanguageSubtitle,
+          child: Wrap(
+            spacing: spacing.xs,
+            runSpacing: spacing.xs,
+            children: <Widget>[
+              for (final option in AppLocale.values)
+                _PreferenceChip(
+                  key: Key('locale_option_${option.value}'),
+                  label: _localeLabel(l10n, option),
+                  selected: prefs.locale == option,
+                  onSelected: () => controller.setLocale(option),
+                ),
+            ],
+          ),
+        ),
+        SizedBox(height: spacing.sectionGap),
+        _SectionCard(
+          title: l10n.settingsAppThemeTitle,
+          subtitle: l10n.settingsAppThemeSubtitle,
+          child: Wrap(
+            spacing: spacing.xs,
+            runSpacing: spacing.xs,
+            children: <Widget>[
+              for (final option in AppThemePreference.values)
+                _PreferenceChip(
+                  key: Key('theme_option_${option.value}'),
+                  label: _themeLabel(l10n, option),
+                  selected: prefs.themePreference == option,
+                  onSelected: () => controller.setThemePreference(option),
+                ),
+            ],
+          ),
+        ),
+        SizedBox(height: spacing.sectionGap),
+        _SectionCard(
+          title: l10n.settingsTerminalThemeTitle,
+          subtitle: l10n.settingsTerminalThemeSubtitle,
+          child: Column(
+            crossAxisAlignment: CrossAxisAlignment.stretch,
+            children: <Widget>[
+              Wrap(
+                spacing: spacing.xs,
+                runSpacing: spacing.xs,
+                children: <Widget>[
+                  for (final option in TerminalThemeId.values)
+                    _PreferenceChip(
+                      key: Key('terminal_theme_option_${option.value}'),
+                      label: _terminalThemeLabel(l10n, option),
+                      selected: prefs.terminalTheme == option,
+                      onSelected: () => controller.setTerminalTheme(option),
+                    ),
+                ],
+              ),
+              SizedBox(height: spacing.md),
+              _TerminalPreviewSwatch(
+                label: l10n.terminalPreviewLabel,
+                tokens: TerminalThemeTokens.fromId(prefs.terminalTheme),
+              ),
+            ],
+          ),
+        ),
+      ],
+    );
+  }
+
+  String _localeLabel(AppLocalizations l10n, AppLocale locale) {
+    return switch (locale) {
+      AppLocale.system => l10n.languageSystem,
+      AppLocale.english => l10n.languageEnglish,
+      AppLocale.arabic => l10n.languageArabic,
+    };
+  }
+
+  String _themeLabel(AppLocalizations l10n, AppThemePreference theme) {
+    return switch (theme) {
+      AppThemePreference.system => l10n.themeSystem,
+      AppThemePreference.light => l10n.themeLight,
+      AppThemePreference.dark => l10n.themeDark,
+    };
+  }
+
+  String _terminalThemeLabel(AppLocalizations l10n, TerminalThemeId theme) {
+    return switch (theme) {
+      TerminalThemeId.dark => l10n.terminalThemeDark,
+      TerminalThemeId.light => l10n.terminalThemeLight,
+      TerminalThemeId.dracula => l10n.terminalThemeDracula,
+      TerminalThemeId.nord => l10n.terminalThemeNord,
+      TerminalThemeId.oneDark => l10n.terminalThemeOneDark,
+    };
+  }
+}
+
+class _SectionCard extends StatelessWidget {
+  const _SectionCard({
+    required this.title,
+    required this.subtitle,
+    required this.child,
+  });
+
+  final String title;
+  final String subtitle;
+  final Widget child;
+
+  @override
+  Widget build(BuildContext context) {
+    final colors = context.colors;
+    final spacing = context.spacing;
+    final textTheme = Theme.of(context).textTheme;
+
+    return AppSurfaceCard(
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: <Widget>[
+          Semantics(
+            header: true,
+            child: Text(
+              title,
+              style: textTheme.titleMedium?.copyWith(
+                color: colors.foreground,
+                fontWeight: FontWeight.w600,
+              ),
+            ),
+          ),
+          SizedBox(height: spacing.xxs),
+          Text(
+            subtitle,
+            style: textTheme.bodySmall?.copyWith(color: colors.mutedForeground),
+          ),
+          SizedBox(height: spacing.md),
+          child,
+        ],
+      ),
+    );
+  }
+}
+
+class _PreferenceChip extends StatelessWidget {
+  const _PreferenceChip({
+    super.key,
+    required this.label,
+    required this.selected,
+    required this.onSelected,
+  });
+
+  final String label;
+  final bool selected;
+  final VoidCallback onSelected;
+
+  @override
+  Widget build(BuildContext context) {
+    final colors = context.colors;
+    final radii = context.radii;
+    final sizing = context.sizing;
+
+    return ChoiceChip(
+      label: Text(label),
+      selected: selected,
+      onSelected: (_) => onSelected(),
+      showCheckmark: false,
+      materialTapTargetSize: MaterialTapTargetSize.padded,
+      padding: const EdgeInsetsDirectional.symmetric(
+        horizontal: 12,
+        vertical: 8,
+      ),
+      visualDensity: VisualDensity.standard,
+      backgroundColor: colors.elevatedSurface,
+      selectedColor: colors.primary,
+      side: BorderSide(color: selected ? colors.primary : colors.border),
+      shape: RoundedRectangleBorder(
+        borderRadius: BorderRadius.circular(radii.control),
+      ),
+      labelStyle: Theme.of(context).textTheme.labelLarge?.copyWith(
+        color: selected ? colors.onPrimary : colors.foreground,
+        fontWeight: selected ? FontWeight.w600 : FontWeight.w500,
+      ),
+      iconTheme: IconThemeData(size: sizing.iconSm),
+    );
+  }
+}
+
+class _TerminalPreviewSwatch extends StatelessWidget {
+  const _TerminalPreviewSwatch({required this.label, required this.tokens});
+
+  final String label;
+  final TerminalThemeTokens tokens;
+
+  @override
+  Widget build(BuildContext context) {
+    final spacing = context.spacing;
+    final radii = context.radii;
+    final colors = context.colors;
+
+    return Column(
+      crossAxisAlignment: CrossAxisAlignment.start,
+      children: <Widget>[
+        Text(
+          label,
+          style: Theme.of(context).textTheme.labelSmall
+              ?.copyWith(color: colors.mutedForeground),
+        ),
+        SizedBox(height: spacing.xs),
+        LtrBoundary(
+          key: const Key('terminal_preview_ltr_boundary'),
+          child: Container(
+            width: double.infinity,
+            padding: EdgeInsets.all(spacing.sm),
+            decoration: BoxDecoration(
+              color: tokens.background,
+              borderRadius: BorderRadius.circular(radii.terminalSurface),
+              border: Border.all(color: colors.border),
+            ),
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: <Widget>[
+                Text(
+                  r'user@server:/var/www/app$ ls -la',
+                  style: TextStyle(
+                    fontFamily: 'monospace',
+                    fontSize: tokens.defaultFontSize,
+                    color: tokens.foreground,
+                  ),
+                ),
+                SizedBox(height: spacing.xxs),
+                Text(
+                  'drwxr-xr-x  app  storage  public',
+                  style: TextStyle(
+                    fontFamily: 'monospace',
+                    fontSize: tokens.defaultFontSize - 1,
+                    color: tokens.ansiColors[2],
+                  ),
+                ),
+                SizedBox(height: spacing.xs),
+                Row(
+                  children: <Widget>[
+                    for (var i = 1; i <= 6; i++)
+                      Container(
+                        width: 14,
+                        height: 6,
+                        margin: const EdgeInsets.only(right: 4),
+                        decoration: BoxDecoration(
+                          color: tokens.ansiColors[i],
+                          borderRadius: BorderRadius.circular(2),
+                        ),
+                      ),
+                    const Spacer(),
+                    Container(width: 8, height: 14, color: tokens.cursor),
+                  ],
+                ),
+              ],
+            ),
+          ),
+        ),
+      ],
+    );
+  }
+}

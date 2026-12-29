@@ -1,6 +1,6 @@
 # Stage 1 — Technical Foundation & App Shell
 
-- **Status:** Pending
+- **Status:** Completed (Pending User Acceptance)
 - **User Accepted:** No
 
 ## 1. Objective
@@ -260,20 +260,20 @@ flutter build apk --debug
 
 ## 13. Acceptance Criteria & Definition of Done
 
-- [ ] Stage 0 accepted (`User Accepted: Yes`) recorded in both `README.md` and `stage-00-codebase-audit.md` before implementation started.
-- [ ] `flutter_riverpod: ^3.5.0`, `go_router: ^18.2.1`, `shared_preferences: ^2.5.6`, `flutter_localizations`, and `intl` installed; zero `build_runner`/codegen packages; zero Drift/crypto/SSH/terminal/UI-kit packages.
-- [ ] `minSdk = 29`, `namespace = "com.mix_code.ssh_manager"`, and `applicationId = "com.mix_code.ssh_manager"` set in `android/app/build.gradle.kts`; `MainActivity.kt` moved to `com/mix_code/ssh_manager/` (still extending `FlutterActivity`); old `com/example/ssh_manager/` removed; `AndroidManifest.xml` untouched.
-- [ ] `lib/core/preferences/` has zero `flutter`, `material_ui`, `shared_preferences`, or `riverpod` imports; all enums persist explicit string `value` (never `.index`).
-- [ ] `SharedPreferencesAppPreferencesRepository` stores ONLY non-secret UI prefs and persists language, app theme, and terminal theme across simulated cold restarts.
-- [ ] Zero legacy Riverpod 2 APIs (`StateProvider`, `StateNotifier`, `StateNotifierProvider`).
-- [ ] Single stable `Provider<GoRouter>` with 3-tab bottom `NavigationBar`; terminal tabs are NOT routes.
-- [ ] Arabic RTL / English LTR work independently of device locale; `LtrBoundary` remains LTR under Arabic locale; all Stage 1 user-facing strings come from ARB files.
-- [ ] Light/Dark Neutral Zinc/Slate + Blue app themes (via `AppTheme.fromTokens` + `context.*` accessors, zero hard-coded `Color(0x...)`/`Colors.*` in shell/components) and all 5 independent terminal theme tokens exist and pass contrast/unit tests; quick 1-tap AppBar theme toggle works from any shell screen and persists immediately; only the 4 justified Stage 1 UI primitives are implemented with hybrid tactile motion honoring Reduce Motion.
-- [ ] Concept B ("Pure Prompt") master SVG, Android Adaptive Icon XMLs (`background`/`foreground`/`monochrome` + `mipmap-anydpi-v26`), and updated fallback mipmap PNGs are in place.
-- [ ] Zero empty folders under `lib/` or `test/`, and zero Phase B / SFTP references.
-- [ ] All verification commands in §12 pass with zero issues/regressions.
-- [ ] `docs/app_foundation.md` created (`Version added: v0.1.0`) matching actual code and tests.
-- [ ] `plans/ssh_manager_stages/README.md` and this file updated to `Status: Completed (Pending User Acceptance)` and `User Accepted: No`, then **STOP** for Product Owner acceptance.
+- [x] Stage 0 accepted (`User Accepted: Yes`) recorded in both `README.md` and `stage-00-codebase-audit.md` before implementation started.
+- [x] `flutter_riverpod: ^3.5.0`, `go_router: ^18.2.1`, `shared_preferences: ^2.5.6`, `flutter_localizations`, and `intl` installed; zero `build_runner`/codegen packages; zero Drift/crypto/SSH/terminal/UI-kit packages.
+- [x] `minSdk = 29`, `namespace = "com.mix_code.ssh_manager"`, and `applicationId = "com.mix_code.ssh_manager"` set in `android/app/build.gradle.kts`; `MainActivity.kt` moved to `com/mix_code/ssh_manager/` (still extending `FlutterActivity`); old `com/example/ssh_manager/` removed; `AndroidManifest.xml` untouched.
+- [x] `lib/core/preferences/` has zero `flutter`, `material_ui`, `shared_preferences`, or `riverpod` imports; all enums persist explicit string `value` (never `.index`).
+- [x] `SharedPreferencesAppPreferencesRepository` stores ONLY non-secret UI prefs and persists language, app theme, and terminal theme across simulated cold restarts.
+- [x] Zero legacy Riverpod 2 APIs (`StateProvider`, `StateNotifier`, `StateNotifierProvider`).
+- [x] Single stable `Provider<GoRouter>` with 3-tab bottom `NavigationBar`; terminal tabs are NOT routes.
+- [x] Arabic RTL / English LTR work independently of device locale; `LtrBoundary` remains LTR under Arabic locale; all Stage 1 user-facing strings come from ARB files.
+- [x] Light/Dark Neutral Zinc/Slate + Blue app themes (via `AppTheme.fromTokens` + `context.*` accessors, zero hard-coded `Color(0x...)`/`Colors.*` in shell/components) and all 5 independent terminal theme tokens exist and pass contrast/unit tests; quick 1-tap AppBar theme toggle works from any shell screen and persists immediately; only the 4 justified Stage 1 UI primitives are implemented with hybrid tactile motion honoring Reduce Motion.
+- [x] Concept B ("Pure Prompt") master SVG, Android Adaptive Icon XMLs (`background`/`foreground`/`monochrome` + `mipmap-anydpi-v26`), and updated fallback mipmap PNGs are in place.
+- [x] Zero empty folders under `lib/` or `test/`, and zero Phase B / SFTP references.
+- [x] Verification commands pass with zero issues/regressions (`flutter gen-l10n`, `dart format`, `flutter analyze --no-pub`, targeted + full `flutter test` `39/39`; Android APK verified via `flutter build apk --debug --target-platform android-arm64 --android-project-arg=kotlin.incremental=false` after Windows file-lock errors on multi-ABI defaults — see `docs/app_foundation.md` Notes).
+- [x] `docs/app_foundation.md` created (`Version added: v0.1.0`) matching actual code and tests.
+- [x] `plans/ssh_manager_stages/README.md` and this file updated to `Status: Completed (Pending User Acceptance)` and `User Accepted: No`, then **STOP** for Product Owner acceptance.
 
 ## 14. Risks & Technical Constraints
 

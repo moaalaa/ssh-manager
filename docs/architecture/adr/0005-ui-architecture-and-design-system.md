@@ -39,13 +39,13 @@ Verified repository facts:
      | `surface` | `#F4F4F5` (zinc-100) | `#18181B` (zinc-900) |
      | `elevatedSurface` | `#FFFFFF` | `#27272A` (zinc-800) |
      | `foreground` | `#09090B` (zinc-950) | `#FAFAFA` (zinc-50) |
-     | `mutedForeground` | `#71717A` (zinc-500) | `#A1A1AA` (zinc-400) |
+     | `mutedForeground` | `#52525B` (zinc-600, ≥6.8:1) | `#A1A1AA` (zinc-400, ≥5.2:1) |
      | `border` | `#E4E4E7` (zinc-200) | `#27272A` (zinc-800) |
      | `inputBorder` | `#71717A` (zinc-500, ≥3:1) | `#71717A` (zinc-500, ≥3:1) |
      | `primary` / `onPrimary` | `#18181B` / `#FAFAFA` | `#FAFAFA` / `#18181B` |
      | `secondary` / `onSecondary` | `#F4F4F5` / `#18181B` | `#27272A` / `#FAFAFA` |
-     | `accent` | `#2563EB` | `#3B82F6` |
-     | `destructive` | `#DC2626` | `#EF4444` |
+     | `accent` / `onAccent` | `#2563EB` / `#FAFAFA` (≥4.9:1) | `#3B82F6` / `#09090B` (≥5.4:1) |
+     | `destructive` / `onDestructive` | `#DC2626` / `#FAFAFA` (≥4.6:1) | `#DC2626` / `#FAFAFA` (≥4.6:1) |
      | `success` | `#16A34A` | `#22C55E` |
      | `warning` | `#D97706` | `#F59E0B` |
      | `info` | `#0284C7` | `#38BDF8` |

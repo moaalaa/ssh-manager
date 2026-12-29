@@ -1,0 +1,23 @@
+/// Application-level route path constants owned by `go_router` (ADR-0002).
+///
+/// Terminal tabs are NOT application routes; tab creation, switching, and SSH
+/// session lifecycle remain managed inside the Terminal/Sessions features.
+final class AppRoutes {
+  const AppRoutes._();
+
+  // Stage 1 active shell branches (StatefulShellRoute.indexedStack)
+  static const String servers = '/servers';
+  static const String sessions = '/sessions';
+  static const String settings = '/settings';
+
+  // Reserved paths for subsequent stages (not registered in Stage 1):
+  // Stage 2 — Mandatory App Lock gate
+  static const String lock = '/lock';
+  // Stage 4 — Projects list for a Server
+  static const String serverProjects = '/servers/:serverId/projects';
+  // Stage 5+ — Full-screen interactive Project Terminal (?tabId=<id>)
+  static const String projectTerminal =
+      '/servers/:serverId/projects/:projectId/terminal';
+  // Stage 8 — Skippable first-launch Onboarding
+  static const String onboarding = '/onboarding';
+}

@@ -1,16 +1,26 @@
+import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:material_ui/material_ui.dart';
+import 'package:shared_preferences/shared_preferences.dart';
 
-void main() {
-  runApp(const MainApp());
-}
+import 'app/app.dart';
+import 'app/bootstrap/app_preferences_providers.dart';
+import 'app/preferences/shared_preferences_app_preferences_repository.dart';
 
-class MainApp extends StatelessWidget {
-  const MainApp({super.key});
+Future<void> main() async {
+  WidgetsFlutterBinding.ensureInitialized();
+  final sharedPreferences = await SharedPreferences.getInstance();
+  final repository = SharedPreferencesAppPreferencesRepository(
+    preferences: sharedPreferences,
+  );
+  final initialPreferences = await repository.load();
 
-  @override
-  Widget build(BuildContext context) {
-    return const MaterialApp(
-      home: Scaffold(body: Center(child: Text('Hello World!'))),
-    );
-  }
+  runApp(
+    ProviderScope(
+      overrides: [
+        appPreferencesRepositoryProvider.overrideWithValue(repository),
+        initialAppPreferencesProvider.overrideWithValue(initialPreferences),
+      ],
+      child: const SshManagerApp(),
+    ),
+  );
 }
