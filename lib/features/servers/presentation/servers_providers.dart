@@ -2,6 +2,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../../app_lock/presentation/app_lock_providers.dart';
 import '../../projects/data/drift_project_repository.dart';
+import '../../sessions/presentation/sessions_providers.dart';
 import '../../ssh/domain/host_fingerprint.dart';
 import '../../ssh/domain/ssh_transport.dart';
 import '../../ssh_keys/domain/ssh_key_usage.dart';
@@ -37,7 +38,7 @@ final serverProjectCountProvider = Provider<ServerProjectCountProvider>(
 );
 
 final serverConnectionStatusProvider = Provider<ServerConnectionStatusProvider>(
-  (ref) => const DisconnectedServerConnectionStatusProvider(),
+  (ref) => ref.watch(sessionRegistryProvider),
 );
 
 final serverManagementServiceProvider = Provider<ServerManagementService>((

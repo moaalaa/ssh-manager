@@ -181,6 +181,35 @@ class SettingsShellView extends ConsumerWidget {
             onPressed: () => context.push(AppRoutes.templates),
           ),
         ),
+        SizedBox(height: spacing.sectionGap),
+        _SectionCard(
+          title: l10n.settingsSessionLimitTitle,
+          subtitle: l10n.settingsSessionLimitSubtitle,
+          child: Column(
+            crossAxisAlignment: CrossAxisAlignment.start,
+            children: <Widget>[
+              Wrap(
+                spacing: spacing.xs,
+                runSpacing: spacing.xs,
+                children: <Widget>[
+                  for (final limit in const <int>[1, 3, 5, 10, 15])
+                    _PreferenceChip(
+                      key: Key('settings_session_limit_$limit'),
+                      label: '$limit',
+                      selected: prefs.maxActiveSessions == limit,
+                      onSelected: () => controller.setMaxActiveSessions(limit),
+                    ),
+                ],
+              ),
+              SizedBox(height: spacing.sm),
+              Text(
+                l10n.backgroundLimitationNote,
+                style: Theme.of(context).textTheme.bodySmall
+                    ?.copyWith(color: context.colors.mutedForeground),
+              ),
+            ],
+          ),
+        ),
       ],
     );
   }

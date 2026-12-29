@@ -575,5 +575,51 @@
   "terminalCommandInputHint": "Enter command (Shift+Enter for newline)",
   "terminalSendCommandTooltip": "Run command",
   "terminalFontDecreaseTooltip": "Decrease terminal font size",
-  "terminalFontIncreaseTooltip": "Increase terminal font size"
+  "terminalFontIncreaseTooltip": "Increase terminal font size",
+  "terminalNewTabAction": "New Tab",
+  "terminalNewTabDialogTitle": "New Terminal Tab",
+  "terminalNewTabPathLastUsed": "Last used path",
+  "terminalNewTabPathProject": "Project path",
+  "terminalTabRenameAction": "Rename",
+  "terminalTabMoveLeftAction": "Move left",
+  "terminalTabMoveRightAction": "Move right",
+  "terminalTabCloseAction": "Close tab",
+  "terminalTabRenameTitle": "Rename Terminal Tab",
+  "terminalTabNameLabel": "Tab name",
+  "terminalCloseRunningTitle": "Close running tab?",
+  "terminalCloseRunningBody": "A command appears to be running in \"{name}\". Closing this tab ends its SSH shell session.",
+  "@terminalCloseRunningBody": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "sessionLimitReachedTitle": "Session Limit Reached",
+  "sessionLimitReachedBody": "You already have {active} of {max} active SSH sessions open. Existing sessions are never disconnected automatically. Close a session first to open a new one.",
+  "@sessionLimitReachedBody": {
+    "placeholders": {
+      "active": {
+        "type": "int"
+      },
+      "max": {
+        "type": "int"
+      }
+    }
+  },
+  "sessionLimitOpenSessionsAction": "Open Sessions",
+  "settingsSessionLimitTitle": "Active Sessions Limit",
+  "settingsSessionLimitSubtitle": "Maximum concurrent SSH sessions (1–15). Opening beyond this limit never auto-disconnects existing sessions.",
+  "backgroundLimitationNote": "Active sessions use an Android foreground service, but the OS or battery saver may still terminate background processes.",
+  "exitWarningTitle": "Active SSH Sessions",
+  "exitWarningBody": "Closing the app may terminate {count} active SSH session(s) and any running commands.",
+  "@exitWarningBody": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "exitWarningStayAction": "Stay in App",
+  "exitWarningConfirmAction": "Close & Exit"
 }

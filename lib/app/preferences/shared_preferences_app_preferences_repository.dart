@@ -19,6 +19,7 @@ class SharedPreferencesAppPreferencesRepository
   static const String localeKey = 'app_locale';
   static const String themePreferenceKey = 'app_theme';
   static const String terminalThemeKey = 'terminal_theme';
+  static const String maxActiveSessionsKey = 'max_active_sessions';
 
   SharedPreferences? _preferences;
 
@@ -34,6 +35,7 @@ class SharedPreferencesAppPreferencesRepository
     final rawLocale = prefs.getString(localeKey);
     final rawTheme = prefs.getString(themePreferenceKey);
     final rawTerminalTheme = prefs.getString(terminalThemeKey);
+    final rawMaxActiveSessions = prefs.getInt(maxActiveSessionsKey);
 
     return AppPreferences(
       schemaVersion: rawSchemaVersion ?? AppPreferences.currentSchemaVersion,
@@ -48,6 +50,9 @@ class SharedPreferencesAppPreferencesRepository
         TerminalThemeId.fromValue,
         TerminalThemeId.dark,
       ),
+      maxActiveSessions: rawMaxActiveSessions == null
+          ? AppPreferences.defaultMaxActiveSessions
+          : AppPreferences.clampMaxActiveSessions(rawMaxActiveSessions),
     );
   }
 
@@ -61,6 +66,7 @@ class SharedPreferencesAppPreferencesRepository
       preferences.themePreference.value,
     );
     await prefs.setString(terminalThemeKey, preferences.terminalTheme.value);
+    await prefs.setInt(maxActiveSessionsKey, preferences.maxActiveSessions);
   }
 
   T _decodeEnum<T>(String? raw, T Function(String value) parser, T fallback) {

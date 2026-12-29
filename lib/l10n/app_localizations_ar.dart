@@ -983,4 +983,78 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get terminalFontIncreaseTooltip => 'تكبير خط الطرفية';
+
+  @override
+  String get terminalNewTabAction => 'تبويب جديد';
+
+  @override
+  String get terminalNewTabDialogTitle => 'تبويب طرفية جديد';
+
+  @override
+  String get terminalNewTabPathLastUsed => 'آخر مسار مستخدم';
+
+  @override
+  String get terminalNewTabPathProject => 'مسار المشروع';
+
+  @override
+  String get terminalTabRenameAction => 'إعادة تسمية';
+
+  @override
+  String get terminalTabMoveLeftAction => 'تحريك لليسار';
+
+  @override
+  String get terminalTabMoveRightAction => 'تحريك لليمين';
+
+  @override
+  String get terminalTabCloseAction => 'إغلاق التبويب';
+
+  @override
+  String get terminalTabRenameTitle => 'إعادة تسمية تبويب الطرفية';
+
+  @override
+  String get terminalTabNameLabel => 'اسم التبويب';
+
+  @override
+  String get terminalCloseRunningTitle => 'إغلاق التبويب أثناء التنفيذ؟';
+
+  @override
+  String terminalCloseRunningBody(String name) {
+    return 'يبدو أن هناك أمرًا قيد التنفيذ في \"$name\". إغلاق التبويب سينهي جلسة SSH الخاصة به.';
+  }
+
+  @override
+  String get sessionLimitReachedTitle => 'تم الوصول إلى حد الجلسات';
+
+  @override
+  String sessionLimitReachedBody(int active, int max) {
+    return 'لديك حاليًا $active من أصل $max جلسات SSH نشطة. لا يتم قطع أي جلسة تلقائيًا. أغلق جلسة أولًا لفتح جلسة جديدة.';
+  }
+
+  @override
+  String get sessionLimitOpenSessionsAction => 'فتح الجلسات';
+
+  @override
+  String get settingsSessionLimitTitle => 'حد الجلسات النشطة';
+
+  @override
+  String get settingsSessionLimitSubtitle =>
+      'الحد الأقصى لجلسات SSH المتزامنة (1–15). لن يتم قطع الجلسات الحالية تلقائيًا أبدًا.';
+
+  @override
+  String get backgroundLimitationNote =>
+      'تستخدم الجلسات النشطة خدمة أمامية في Android، لكن النظام أو موفر البطارية قد ينهي العمليات في الخلفية.';
+
+  @override
+  String get exitWarningTitle => 'جلسات SSH نشطة';
+
+  @override
+  String exitWarningBody(int count) {
+    return 'إغلاق التطبيق قد ينهي $count جلسة/جلسات SSH نشطة وأي أوامر قيد التنفيذ.';
+  }
+
+  @override
+  String get exitWarningStayAction => 'البقاء في التطبيق';
+
+  @override
+  String get exitWarningConfirmAction => 'إغلاق والخروج';
 }

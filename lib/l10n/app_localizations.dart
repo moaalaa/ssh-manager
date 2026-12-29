@@ -1852,6 +1852,138 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Increase terminal font size'**
   String get terminalFontIncreaseTooltip;
+
+  /// No description provided for @terminalNewTabAction.
+  ///
+  /// In en, this message translates to:
+  /// **'New Tab'**
+  String get terminalNewTabAction;
+
+  /// No description provided for @terminalNewTabDialogTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'New Terminal Tab'**
+  String get terminalNewTabDialogTitle;
+
+  /// No description provided for @terminalNewTabPathLastUsed.
+  ///
+  /// In en, this message translates to:
+  /// **'Last used path'**
+  String get terminalNewTabPathLastUsed;
+
+  /// No description provided for @terminalNewTabPathProject.
+  ///
+  /// In en, this message translates to:
+  /// **'Project path'**
+  String get terminalNewTabPathProject;
+
+  /// No description provided for @terminalTabRenameAction.
+  ///
+  /// In en, this message translates to:
+  /// **'Rename'**
+  String get terminalTabRenameAction;
+
+  /// No description provided for @terminalTabMoveLeftAction.
+  ///
+  /// In en, this message translates to:
+  /// **'Move left'**
+  String get terminalTabMoveLeftAction;
+
+  /// No description provided for @terminalTabMoveRightAction.
+  ///
+  /// In en, this message translates to:
+  /// **'Move right'**
+  String get terminalTabMoveRightAction;
+
+  /// No description provided for @terminalTabCloseAction.
+  ///
+  /// In en, this message translates to:
+  /// **'Close tab'**
+  String get terminalTabCloseAction;
+
+  /// No description provided for @terminalTabRenameTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Rename Terminal Tab'**
+  String get terminalTabRenameTitle;
+
+  /// No description provided for @terminalTabNameLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Tab name'**
+  String get terminalTabNameLabel;
+
+  /// No description provided for @terminalCloseRunningTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Close running tab?'**
+  String get terminalCloseRunningTitle;
+
+  /// No description provided for @terminalCloseRunningBody.
+  ///
+  /// In en, this message translates to:
+  /// **'A command appears to be running in \"{name}\". Closing this tab ends its SSH shell session.'**
+  String terminalCloseRunningBody(String name);
+
+  /// No description provided for @sessionLimitReachedTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Session Limit Reached'**
+  String get sessionLimitReachedTitle;
+
+  /// No description provided for @sessionLimitReachedBody.
+  ///
+  /// In en, this message translates to:
+  /// **'You already have {active} of {max} active SSH sessions open. Existing sessions are never disconnected automatically. Close a session first to open a new one.'**
+  String sessionLimitReachedBody(int active, int max);
+
+  /// No description provided for @sessionLimitOpenSessionsAction.
+  ///
+  /// In en, this message translates to:
+  /// **'Open Sessions'**
+  String get sessionLimitOpenSessionsAction;
+
+  /// No description provided for @settingsSessionLimitTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Active Sessions Limit'**
+  String get settingsSessionLimitTitle;
+
+  /// No description provided for @settingsSessionLimitSubtitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Maximum concurrent SSH sessions (1–15). Opening beyond this limit never auto-disconnects existing sessions.'**
+  String get settingsSessionLimitSubtitle;
+
+  /// No description provided for @backgroundLimitationNote.
+  ///
+  /// In en, this message translates to:
+  /// **'Active sessions use an Android foreground service, but the OS or battery saver may still terminate background processes.'**
+  String get backgroundLimitationNote;
+
+  /// No description provided for @exitWarningTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Active SSH Sessions'**
+  String get exitWarningTitle;
+
+  /// No description provided for @exitWarningBody.
+  ///
+  /// In en, this message translates to:
+  /// **'Closing the app may terminate {count} active SSH session(s) and any running commands.'**
+  String exitWarningBody(int count);
+
+  /// No description provided for @exitWarningStayAction.
+  ///
+  /// In en, this message translates to:
+  /// **'Stay in App'**
+  String get exitWarningStayAction;
+
+  /// No description provided for @exitWarningConfirmAction.
+  ///
+  /// In en, this message translates to:
+  /// **'Close & Exit'**
+  String get exitWarningConfirmAction;
 }
 
 class _AppLocalizationsDelegate

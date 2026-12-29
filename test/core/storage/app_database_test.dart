@@ -27,20 +27,75 @@ void main() {
   });
 
   group('AppDatabase schema & pragmas', () {
-    test('uses schemaVersion 3 and enables PRAGMA foreign_keys', () async {
-      expect(db.schemaVersion, 3);
+    test('uses schemaVersion 4 and enables PRAGMA foreign_keys', () async {
+      expect(db.schemaVersion, 4);
       final row = await db.customSelect('PRAGMA foreign_keys').getSingle();
       expect(row.read<int>('foreign_keys'), 1);
     });
 
-    test(
-      'contains no secret columns across all schema v1, v2, and v3 tables',
-      () async {
-        final allowedMetadataFlags = <String>{
-          'has_passphrase',
-          'passphrase_saved',
-        };
-        const tablesToCheck = <String>[
+    test('contains no secret columns across all schema v1–v4 tables', () async {
+      final allowedMetadataFlags = <String>{
+        'has_passphrase',
+        'passphrase_saved',
+      };
+      const tablesToCheck = <String>[
+        'app_lock_configs',
+        'ssh_key_metadata_entries',
+        'diagnostic_entries',
+        'server_groups',
+        'servers',
+        'server_tags',
+        'server_tag_links',
+        'trusted_host_fingerprints',
+        'projects',
+        'project_notes',
+        'project_shortcut_groups',
+        'project_shortcuts',
+        'project_templates',
+        'template_shortcut_groups',
+        'template_shortcuts',
+        'terminal_tabs',
+      ];
+      for (final table in tablesToCheck) {
+        final cols = (await db.customSelect('PRAGMA table_info($table)').get())
+            .map((r) => r.read<String>('name').toLowerCase())
+            .toList();
+        expect(cols, isNotEmpty, reason: 'Expected table $table to exist');
+        for (final forbidden in <String>[
+          'password',
+          'passphrase',
+          'private_key',
+          'privatekey',
+          'pin',
+          'hash',
+          'secret',
+          'token',
+        ]) {
+          expect(
+            cols.any(
+              (c) => !allowedMetadataFlags.contains(c) && c.contains(forbidden),
+            ),
+            isFalse,
+            reason: 'Unexpected secret-like column in $table for "$forbidden"',
+          );
+        }
+      }
+    });
+
+    test('onUpgrade from v0 creates all v1–v4 tables cleanly', () async {
+      final migrator = db.createMigrator();
+      await db.migration.onUpgrade(migrator, 0, 4);
+      final tables =
+          (await db
+                  .customSelect(
+                    "SELECT name FROM sqlite_master WHERE type='table'",
+                  )
+                  .get())
+              .map((r) => r.read<String>('name'))
+              .toSet();
+      expect(
+        tables,
+        containsAll(<String>[
           'app_lock_configs',
           'ssh_key_metadata_entries',
           'diagnostic_entries',
@@ -56,72 +111,10 @@ void main() {
           'project_templates',
           'template_shortcut_groups',
           'template_shortcuts',
-        ];
-        for (final table in tablesToCheck) {
-          final cols =
-              (await db.customSelect('PRAGMA table_info($table)').get())
-                  .map((r) => r.read<String>('name').toLowerCase())
-                  .toList();
-          expect(cols, isNotEmpty, reason: 'Expected table $table to exist');
-          for (final forbidden in <String>[
-            'password',
-            'passphrase',
-            'private_key',
-            'privatekey',
-            'pin',
-            'hash',
-            'secret',
-            'token',
-          ]) {
-            expect(
-              cols.any(
-                (c) =>
-                    !allowedMetadataFlags.contains(c) && c.contains(forbidden),
-              ),
-              isFalse,
-              reason:
-                  'Unexpected secret-like column in $table for "$forbidden"',
-            );
-          }
-        }
-      },
-    );
-
-    test(
-      'onUpgrade from v0 creates all v1, v2, and v3 tables cleanly',
-      () async {
-        final migrator = db.createMigrator();
-        await db.migration.onUpgrade(migrator, 0, 3);
-        final tables =
-            (await db
-                    .customSelect(
-                      "SELECT name FROM sqlite_master WHERE type='table'",
-                    )
-                    .get())
-                .map((r) => r.read<String>('name'))
-                .toSet();
-        expect(
-          tables,
-          containsAll(<String>[
-            'app_lock_configs',
-            'ssh_key_metadata_entries',
-            'diagnostic_entries',
-            'server_groups',
-            'servers',
-            'server_tags',
-            'server_tag_links',
-            'trusted_host_fingerprints',
-            'projects',
-            'project_notes',
-            'project_shortcut_groups',
-            'project_shortcuts',
-            'project_templates',
-            'template_shortcut_groups',
-            'template_shortcuts',
-          ]),
-        );
-      },
-    );
+          'terminal_tabs',
+        ]),
+      );
+    });
   });
 
   group('AppLockTimeout & AppLockConfig', () {

@@ -60,3 +60,4 @@ Delivers the Stage 5 interactive SSH PTY Terminal core (`ADR-0011`, `docs/design
 
 - **Security-hardened `xterm3` defaults:** `allowRemoteResize: false` and `onClipboardQuery: null` (no automatic OSC 52 clipboard reads).
 - **Licensing note:** `xterm3` `6.x` is licensed under AGPL-3.0-or-later (per pub.dev); review before proprietary release distribution.
+- **Changed in v0.1.0:** Stage 6 connected `ProjectTerminalScreen` to the global `SessionRegistry` and `TerminalEmulatorCache`, added OSC 133 `D` command-completion and OSC 7 / `cd` working-directory parsing, per-tab `draftCommandInput`, multi-tab bar, `SessionLimitReachedException` dialog, and `ConnectionBehavior.autoConnect` handling. See [docs/terminal_tabs.md](terminal_tabs.md), [docs/active_sessions.md](active_sessions.md), and [docs/background_sessions.md](background_sessions.md).

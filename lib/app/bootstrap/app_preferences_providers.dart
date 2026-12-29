@@ -47,6 +47,11 @@ class AppPreferencesController extends AsyncNotifier<AppPreferences> {
     return _update((current) => current.copyWith(terminalTheme: terminalTheme));
   }
 
+  Future<void> setMaxActiveSessions(int limit) {
+    final clamped = AppPreferences.clampMaxActiveSessions(limit);
+    return _update((current) => current.copyWith(maxActiveSessions: clamped));
+  }
+
   /// Toggles cleanly between Light and Dark themes based on the current
   /// effective appearance (resolving [AppThemePreference.system] via
   /// [platformBrightness]).

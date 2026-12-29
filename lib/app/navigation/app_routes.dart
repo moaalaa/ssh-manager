@@ -48,8 +48,18 @@ final class AppRoutes {
   static const String projectTerminal =
       '/servers/:serverId/projects/:projectId/terminal';
 
-  static String projectTerminalPath(String serverId, String projectId) =>
-      '/servers/$serverId/projects/$projectId/terminal';
+  static String projectTerminalPath(
+    String serverId,
+    String projectId, {
+    String? tabId,
+  }) {
+    final base = '/servers/$serverId/projects/$projectId/terminal';
+    if (tabId == null || tabId.isEmpty) {
+      return base;
+    }
+    return '$base?tabId=${Uri.encodeQueryComponent(tabId)}';
+  }
+
   // Stage 8 — Skippable first-launch Onboarding
   static const String onboarding = '/onboarding';
 }

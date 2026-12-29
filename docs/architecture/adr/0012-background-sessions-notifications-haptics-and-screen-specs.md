@@ -57,3 +57,4 @@ Android 14–16 enforce strict Foreground Service (`foregroundServiceType`) requ
 
 - **Do NOT add `flutter_foreground_task`, `flutter_local_notifications`, or FGS/notification permissions in Stage 1.**
 - During Stage 6, mock notification/service channels in unit and widget tests, verify foreground suppression of command-completion notifications, and test real behavior on Android 10–16 devices/emulators.
+- **Stage 6 FGS & Notification Spike Resolution (`v0.1.0`):** Selected a **thin native Kotlin `SshSessionForegroundService` (`android:foregroundServiceType="specialUse"`) + native Android `NotificationChannel`s via `MethodChannel('com.mix_code.ssh_manager/background_sessions')`** on `minSdk = 29`. Chosen over `flutter_foreground_task` (which spawns a separate Dart isolate duplicating engine and SSH socket ownership) and over `flutter_local_notifications` (avoiding extra Gradle desugaring/KGP risk while calling Android 10+'s native `NotificationManager` directly).

@@ -986,4 +986,78 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get terminalFontIncreaseTooltip => 'Increase terminal font size';
+
+  @override
+  String get terminalNewTabAction => 'New Tab';
+
+  @override
+  String get terminalNewTabDialogTitle => 'New Terminal Tab';
+
+  @override
+  String get terminalNewTabPathLastUsed => 'Last used path';
+
+  @override
+  String get terminalNewTabPathProject => 'Project path';
+
+  @override
+  String get terminalTabRenameAction => 'Rename';
+
+  @override
+  String get terminalTabMoveLeftAction => 'Move left';
+
+  @override
+  String get terminalTabMoveRightAction => 'Move right';
+
+  @override
+  String get terminalTabCloseAction => 'Close tab';
+
+  @override
+  String get terminalTabRenameTitle => 'Rename Terminal Tab';
+
+  @override
+  String get terminalTabNameLabel => 'Tab name';
+
+  @override
+  String get terminalCloseRunningTitle => 'Close running tab?';
+
+  @override
+  String terminalCloseRunningBody(String name) {
+    return 'A command appears to be running in \"$name\". Closing this tab ends its SSH shell session.';
+  }
+
+  @override
+  String get sessionLimitReachedTitle => 'Session Limit Reached';
+
+  @override
+  String sessionLimitReachedBody(int active, int max) {
+    return 'You already have $active of $max active SSH sessions open. Existing sessions are never disconnected automatically. Close a session first to open a new one.';
+  }
+
+  @override
+  String get sessionLimitOpenSessionsAction => 'Open Sessions';
+
+  @override
+  String get settingsSessionLimitTitle => 'Active Sessions Limit';
+
+  @override
+  String get settingsSessionLimitSubtitle =>
+      'Maximum concurrent SSH sessions (1–15). Opening beyond this limit never auto-disconnects existing sessions.';
+
+  @override
+  String get backgroundLimitationNote =>
+      'Active sessions use an Android foreground service, but the OS or battery saver may still terminate background processes.';
+
+  @override
+  String get exitWarningTitle => 'Active SSH Sessions';
+
+  @override
+  String exitWarningBody(int count) {
+    return 'Closing the app may terminate $count active SSH session(s) and any running commands.';
+  }
+
+  @override
+  String get exitWarningStayAction => 'Stay in App';
+
+  @override
+  String get exitWarningConfirmAction => 'Close & Exit';
 }

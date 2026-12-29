@@ -5,6 +5,7 @@ import '../core/preferences/app_locale.dart';
 import '../core/preferences/app_preferences.dart';
 import '../core/preferences/app_theme_preference.dart';
 import '../features/app_lock/presentation/app_lock_providers.dart';
+import '../features/sessions/presentation/sessions_providers.dart';
 import '../l10n/app_localizations.dart';
 import 'bootstrap/app_preferences_providers.dart';
 import 'navigation/app_router.dart';
@@ -37,12 +38,15 @@ class _SshManagerAppState extends ConsumerState<SshManagerApp>
   @override
   void didChangeAppLifecycleState(AppLifecycleState state) {
     final lockController = ref.read(appLockControllerProvider.notifier);
+    final sessionRegistry = ref.read(sessionRegistryProvider);
     switch (state) {
       case AppLifecycleState.paused:
       case AppLifecycleState.hidden:
         lockController.handleAppBackgrounded();
+        sessionRegistry.handleAppBackgrounded();
       case AppLifecycleState.resumed:
         lockController.handleAppResumed();
+        sessionRegistry.handleAppResumed();
       case AppLifecycleState.inactive:
       case AppLifecycleState.detached:
         break;

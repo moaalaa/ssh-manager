@@ -18,8 +18,8 @@ Primary flow: Servers → Projects → Project Terminal. A server can contain mu
 | Projects | Add / edit project | Name, path, type/template, key reference, shortcuts, connection behavior, notes/settings | [Specified](projects.md#2-add--edit-project-serversserveridprojectsnew-serversserveridprojectsprojectidedit) |
 | Projects | Project details / notes | Project metadata and persistent plain-text notes | [Specified](projects.md#3-project-details-notes--settings-serversserveridprojectsprojectid) |
 | Terminal | Project terminal | Connection state, tabs, output, command input, terminal toolbar, shortcuts access | [Specified](terminal.md) |
-| Terminal | Terminal tabs management | Create, rename, reorder, switch, close; independent sessions | Interaction spec needed |
-| Sessions | Active sessions | Sessions by server, project, tab, and status | Inventory |
+| Terminal | Terminal tabs management | Create, rename, reorder, switch, close; independent sessions | [Specified](sessions.md#2-terminal-tabs-management-inside-projectterminalscreen) |
+| Sessions | Active sessions | Sessions by server, project, tab, and status | [Specified](sessions.md#1-active-sessions-sessions-via-sessionsshellview) |
 | Shortcuts | Shortcuts browser | Global/project shortcuts, groups, favorites, variables, insert into input | Inventory |
 | Shortcuts | Shortcut editor | Create/edit/delete snippets and group/favorite settings | Inventory |
 | Templates | Templates browser/editor | Built-in and custom project templates; edit and reuse | [Specified](projects.md#5-project-templates-browser--editor-templates-templatesnew-templatestemplateidedit) |

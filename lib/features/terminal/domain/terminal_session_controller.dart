@@ -15,6 +15,8 @@ import 'terminal_session_state.dart';
 /// - Enforces [HostTrustVerifier] before authenticating.
 /// - Tracks truthful connection, running-command, exit, timeout, and
 ///   connection-loss states.
+/// - Parses OSC 133 `D` command-completion markers and OSC 7 working-directory
+///   updates when emitted by the server shell (never fakes completion timers).
 /// - On disconnect during a running command, sets `connectionLost` and
 ///   `interruptedRunningCommand = true` (never claims success or resumption).
 /// - Every reconnect starts a fresh shell with incremented `sessionGeneration`.
@@ -26,6 +28,8 @@ class TerminalSessionController {
     required this._redactor,
     this.encoder = const TerminalInputEncoder(),
     this.onOutputChunk,
+    this.onCommandCompleted,
+    this.onCurrentPathChanged,
     int maxScrollbackLines = TerminalSessionState.defaultMaxScrollbackLines,
   }) : _outputBuffer = TerminalOutputBuffer(maxLines: maxScrollbackLines),
        _state = TerminalSessionState(
@@ -35,12 +39,25 @@ class TerminalSessionController {
          ),
        );
 
+  static final RegExp _osc133DonePattern = RegExp(
+    r'\x1b\]133;D(?:;(\d+))?(?:\x07|\x1b\\)',
+  );
+  static final RegExp _osc7PathPattern = RegExp(
+    r'\x1b\]7;file://[^/]*(/[^\x07\x1b]*)(?:\x07|\x1b\\)',
+  );
+  static final RegExp _cdCommandPattern = RegExp(
+    r'''^\s*cd\s+(?:'([^']*)'|"([^"]*)"|([^\s;&|]+))\s*$''',
+  );
+
   final TerminalPtyTransport _ptyTransport;
   final HostTrustVerifier _trustVerifier;
   final DiagnosticRepository _diagnostics;
   final SecretRedactor _redactor;
   final TerminalInputEncoder encoder;
   final void Function(String chunk)? onOutputChunk;
+  final void Function({required bool succeeded, int? exitCode})?
+  onCommandCompleted;
+  final void Function(String path)? onCurrentPathChanged;
   final TerminalOutputBuffer _outputBuffer;
 
   final StreamController<TerminalSessionState> _stateController =
@@ -51,6 +68,12 @@ class TerminalSessionController {
   StreamSubscription<String>? _outputSubscription;
   bool _userClosing = false;
   bool _disposed = false;
+
+  /// Independent unsent Command Input draft owned by this tab's controller.
+  String draftCommandInput = '';
+
+  /// Most recently observed remote working directory (OSC 7 / `cd`).
+  String? lastKnownPath;
 
   TerminalSessionState get state => _state;
 
@@ -162,8 +185,14 @@ class TerminalSessionController {
 
     _outputSubscription = session.outputStream.listen((chunk) {
       _outputBuffer.append(chunk);
+      _inspectOutputMarkers(chunk);
       onOutputChunk?.call(chunk);
     });
+
+    if (initialWorkingDirectory != null &&
+        initialWorkingDirectory.trim().isNotEmpty) {
+      lastKnownPath = initialWorkingDirectory.trim();
+    }
 
     _emit(
       _state.copyWith(
@@ -235,8 +264,10 @@ class TerminalSessionController {
     if (session == null) {
       return;
     }
+    draftCommandInput = '';
     final payload = encoder.encodeCommandSubmission(command);
     if (command.trim().isNotEmpty) {
+      _trackCdCommand(command);
       _emit(
         _state.copyWith(
           phase: TerminalSessionPhase.runningCommand,
@@ -246,6 +277,21 @@ class TerminalSessionController {
       );
     }
     session.write(payload);
+  }
+
+  /// Truthfully records shell-reported command completion (e.g. from OSC 133).
+  void notifyCommandCompleted({int? exitCode}) {
+    final succeeded = exitCode == null || exitCode == 0;
+    _emit(
+      _state.copyWith(
+        phase: succeeded
+            ? TerminalSessionPhase.commandSucceeded
+            : TerminalSessionPhase.commandFailed,
+        interruptedRunningCommand: false,
+        clearStatusDetail: true,
+      ),
+    );
+    onCommandCompleted?.call(succeeded: succeeded, exitCode: exitCode);
   }
 
   void resize(int cols, int rows) {
@@ -281,6 +327,52 @@ class TerminalSessionController {
     await _stateController.close();
   }
 
+  void _inspectOutputMarkers(String chunk) {
+    for (final match in _osc7PathPattern.allMatches(chunk)) {
+      final rawPath = match.group(1);
+      if (rawPath != null && rawPath.isNotEmpty) {
+        final decoded = Uri.decodeFull(rawPath);
+        if (decoded != lastKnownPath) {
+          lastKnownPath = decoded;
+          onCurrentPathChanged?.call(decoded);
+        }
+      }
+    }
+
+    for (final match in _osc133DonePattern.allMatches(chunk)) {
+      final codeStr = match.group(1);
+      final exitCode = codeStr == null ? null : int.tryParse(codeStr);
+      notifyCommandCompleted(exitCode: exitCode);
+    }
+  }
+
+  void _trackCdCommand(String command) {
+    final match = _cdCommandPattern.firstMatch(command);
+    if (match == null) {
+      return;
+    }
+    final target = (match.group(1) ?? match.group(2) ?? match.group(3) ?? '')
+        .trim();
+    if (target.isEmpty || target == '-') {
+      return;
+    }
+    final String resolved;
+    if (target.startsWith('/') || target.startsWith('~')) {
+      resolved = target;
+    } else if (lastKnownPath != null && lastKnownPath!.isNotEmpty) {
+      final base = lastKnownPath!.endsWith('/')
+          ? lastKnownPath!.substring(0, lastKnownPath!.length - 1)
+          : lastKnownPath!;
+      resolved = '$base/$target';
+    } else {
+      return;
+    }
+    if (resolved != lastKnownPath) {
+      lastKnownPath = resolved;
+      onCurrentPathChanged?.call(resolved);
+    }
+  }
+
   Future<void> _monitorSessionTermination(
     TerminalPtySession session,
     int generation,
@@ -306,7 +398,6 @@ class TerminalSessionController {
     unawaited(session.close());
 
     if (wasRunning) {
-      // Never claim a disconnected running command succeeded or will resume.
       _emit(
         _state.copyWith(
           phase: TerminalSessionPhase.connectionLost,

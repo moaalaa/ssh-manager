@@ -75,6 +75,7 @@ void main() {
         'locale': 'ar',
         'themePreference': 'dark',
         'terminalTheme': 'dracula',
+        'maxActiveSessions': 5,
       });
       expect(AppPreferences.fromJson(json), prefs);
     });
@@ -106,6 +107,23 @@ void main() {
           'terminalTheme': 'unknown',
         }),
         throwsFormatException,
+      );
+      expect(
+        () => AppPreferences.fromJson(const <String, Object?>{
+          'maxActiveSessions': '5',
+        }),
+        throwsFormatException,
+      );
+      expect(
+        AppPreferences.fromJson(const <String, Object?>{
+          'maxActiveSessions': 99,
+        }).maxActiveSessions,
+        AppPreferences.maxMaxActiveSessions,
+      );
+      expect(
+        AppPreferences.fromJson(const <String, Object?>{'maxActiveSessions': 0})
+            .maxActiveSessions,
+        AppPreferences.minMaxActiveSessions,
       );
     });
 

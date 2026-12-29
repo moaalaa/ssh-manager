@@ -247,6 +247,27 @@ class TemplateShortcuts extends Table {
   Set<Column<Object>> get primaryKey => <Column<Object>>{id};
 }
 
+/// Persisted non-secret Terminal Tab metadata per Project (schema v4).
+///
+/// Terminal output and live shell process state are NEVER persisted here.
+@DataClassName('TerminalTabRow')
+class TerminalTabs extends Table {
+  TextColumn get id => text()();
+  TextColumn get projectId =>
+      text().references(Projects, #id, onDelete: KeyAction.cascade)();
+  TextColumn get name => text()();
+  IntColumn get sortOrder => integer()();
+  TextColumn get currentPath => text()();
+  RealColumn get fontSize => real().nullable()();
+  IntColumn get maxScrollbackLines => integer().nullable()();
+  BoolColumn get isActive => boolean().withDefault(const Constant(false))();
+  IntColumn get createdAtEpochMs => integer()();
+  IntColumn get updatedAtEpochMs => integer()();
+
+  @override
+  Set<Column<Object>> get primaryKey => <Column<Object>>{id};
+}
+
 /// Versioned local relational database for SSH Manager (ADR-0008).
 ///
 /// - Schema v1 (Stage 2): `AppLockConfigs`, `SshKeyMetadataEntries`,
@@ -256,6 +277,7 @@ class TemplateShortcuts extends Table {
 /// - Schema v3 (Stage 4): `Projects`, `ProjectNotes`, `ProjectShortcutGroups`,
 ///   `ProjectShortcuts`, `ProjectTemplates`, `TemplateShortcutGroups`,
 ///   `TemplateShortcuts`.
+/// - Schema v4 (Stage 6): `TerminalTabs` (metadata only — zero output/process state).
 ///
 /// Contains zero secret columns and zero Phase B / SFTP tables.
 @DriftDatabase(
@@ -275,6 +297,7 @@ class TemplateShortcuts extends Table {
     ProjectTemplates,
     TemplateShortcutGroups,
     TemplateShortcuts,
+    TerminalTabs,
   ],
 )
 class AppDatabase extends _$AppDatabase {
@@ -282,7 +305,7 @@ class AppDatabase extends _$AppDatabase {
 
   AppDatabase.defaults() : super(driftDatabase(name: 'ssh_manager'));
 
-  static const int currentSchemaVersion = 3;
+  static const int currentSchemaVersion = 4;
 
   @override
   int get schemaVersion => currentSchemaVersion;
@@ -312,6 +335,9 @@ class AppDatabase extends _$AppDatabase {
         await migrator.createTable(projectTemplates);
         await migrator.createTable(templateShortcutGroups);
         await migrator.createTable(templateShortcuts);
+      }
+      if (from < 4) {
+        await migrator.createTable(terminalTabs);
       }
     },
     beforeOpen: (details) async {

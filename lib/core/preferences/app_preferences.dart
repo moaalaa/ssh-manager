@@ -11,26 +11,38 @@ class AppPreferences {
     this.locale = AppLocale.system,
     this.themePreference = AppThemePreference.system,
     this.terminalTheme = TerminalThemeId.dark,
+    this.maxActiveSessions = defaultMaxActiveSessions,
     this.schemaVersion = currentSchemaVersion,
   });
 
   static const int currentSchemaVersion = 1;
+  static const int defaultMaxActiveSessions = 5;
+  static const int minMaxActiveSessions = 1;
+  static const int maxMaxActiveSessions = 15;
 
   final AppLocale locale;
   final AppThemePreference themePreference;
   final TerminalThemeId terminalTheme;
+  final int maxActiveSessions;
   final int schemaVersion;
+
+  static int clampMaxActiveSessions(int value) =>
+      value.clamp(minMaxActiveSessions, maxMaxActiveSessions);
 
   AppPreferences copyWith({
     AppLocale? locale,
     AppThemePreference? themePreference,
     TerminalThemeId? terminalTheme,
+    int? maxActiveSessions,
     int? schemaVersion,
   }) {
     return AppPreferences(
       locale: locale ?? this.locale,
       themePreference: themePreference ?? this.themePreference,
       terminalTheme: terminalTheme ?? this.terminalTheme,
+      maxActiveSessions: maxActiveSessions == null
+          ? this.maxActiveSessions
+          : clampMaxActiveSessions(maxActiveSessions),
       schemaVersion: schemaVersion ?? this.schemaVersion,
     );
   }
@@ -41,6 +53,7 @@ class AppPreferences {
       'locale': locale.value,
       'themePreference': themePreference.value,
       'terminalTheme': terminalTheme.value,
+      'maxActiveSessions': maxActiveSessions,
     };
   }
 
@@ -95,10 +108,24 @@ class AppPreferences {
       );
     }
 
+    final Object? rawMaxActiveSessions = json['maxActiveSessions'];
+    final int maxActiveSessions;
+    if (rawMaxActiveSessions == null) {
+      maxActiveSessions = defaultMaxActiveSessions;
+    } else if (rawMaxActiveSessions is int) {
+      maxActiveSessions = clampMaxActiveSessions(rawMaxActiveSessions);
+    } else {
+      throw FormatException(
+        'Expected int for maxActiveSessions, got '
+        '${rawMaxActiveSessions.runtimeType}',
+      );
+    }
+
     return AppPreferences(
       locale: locale,
       themePreference: themePreference,
       terminalTheme: terminalTheme,
+      maxActiveSessions: maxActiveSessions,
       schemaVersion: schemaVersion,
     );
   }
@@ -110,10 +137,16 @@ class AppPreferences {
             other.locale == locale &&
             other.themePreference == themePreference &&
             other.terminalTheme == terminalTheme &&
+            other.maxActiveSessions == maxActiveSessions &&
             other.schemaVersion == schemaVersion);
   }
 
   @override
-  int get hashCode =>
-      Object.hash(locale, themePreference, terminalTheme, schemaVersion);
+  int get hashCode => Object.hash(
+    locale,
+    themePreference,
+    terminalTheme,
+    maxActiveSessions,
+    schemaVersion,
+  );
 }

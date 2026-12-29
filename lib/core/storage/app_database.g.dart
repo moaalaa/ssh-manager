@@ -6496,6 +6496,640 @@ class TemplateShortcutsCompanion extends UpdateCompanion<TemplateShortcutRow> {
   }
 }
 
+class $TerminalTabsTable extends TerminalTabs
+    with TableInfo<$TerminalTabsTable, TerminalTabRow> {
+  @override
+  final GeneratedDatabase attachedDatabase;
+  final String? _alias;
+  $TerminalTabsTable(this.attachedDatabase, [this._alias]);
+  static const VerificationMeta _idMeta = const VerificationMeta('id');
+  @override
+  late final GeneratedColumn<String> id = GeneratedColumn<String>(
+    'id',
+    aliasedName,
+    false,
+    type: DriftSqlType.string,
+    requiredDuringInsert: true,
+  );
+  static const VerificationMeta _projectIdMeta = const VerificationMeta(
+    'projectId',
+  );
+  @override
+  late final GeneratedColumn<String> projectId = GeneratedColumn<String>(
+    'project_id',
+    aliasedName,
+    false,
+    type: DriftSqlType.string,
+    requiredDuringInsert: true,
+    defaultConstraints: GeneratedColumn.constraintIsAlways(
+      'REFERENCES projects (id) ON DELETE CASCADE',
+    ),
+  );
+  static const VerificationMeta _nameMeta = const VerificationMeta('name');
+  @override
+  late final GeneratedColumn<String> name = GeneratedColumn<String>(
+    'name',
+    aliasedName,
+    false,
+    type: DriftSqlType.string,
+    requiredDuringInsert: true,
+  );
+  static const VerificationMeta _sortOrderMeta = const VerificationMeta(
+    'sortOrder',
+  );
+  @override
+  late final GeneratedColumn<int> sortOrder = GeneratedColumn<int>(
+    'sort_order',
+    aliasedName,
+    false,
+    type: DriftSqlType.int,
+    requiredDuringInsert: true,
+  );
+  static const VerificationMeta _currentPathMeta = const VerificationMeta(
+    'currentPath',
+  );
+  @override
+  late final GeneratedColumn<String> currentPath = GeneratedColumn<String>(
+    'current_path',
+    aliasedName,
+    false,
+    type: DriftSqlType.string,
+    requiredDuringInsert: true,
+  );
+  static const VerificationMeta _fontSizeMeta = const VerificationMeta(
+    'fontSize',
+  );
+  @override
+  late final GeneratedColumn<double> fontSize = GeneratedColumn<double>(
+    'font_size',
+    aliasedName,
+    true,
+    type: DriftSqlType.double,
+    requiredDuringInsert: false,
+  );
+  static const VerificationMeta _maxScrollbackLinesMeta =
+      const VerificationMeta('maxScrollbackLines');
+  @override
+  late final GeneratedColumn<int> maxScrollbackLines = GeneratedColumn<int>(
+    'max_scrollback_lines',
+    aliasedName,
+    true,
+    type: DriftSqlType.int,
+    requiredDuringInsert: false,
+  );
+  static const VerificationMeta _isActiveMeta = const VerificationMeta(
+    'isActive',
+  );
+  @override
+  late final GeneratedColumn<bool> isActive = GeneratedColumn<bool>(
+    'is_active',
+    aliasedName,
+    false,
+    type: DriftSqlType.bool,
+    requiredDuringInsert: false,
+    defaultConstraints: GeneratedColumn.constraintIsAlways(
+      'CHECK ("is_active" IN (0, 1))',
+    ),
+    defaultValue: const Constant(false),
+  );
+  static const VerificationMeta _createdAtEpochMsMeta = const VerificationMeta(
+    'createdAtEpochMs',
+  );
+  @override
+  late final GeneratedColumn<int> createdAtEpochMs = GeneratedColumn<int>(
+    'created_at_epoch_ms',
+    aliasedName,
+    false,
+    type: DriftSqlType.int,
+    requiredDuringInsert: true,
+  );
+  static const VerificationMeta _updatedAtEpochMsMeta = const VerificationMeta(
+    'updatedAtEpochMs',
+  );
+  @override
+  late final GeneratedColumn<int> updatedAtEpochMs = GeneratedColumn<int>(
+    'updated_at_epoch_ms',
+    aliasedName,
+    false,
+    type: DriftSqlType.int,
+    requiredDuringInsert: true,
+  );
+  @override
+  List<GeneratedColumn> get $columns => [
+    id,
+    projectId,
+    name,
+    sortOrder,
+    currentPath,
+    fontSize,
+    maxScrollbackLines,
+    isActive,
+    createdAtEpochMs,
+    updatedAtEpochMs,
+  ];
+  @override
+  String get aliasedName => _alias ?? actualTableName;
+  @override
+  String get actualTableName => $name;
+  static const String $name = 'terminal_tabs';
+  @override
+  VerificationContext validateIntegrity(
+    Insertable<TerminalTabRow> instance, {
+    bool isInserting = false,
+  }) {
+    final context = VerificationContext();
+    final data = instance.toColumns(true);
+    if (data.containsKey('id')) {
+      context.handle(_idMeta, id.isAcceptableOrUnknown(data['id']!, _idMeta));
+    } else if (isInserting) {
+      context.missing(_idMeta);
+    }
+    if (data.containsKey('project_id')) {
+      context.handle(
+        _projectIdMeta,
+        projectId.isAcceptableOrUnknown(data['project_id']!, _projectIdMeta),
+      );
+    } else if (isInserting) {
+      context.missing(_projectIdMeta);
+    }
+    if (data.containsKey('name')) {
+      context.handle(
+        _nameMeta,
+        name.isAcceptableOrUnknown(data['name']!, _nameMeta),
+      );
+    } else if (isInserting) {
+      context.missing(_nameMeta);
+    }
+    if (data.containsKey('sort_order')) {
+      context.handle(
+        _sortOrderMeta,
+        sortOrder.isAcceptableOrUnknown(data['sort_order']!, _sortOrderMeta),
+      );
+    } else if (isInserting) {
+      context.missing(_sortOrderMeta);
+    }
+    if (data.containsKey('current_path')) {
+      context.handle(
+        _currentPathMeta,
+        currentPath.isAcceptableOrUnknown(
+          data['current_path']!,
+          _currentPathMeta,
+        ),
+      );
+    } else if (isInserting) {
+      context.missing(_currentPathMeta);
+    }
+    if (data.containsKey('font_size')) {
+      context.handle(
+        _fontSizeMeta,
+        fontSize.isAcceptableOrUnknown(data['font_size']!, _fontSizeMeta),
+      );
+    }
+    if (data.containsKey('max_scrollback_lines')) {
+      context.handle(
+        _maxScrollbackLinesMeta,
+        maxScrollbackLines.isAcceptableOrUnknown(
+          data['max_scrollback_lines']!,
+          _maxScrollbackLinesMeta,
+        ),
+      );
+    }
+    if (data.containsKey('is_active')) {
+      context.handle(
+        _isActiveMeta,
+        isActive.isAcceptableOrUnknown(data['is_active']!, _isActiveMeta),
+      );
+    }
+    if (data.containsKey('created_at_epoch_ms')) {
+      context.handle(
+        _createdAtEpochMsMeta,
+        createdAtEpochMs.isAcceptableOrUnknown(
+          data['created_at_epoch_ms']!,
+          _createdAtEpochMsMeta,
+        ),
+      );
+    } else if (isInserting) {
+      context.missing(_createdAtEpochMsMeta);
+    }
+    if (data.containsKey('updated_at_epoch_ms')) {
+      context.handle(
+        _updatedAtEpochMsMeta,
+        updatedAtEpochMs.isAcceptableOrUnknown(
+          data['updated_at_epoch_ms']!,
+          _updatedAtEpochMsMeta,
+        ),
+      );
+    } else if (isInserting) {
+      context.missing(_updatedAtEpochMsMeta);
+    }
+    return context;
+  }
+
+  @override
+  Set<GeneratedColumn> get $primaryKey => {id};
+  @override
+  TerminalTabRow map(Map<String, dynamic> data, {String? tablePrefix}) {
+    final effectivePrefix = tablePrefix != null ? '$tablePrefix.' : '';
+    return TerminalTabRow(
+      id: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}id'],
+      )!,
+      projectId: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}project_id'],
+      )!,
+      name: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}name'],
+      )!,
+      sortOrder: attachedDatabase.typeMapping.read(
+        DriftSqlType.int,
+        data['${effectivePrefix}sort_order'],
+      )!,
+      currentPath: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}current_path'],
+      )!,
+      fontSize: attachedDatabase.typeMapping.read(
+        DriftSqlType.double,
+        data['${effectivePrefix}font_size'],
+      ),
+      maxScrollbackLines: attachedDatabase.typeMapping.read(
+        DriftSqlType.int,
+        data['${effectivePrefix}max_scrollback_lines'],
+      ),
+      isActive: attachedDatabase.typeMapping.read(
+        DriftSqlType.bool,
+        data['${effectivePrefix}is_active'],
+      )!,
+      createdAtEpochMs: attachedDatabase.typeMapping.read(
+        DriftSqlType.int,
+        data['${effectivePrefix}created_at_epoch_ms'],
+      )!,
+      updatedAtEpochMs: attachedDatabase.typeMapping.read(
+        DriftSqlType.int,
+        data['${effectivePrefix}updated_at_epoch_ms'],
+      )!,
+    );
+  }
+
+  @override
+  $TerminalTabsTable createAlias(String alias) {
+    return $TerminalTabsTable(attachedDatabase, alias);
+  }
+}
+
+class TerminalTabRow extends DataClass implements Insertable<TerminalTabRow> {
+  final String id;
+  final String projectId;
+  final String name;
+  final int sortOrder;
+  final String currentPath;
+  final double? fontSize;
+  final int? maxScrollbackLines;
+  final bool isActive;
+  final int createdAtEpochMs;
+  final int updatedAtEpochMs;
+  const TerminalTabRow({
+    required this.id,
+    required this.projectId,
+    required this.name,
+    required this.sortOrder,
+    required this.currentPath,
+    this.fontSize,
+    this.maxScrollbackLines,
+    required this.isActive,
+    required this.createdAtEpochMs,
+    required this.updatedAtEpochMs,
+  });
+  @override
+  Map<String, Expression> toColumns(bool nullToAbsent) {
+    final map = <String, Expression>{};
+    map['id'] = Variable<String>(id);
+    map['project_id'] = Variable<String>(projectId);
+    map['name'] = Variable<String>(name);
+    map['sort_order'] = Variable<int>(sortOrder);
+    map['current_path'] = Variable<String>(currentPath);
+    if (!nullToAbsent || fontSize != null) {
+      map['font_size'] = Variable<double>(fontSize);
+    }
+    if (!nullToAbsent || maxScrollbackLines != null) {
+      map['max_scrollback_lines'] = Variable<int>(maxScrollbackLines);
+    }
+    map['is_active'] = Variable<bool>(isActive);
+    map['created_at_epoch_ms'] = Variable<int>(createdAtEpochMs);
+    map['updated_at_epoch_ms'] = Variable<int>(updatedAtEpochMs);
+    return map;
+  }
+
+  TerminalTabsCompanion toCompanion(bool nullToAbsent) {
+    return TerminalTabsCompanion(
+      id: Value(id),
+      projectId: Value(projectId),
+      name: Value(name),
+      sortOrder: Value(sortOrder),
+      currentPath: Value(currentPath),
+      fontSize: fontSize == null && nullToAbsent
+          ? const Value.absent()
+          : Value(fontSize),
+      maxScrollbackLines: maxScrollbackLines == null && nullToAbsent
+          ? const Value.absent()
+          : Value(maxScrollbackLines),
+      isActive: Value(isActive),
+      createdAtEpochMs: Value(createdAtEpochMs),
+      updatedAtEpochMs: Value(updatedAtEpochMs),
+    );
+  }
+
+  factory TerminalTabRow.fromJson(
+    Map<String, dynamic> json, {
+    ValueSerializer? serializer,
+  }) {
+    serializer ??= driftRuntimeOptions.defaultSerializer;
+    return TerminalTabRow(
+      id: serializer.fromJson<String>(json['id']),
+      projectId: serializer.fromJson<String>(json['projectId']),
+      name: serializer.fromJson<String>(json['name']),
+      sortOrder: serializer.fromJson<int>(json['sortOrder']),
+      currentPath: serializer.fromJson<String>(json['currentPath']),
+      fontSize: serializer.fromJson<double?>(json['fontSize']),
+      maxScrollbackLines: serializer.fromJson<int?>(json['maxScrollbackLines']),
+      isActive: serializer.fromJson<bool>(json['isActive']),
+      createdAtEpochMs: serializer.fromJson<int>(json['createdAtEpochMs']),
+      updatedAtEpochMs: serializer.fromJson<int>(json['updatedAtEpochMs']),
+    );
+  }
+  @override
+  Map<String, dynamic> toJson({ValueSerializer? serializer}) {
+    serializer ??= driftRuntimeOptions.defaultSerializer;
+    return <String, dynamic>{
+      'id': serializer.toJson<String>(id),
+      'projectId': serializer.toJson<String>(projectId),
+      'name': serializer.toJson<String>(name),
+      'sortOrder': serializer.toJson<int>(sortOrder),
+      'currentPath': serializer.toJson<String>(currentPath),
+      'fontSize': serializer.toJson<double?>(fontSize),
+      'maxScrollbackLines': serializer.toJson<int?>(maxScrollbackLines),
+      'isActive': serializer.toJson<bool>(isActive),
+      'createdAtEpochMs': serializer.toJson<int>(createdAtEpochMs),
+      'updatedAtEpochMs': serializer.toJson<int>(updatedAtEpochMs),
+    };
+  }
+
+  TerminalTabRow copyWith({
+    String? id,
+    String? projectId,
+    String? name,
+    int? sortOrder,
+    String? currentPath,
+    Value<double?> fontSize = const Value.absent(),
+    Value<int?> maxScrollbackLines = const Value.absent(),
+    bool? isActive,
+    int? createdAtEpochMs,
+    int? updatedAtEpochMs,
+  }) => TerminalTabRow(
+    id: id ?? this.id,
+    projectId: projectId ?? this.projectId,
+    name: name ?? this.name,
+    sortOrder: sortOrder ?? this.sortOrder,
+    currentPath: currentPath ?? this.currentPath,
+    fontSize: fontSize.present ? fontSize.value : this.fontSize,
+    maxScrollbackLines: maxScrollbackLines.present
+        ? maxScrollbackLines.value
+        : this.maxScrollbackLines,
+    isActive: isActive ?? this.isActive,
+    createdAtEpochMs: createdAtEpochMs ?? this.createdAtEpochMs,
+    updatedAtEpochMs: updatedAtEpochMs ?? this.updatedAtEpochMs,
+  );
+  TerminalTabRow copyWithCompanion(TerminalTabsCompanion data) {
+    return TerminalTabRow(
+      id: data.id.present ? data.id.value : this.id,
+      projectId: data.projectId.present ? data.projectId.value : this.projectId,
+      name: data.name.present ? data.name.value : this.name,
+      sortOrder: data.sortOrder.present ? data.sortOrder.value : this.sortOrder,
+      currentPath: data.currentPath.present
+          ? data.currentPath.value
+          : this.currentPath,
+      fontSize: data.fontSize.present ? data.fontSize.value : this.fontSize,
+      maxScrollbackLines: data.maxScrollbackLines.present
+          ? data.maxScrollbackLines.value
+          : this.maxScrollbackLines,
+      isActive: data.isActive.present ? data.isActive.value : this.isActive,
+      createdAtEpochMs: data.createdAtEpochMs.present
+          ? data.createdAtEpochMs.value
+          : this.createdAtEpochMs,
+      updatedAtEpochMs: data.updatedAtEpochMs.present
+          ? data.updatedAtEpochMs.value
+          : this.updatedAtEpochMs,
+    );
+  }
+
+  @override
+  String toString() {
+    return (StringBuffer('TerminalTabRow(')
+          ..write('id: $id, ')
+          ..write('projectId: $projectId, ')
+          ..write('name: $name, ')
+          ..write('sortOrder: $sortOrder, ')
+          ..write('currentPath: $currentPath, ')
+          ..write('fontSize: $fontSize, ')
+          ..write('maxScrollbackLines: $maxScrollbackLines, ')
+          ..write('isActive: $isActive, ')
+          ..write('createdAtEpochMs: $createdAtEpochMs, ')
+          ..write('updatedAtEpochMs: $updatedAtEpochMs')
+          ..write(')'))
+        .toString();
+  }
+
+  @override
+  int get hashCode => Object.hash(
+    id,
+    projectId,
+    name,
+    sortOrder,
+    currentPath,
+    fontSize,
+    maxScrollbackLines,
+    isActive,
+    createdAtEpochMs,
+    updatedAtEpochMs,
+  );
+  @override
+  bool operator ==(Object other) =>
+      identical(this, other) ||
+      (other is TerminalTabRow &&
+          other.id == this.id &&
+          other.projectId == this.projectId &&
+          other.name == this.name &&
+          other.sortOrder == this.sortOrder &&
+          other.currentPath == this.currentPath &&
+          other.fontSize == this.fontSize &&
+          other.maxScrollbackLines == this.maxScrollbackLines &&
+          other.isActive == this.isActive &&
+          other.createdAtEpochMs == this.createdAtEpochMs &&
+          other.updatedAtEpochMs == this.updatedAtEpochMs);
+}
+
+class TerminalTabsCompanion extends UpdateCompanion<TerminalTabRow> {
+  final Value<String> id;
+  final Value<String> projectId;
+  final Value<String> name;
+  final Value<int> sortOrder;
+  final Value<String> currentPath;
+  final Value<double?> fontSize;
+  final Value<int?> maxScrollbackLines;
+  final Value<bool> isActive;
+  final Value<int> createdAtEpochMs;
+  final Value<int> updatedAtEpochMs;
+  final Value<int> rowid;
+  const TerminalTabsCompanion({
+    this.id = const Value.absent(),
+    this.projectId = const Value.absent(),
+    this.name = const Value.absent(),
+    this.sortOrder = const Value.absent(),
+    this.currentPath = const Value.absent(),
+    this.fontSize = const Value.absent(),
+    this.maxScrollbackLines = const Value.absent(),
+    this.isActive = const Value.absent(),
+    this.createdAtEpochMs = const Value.absent(),
+    this.updatedAtEpochMs = const Value.absent(),
+    this.rowid = const Value.absent(),
+  });
+  TerminalTabsCompanion.insert({
+    required String id,
+    required String projectId,
+    required String name,
+    required int sortOrder,
+    required String currentPath,
+    this.fontSize = const Value.absent(),
+    this.maxScrollbackLines = const Value.absent(),
+    this.isActive = const Value.absent(),
+    required int createdAtEpochMs,
+    required int updatedAtEpochMs,
+    this.rowid = const Value.absent(),
+  }) : id = Value(id),
+       projectId = Value(projectId),
+       name = Value(name),
+       sortOrder = Value(sortOrder),
+       currentPath = Value(currentPath),
+       createdAtEpochMs = Value(createdAtEpochMs),
+       updatedAtEpochMs = Value(updatedAtEpochMs);
+  static Insertable<TerminalTabRow> custom({
+    Expression<String>? id,
+    Expression<String>? projectId,
+    Expression<String>? name,
+    Expression<int>? sortOrder,
+    Expression<String>? currentPath,
+    Expression<double>? fontSize,
+    Expression<int>? maxScrollbackLines,
+    Expression<bool>? isActive,
+    Expression<int>? createdAtEpochMs,
+    Expression<int>? updatedAtEpochMs,
+    Expression<int>? rowid,
+  }) {
+    return RawValuesInsertable({
+      if (id != null) 'id': id,
+      if (projectId != null) 'project_id': projectId,
+      if (name != null) 'name': name,
+      if (sortOrder != null) 'sort_order': sortOrder,
+      if (currentPath != null) 'current_path': currentPath,
+      if (fontSize != null) 'font_size': fontSize,
+      if (maxScrollbackLines != null)
+        'max_scrollback_lines': maxScrollbackLines,
+      if (isActive != null) 'is_active': isActive,
+      if (createdAtEpochMs != null) 'created_at_epoch_ms': createdAtEpochMs,
+      if (updatedAtEpochMs != null) 'updated_at_epoch_ms': updatedAtEpochMs,
+      if (rowid != null) 'rowid': rowid,
+    });
+  }
+
+  TerminalTabsCompanion copyWith({
+    Value<String>? id,
+    Value<String>? projectId,
+    Value<String>? name,
+    Value<int>? sortOrder,
+    Value<String>? currentPath,
+    Value<double?>? fontSize,
+    Value<int?>? maxScrollbackLines,
+    Value<bool>? isActive,
+    Value<int>? createdAtEpochMs,
+    Value<int>? updatedAtEpochMs,
+    Value<int>? rowid,
+  }) {
+    return TerminalTabsCompanion(
+      id: id ?? this.id,
+      projectId: projectId ?? this.projectId,
+      name: name ?? this.name,
+      sortOrder: sortOrder ?? this.sortOrder,
+      currentPath: currentPath ?? this.currentPath,
+      fontSize: fontSize ?? this.fontSize,
+      maxScrollbackLines: maxScrollbackLines ?? this.maxScrollbackLines,
+      isActive: isActive ?? this.isActive,
+      createdAtEpochMs: createdAtEpochMs ?? this.createdAtEpochMs,
+      updatedAtEpochMs: updatedAtEpochMs ?? this.updatedAtEpochMs,
+      rowid: rowid ?? this.rowid,
+    );
+  }
+
+  @override
+  Map<String, Expression> toColumns(bool nullToAbsent) {
+    final map = <String, Expression>{};
+    if (id.present) {
+      map['id'] = Variable<String>(id.value);
+    }
+    if (projectId.present) {
+      map['project_id'] = Variable<String>(projectId.value);
+    }
+    if (name.present) {
+      map['name'] = Variable<String>(name.value);
+    }
+    if (sortOrder.present) {
+      map['sort_order'] = Variable<int>(sortOrder.value);
+    }
+    if (currentPath.present) {
+      map['current_path'] = Variable<String>(currentPath.value);
+    }
+    if (fontSize.present) {
+      map['font_size'] = Variable<double>(fontSize.value);
+    }
+    if (maxScrollbackLines.present) {
+      map['max_scrollback_lines'] = Variable<int>(maxScrollbackLines.value);
+    }
+    if (isActive.present) {
+      map['is_active'] = Variable<bool>(isActive.value);
+    }
+    if (createdAtEpochMs.present) {
+      map['created_at_epoch_ms'] = Variable<int>(createdAtEpochMs.value);
+    }
+    if (updatedAtEpochMs.present) {
+      map['updated_at_epoch_ms'] = Variable<int>(updatedAtEpochMs.value);
+    }
+    if (rowid.present) {
+      map['rowid'] = Variable<int>(rowid.value);
+    }
+    return map;
+  }
+
+  @override
+  String toString() {
+    return (StringBuffer('TerminalTabsCompanion(')
+          ..write('id: $id, ')
+          ..write('projectId: $projectId, ')
+          ..write('name: $name, ')
+          ..write('sortOrder: $sortOrder, ')
+          ..write('currentPath: $currentPath, ')
+          ..write('fontSize: $fontSize, ')
+          ..write('maxScrollbackLines: $maxScrollbackLines, ')
+          ..write('isActive: $isActive, ')
+          ..write('createdAtEpochMs: $createdAtEpochMs, ')
+          ..write('updatedAtEpochMs: $updatedAtEpochMs, ')
+          ..write('rowid: $rowid')
+          ..write(')'))
+        .toString();
+  }
+}
+
 abstract class _$AppDatabase extends GeneratedDatabase {
   _$AppDatabase(QueryExecutor e) : super(e);
   $AppDatabaseManager get managers => $AppDatabaseManager(this);
@@ -6524,6 +7158,7 @@ abstract class _$AppDatabase extends GeneratedDatabase {
       $TemplateShortcutGroupsTable(this);
   late final $TemplateShortcutsTable templateShortcuts =
       $TemplateShortcutsTable(this);
+  late final $TerminalTabsTable terminalTabs = $TerminalTabsTable(this);
   @override
   Iterable<TableInfo<Table, Object?>> get allTables =>
       allSchemaEntities.whereType<TableInfo<Table, Object?>>();
@@ -6544,6 +7179,7 @@ abstract class _$AppDatabase extends GeneratedDatabase {
     projectTemplates,
     templateShortcutGroups,
     templateShortcuts,
+    terminalTabs,
   ];
   @override
   StreamQueryUpdateRules get streamUpdateRules => const StreamQueryUpdateRules([
@@ -6639,6 +7275,13 @@ abstract class _$AppDatabase extends GeneratedDatabase {
         limitUpdateKind: UpdateKind.delete,
       ),
       result: [TableUpdate('template_shortcuts', kind: UpdateKind.delete)],
+    ),
+    WritePropagation(
+      on: TableUpdateQuery.onTableName(
+        'projects',
+        limitUpdateKind: UpdateKind.delete,
+      ),
+      result: [TableUpdate('terminal_tabs', kind: UpdateKind.delete)],
     ),
   ]);
 }
@@ -9630,6 +10273,24 @@ final class $$ProjectsTableReferences
       manager.$state.copyWith(prefetchedData: cache),
     );
   }
+
+  static MultiTypedResultKey<$TerminalTabsTable, List<TerminalTabRow>>
+  _terminalTabsRefsTable(_$AppDatabase db) => MultiTypedResultKey.fromTable(
+    db.terminalTabs,
+    aliasName: 'projects__id__terminal_tabs__project_id',
+  );
+
+  $$TerminalTabsTableProcessedTableManager get terminalTabsRefs {
+    final manager = $$TerminalTabsTableTableManager(
+      $_db,
+      $_db.terminalTabs,
+    ).filter((f) => f.projectId.id.sqlEquals($_itemColumn<String>('id')!));
+
+    final cache = $_typedResult.readTableOrNull(_terminalTabsRefsTable($_db));
+    return ProcessedTableManager(
+      manager.$state.copyWith(prefetchedData: cache),
+    );
+  }
 }
 
 class $$ProjectsTableFilterComposer
@@ -9795,6 +10456,31 @@ class $$ProjectsTableFilterComposer
           }) => $$ProjectShortcutsTableFilterComposer(
             $db: $db,
             $table: $db.projectShortcuts,
+            $addJoinBuilderToRootComposer: $addJoinBuilderToRootComposer,
+            joinBuilder: joinBuilder,
+            $removeJoinBuilderFromRootComposer:
+                $removeJoinBuilderFromRootComposer,
+          ),
+    );
+    return f(composer);
+  }
+
+  Expression<bool> terminalTabsRefs(
+    Expression<bool> Function($$TerminalTabsTableFilterComposer f) f,
+  ) {
+    final $$TerminalTabsTableFilterComposer composer = $composerBuilder(
+      composer: this,
+      getCurrentColumn: (t) => t.id,
+      referencedTable: $db.terminalTabs,
+      getReferencedColumn: (t) => t.projectId,
+      builder:
+          (
+            joinBuilder, {
+            $addJoinBuilderToRootComposer,
+            $removeJoinBuilderFromRootComposer,
+          }) => $$TerminalTabsTableFilterComposer(
+            $db: $db,
+            $table: $db.terminalTabs,
             $addJoinBuilderToRootComposer: $addJoinBuilderToRootComposer,
             joinBuilder: joinBuilder,
             $removeJoinBuilderFromRootComposer:
@@ -10069,6 +10755,31 @@ class $$ProjectsTableAnnotationComposer
     );
     return f(composer);
   }
+
+  Expression<T> terminalTabsRefs<T extends Object>(
+    Expression<T> Function($$TerminalTabsTableAnnotationComposer a) f,
+  ) {
+    final $$TerminalTabsTableAnnotationComposer composer = $composerBuilder(
+      composer: this,
+      getCurrentColumn: (t) => t.id,
+      referencedTable: $db.terminalTabs,
+      getReferencedColumn: (t) => t.projectId,
+      builder:
+          (
+            joinBuilder, {
+            $addJoinBuilderToRootComposer,
+            $removeJoinBuilderFromRootComposer,
+          }) => $$TerminalTabsTableAnnotationComposer(
+            $db: $db,
+            $table: $db.terminalTabs,
+            $addJoinBuilderToRootComposer: $addJoinBuilderToRootComposer,
+            joinBuilder: joinBuilder,
+            $removeJoinBuilderFromRootComposer:
+                $removeJoinBuilderFromRootComposer,
+          ),
+    );
+    return f(composer);
+  }
 }
 
 class $$ProjectsTableTableManager
@@ -10090,6 +10801,7 @@ class $$ProjectsTableTableManager
             bool projectNotesRefs,
             bool projectShortcutGroupsRefs,
             bool projectShortcutsRefs,
+            bool terminalTabsRefs,
           })
         > {
   $$ProjectsTableTableManager(_$AppDatabase db, $ProjectsTable table)
@@ -10170,6 +10882,7 @@ class $$ProjectsTableTableManager
                 projectNotesRefs = false,
                 projectShortcutGroupsRefs = false,
                 projectShortcutsRefs = false,
+                terminalTabsRefs = false,
               }) {
                 return PrefetchHooks(
                   db: db,
@@ -10177,6 +10890,7 @@ class $$ProjectsTableTableManager
                     if (projectNotesRefs) db.projectNotes,
                     if (projectShortcutGroupsRefs) db.projectShortcutGroups,
                     if (projectShortcutsRefs) db.projectShortcuts,
+                    if (terminalTabsRefs) db.terminalTabs,
                   ],
                   addJoins:
                       <
@@ -10281,6 +10995,26 @@ class $$ProjectsTableTableManager
                           referencedColumn: 'project_id',
                           typedResults: items,
                         ),
+                      if (terminalTabsRefs)
+                        await $_getPrefetchedDataByColumns<
+                          ProjectRow,
+                          $ProjectsTable,
+                          TerminalTabRow,
+                          $TerminalTabsTable
+                        >(
+                          currentTable: table,
+                          referencedTable: $$ProjectsTableReferences
+                              ._terminalTabsRefsTable(db),
+                          managerFromTypedResult: (p0) =>
+                              $$ProjectsTableReferences(
+                                db,
+                                table,
+                                p0,
+                              ).terminalTabsRefs,
+                          currentColumn: 'id',
+                          referencedColumn: 'project_id',
+                          typedResults: items,
+                        ),
                     ];
                   },
                 );
@@ -10307,6 +11041,7 @@ typedef $$ProjectsTableProcessedTableManager =
         bool projectNotesRefs,
         bool projectShortcutGroupsRefs,
         bool projectShortcutsRefs,
+        bool terminalTabsRefs,
       })
     >;
 typedef $$ProjectNotesTableCreateCompanionBuilder =
@@ -12861,6 +13596,424 @@ typedef $$TemplateShortcutsTableProcessedTableManager =
       TemplateShortcutRow,
       PrefetchHooks Function({bool templateId, bool groupId})
     >;
+typedef $$TerminalTabsTableCreateCompanionBuilder =
+    TerminalTabsCompanion Function({
+      required String id,
+      required String projectId,
+      required String name,
+      required int sortOrder,
+      required String currentPath,
+      Value<double?> fontSize,
+      Value<int?> maxScrollbackLines,
+      Value<bool> isActive,
+      required int createdAtEpochMs,
+      required int updatedAtEpochMs,
+      Value<int> rowid,
+    });
+typedef $$TerminalTabsTableUpdateCompanionBuilder =
+    TerminalTabsCompanion Function({
+      Value<String> id,
+      Value<String> projectId,
+      Value<String> name,
+      Value<int> sortOrder,
+      Value<String> currentPath,
+      Value<double?> fontSize,
+      Value<int?> maxScrollbackLines,
+      Value<bool> isActive,
+      Value<int> createdAtEpochMs,
+      Value<int> updatedAtEpochMs,
+      Value<int> rowid,
+    });
+
+final class $$TerminalTabsTableReferences
+    extends BaseReferences<_$AppDatabase, $TerminalTabsTable, TerminalTabRow> {
+  $$TerminalTabsTableReferences(super.$_db, super.$_table, super.$_typedResult);
+
+  static $ProjectsTable _projectIdTable(_$AppDatabase db) =>
+      db.projects.createAlias('terminal_tabs__project_id__projects__id');
+
+  $$ProjectsTableProcessedTableManager get projectId {
+    final $_column = $_itemColumn<String>('project_id')!;
+
+    final manager = $$ProjectsTableTableManager(
+      $_db,
+      $_db.projects,
+    ).filter((f) => f.id.sqlEquals($_column));
+    final item = $_typedResult.readTableOrNull(_projectIdTable($_db));
+    if (item == null) return manager;
+    return ProcessedTableManager(
+      manager.$state.copyWith(prefetchedData: [item]),
+    );
+  }
+}
+
+class $$TerminalTabsTableFilterComposer
+    extends Composer<_$AppDatabase, $TerminalTabsTable> {
+  $$TerminalTabsTableFilterComposer({
+    required super.$db,
+    required super.$table,
+    super.joinBuilder,
+    super.$addJoinBuilderToRootComposer,
+    super.$removeJoinBuilderFromRootComposer,
+  });
+  ColumnFilters<String> get id => $composableBuilder(
+    column: $table.id,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<String> get name => $composableBuilder(
+    column: $table.name,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<int> get sortOrder => $composableBuilder(
+    column: $table.sortOrder,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<String> get currentPath => $composableBuilder(
+    column: $table.currentPath,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<double> get fontSize => $composableBuilder(
+    column: $table.fontSize,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<int> get maxScrollbackLines => $composableBuilder(
+    column: $table.maxScrollbackLines,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<bool> get isActive => $composableBuilder(
+    column: $table.isActive,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<int> get createdAtEpochMs => $composableBuilder(
+    column: $table.createdAtEpochMs,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<int> get updatedAtEpochMs => $composableBuilder(
+    column: $table.updatedAtEpochMs,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  $$ProjectsTableFilterComposer get projectId {
+    final $$ProjectsTableFilterComposer composer = $composerBuilder(
+      composer: this,
+      getCurrentColumn: (t) => t.projectId,
+      referencedTable: $db.projects,
+      getReferencedColumn: (t) => t.id,
+      builder:
+          (
+            joinBuilder, {
+            $addJoinBuilderToRootComposer,
+            $removeJoinBuilderFromRootComposer,
+          }) => $$ProjectsTableFilterComposer(
+            $db: $db,
+            $table: $db.projects,
+            $addJoinBuilderToRootComposer: $addJoinBuilderToRootComposer,
+            joinBuilder: joinBuilder,
+            $removeJoinBuilderFromRootComposer:
+                $removeJoinBuilderFromRootComposer,
+          ),
+    );
+    return composer;
+  }
+}
+
+class $$TerminalTabsTableOrderingComposer
+    extends Composer<_$AppDatabase, $TerminalTabsTable> {
+  $$TerminalTabsTableOrderingComposer({
+    required super.$db,
+    required super.$table,
+    super.joinBuilder,
+    super.$addJoinBuilderToRootComposer,
+    super.$removeJoinBuilderFromRootComposer,
+  });
+  ColumnOrderings<String> get id => $composableBuilder(
+    column: $table.id,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<String> get name => $composableBuilder(
+    column: $table.name,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<int> get sortOrder => $composableBuilder(
+    column: $table.sortOrder,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<String> get currentPath => $composableBuilder(
+    column: $table.currentPath,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<double> get fontSize => $composableBuilder(
+    column: $table.fontSize,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<int> get maxScrollbackLines => $composableBuilder(
+    column: $table.maxScrollbackLines,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<bool> get isActive => $composableBuilder(
+    column: $table.isActive,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<int> get createdAtEpochMs => $composableBuilder(
+    column: $table.createdAtEpochMs,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<int> get updatedAtEpochMs => $composableBuilder(
+    column: $table.updatedAtEpochMs,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  $$ProjectsTableOrderingComposer get projectId {
+    final $$ProjectsTableOrderingComposer composer = $composerBuilder(
+      composer: this,
+      getCurrentColumn: (t) => t.projectId,
+      referencedTable: $db.projects,
+      getReferencedColumn: (t) => t.id,
+      builder:
+          (
+            joinBuilder, {
+            $addJoinBuilderToRootComposer,
+            $removeJoinBuilderFromRootComposer,
+          }) => $$ProjectsTableOrderingComposer(
+            $db: $db,
+            $table: $db.projects,
+            $addJoinBuilderToRootComposer: $addJoinBuilderToRootComposer,
+            joinBuilder: joinBuilder,
+            $removeJoinBuilderFromRootComposer:
+                $removeJoinBuilderFromRootComposer,
+          ),
+    );
+    return composer;
+  }
+}
+
+class $$TerminalTabsTableAnnotationComposer
+    extends Composer<_$AppDatabase, $TerminalTabsTable> {
+  $$TerminalTabsTableAnnotationComposer({
+    required super.$db,
+    required super.$table,
+    super.joinBuilder,
+    super.$addJoinBuilderToRootComposer,
+    super.$removeJoinBuilderFromRootComposer,
+  });
+  GeneratedColumn<String> get id =>
+      $composableBuilder(column: $table.id, builder: (column) => column);
+
+  GeneratedColumn<String> get name =>
+      $composableBuilder(column: $table.name, builder: (column) => column);
+
+  GeneratedColumn<int> get sortOrder =>
+      $composableBuilder(column: $table.sortOrder, builder: (column) => column);
+
+  GeneratedColumn<String> get currentPath => $composableBuilder(
+    column: $table.currentPath,
+    builder: (column) => column,
+  );
+
+  GeneratedColumn<double> get fontSize =>
+      $composableBuilder(column: $table.fontSize, builder: (column) => column);
+
+  GeneratedColumn<int> get maxScrollbackLines => $composableBuilder(
+    column: $table.maxScrollbackLines,
+    builder: (column) => column,
+  );
+
+  GeneratedColumn<bool> get isActive =>
+      $composableBuilder(column: $table.isActive, builder: (column) => column);
+
+  GeneratedColumn<int> get createdAtEpochMs => $composableBuilder(
+    column: $table.createdAtEpochMs,
+    builder: (column) => column,
+  );
+
+  GeneratedColumn<int> get updatedAtEpochMs => $composableBuilder(
+    column: $table.updatedAtEpochMs,
+    builder: (column) => column,
+  );
+
+  $$ProjectsTableAnnotationComposer get projectId {
+    final $$ProjectsTableAnnotationComposer composer = $composerBuilder(
+      composer: this,
+      getCurrentColumn: (t) => t.projectId,
+      referencedTable: $db.projects,
+      getReferencedColumn: (t) => t.id,
+      builder:
+          (
+            joinBuilder, {
+            $addJoinBuilderToRootComposer,
+            $removeJoinBuilderFromRootComposer,
+          }) => $$ProjectsTableAnnotationComposer(
+            $db: $db,
+            $table: $db.projects,
+            $addJoinBuilderToRootComposer: $addJoinBuilderToRootComposer,
+            joinBuilder: joinBuilder,
+            $removeJoinBuilderFromRootComposer:
+                $removeJoinBuilderFromRootComposer,
+          ),
+    );
+    return composer;
+  }
+}
+
+class $$TerminalTabsTableTableManager
+    extends
+        RootTableManager<
+          _$AppDatabase,
+          $TerminalTabsTable,
+          TerminalTabRow,
+          $$TerminalTabsTableFilterComposer,
+          $$TerminalTabsTableOrderingComposer,
+          $$TerminalTabsTableAnnotationComposer,
+          $$TerminalTabsTableCreateCompanionBuilder,
+          $$TerminalTabsTableUpdateCompanionBuilder,
+          (TerminalTabRow, $$TerminalTabsTableReferences),
+          TerminalTabRow,
+          PrefetchHooks Function({bool projectId})
+        > {
+  $$TerminalTabsTableTableManager(_$AppDatabase db, $TerminalTabsTable table)
+    : super(
+        TableManagerState(
+          db: db,
+          table: table,
+          createFilteringComposer: () =>
+              $$TerminalTabsTableFilterComposer($db: db, $table: table),
+          createOrderingComposer: () =>
+              $$TerminalTabsTableOrderingComposer($db: db, $table: table),
+          createComputedFieldComposer: () =>
+              $$TerminalTabsTableAnnotationComposer($db: db, $table: table),
+          updateCompanionCallback:
+              ({
+                Value<String> id = const Value.absent(),
+                Value<String> projectId = const Value.absent(),
+                Value<String> name = const Value.absent(),
+                Value<int> sortOrder = const Value.absent(),
+                Value<String> currentPath = const Value.absent(),
+                Value<double?> fontSize = const Value.absent(),
+                Value<int?> maxScrollbackLines = const Value.absent(),
+                Value<bool> isActive = const Value.absent(),
+                Value<int> createdAtEpochMs = const Value.absent(),
+                Value<int> updatedAtEpochMs = const Value.absent(),
+                Value<int> rowid = const Value.absent(),
+              }) => TerminalTabsCompanion(
+                id: id,
+                projectId: projectId,
+                name: name,
+                sortOrder: sortOrder,
+                currentPath: currentPath,
+                fontSize: fontSize,
+                maxScrollbackLines: maxScrollbackLines,
+                isActive: isActive,
+                createdAtEpochMs: createdAtEpochMs,
+                updatedAtEpochMs: updatedAtEpochMs,
+                rowid: rowid,
+              ),
+          createCompanionCallback:
+              ({
+                required String id,
+                required String projectId,
+                required String name,
+                required int sortOrder,
+                required String currentPath,
+                Value<double?> fontSize = const Value.absent(),
+                Value<int?> maxScrollbackLines = const Value.absent(),
+                Value<bool> isActive = const Value.absent(),
+                required int createdAtEpochMs,
+                required int updatedAtEpochMs,
+                Value<int> rowid = const Value.absent(),
+              }) => TerminalTabsCompanion.insert(
+                id: id,
+                projectId: projectId,
+                name: name,
+                sortOrder: sortOrder,
+                currentPath: currentPath,
+                fontSize: fontSize,
+                maxScrollbackLines: maxScrollbackLines,
+                isActive: isActive,
+                createdAtEpochMs: createdAtEpochMs,
+                updatedAtEpochMs: updatedAtEpochMs,
+                rowid: rowid,
+              ),
+          withReferenceMapper: (p0) => p0
+              .map(
+                (e) => (
+                  e.readTable<$TerminalTabsTable, TerminalTabRow>(table),
+                  $$TerminalTabsTableReferences(db, table, e),
+                ),
+              )
+              .toList(),
+          prefetchHooksCallback: ({projectId = false}) {
+            return PrefetchHooks(
+              db: db,
+              explicitlyWatchedTables: [],
+              addJoins:
+                  <
+                    T extends TableManagerState<
+                      dynamic,
+                      dynamic,
+                      dynamic,
+                      dynamic,
+                      dynamic,
+                      dynamic,
+                      dynamic,
+                      dynamic,
+                      dynamic,
+                      dynamic,
+                      dynamic
+                    >
+                  >(state) {
+                    if (projectId) {
+                      state = state.withJoin(
+                        currentTable: table,
+                        currentColumn: table.projectId,
+                        referencedTable: $$TerminalTabsTableReferences
+                            ._projectIdTable(db),
+                        referencedColumn: $$TerminalTabsTableReferences
+                            ._projectIdTable(db)
+                            .id,
+                      ) as T;
+                    }
+
+                    return state;
+                  },
+              getPrefetchedDataCallback: (items) async {
+                return [];
+              },
+            );
+          },
+        ),
+      );
+}
+
+typedef $$TerminalTabsTableProcessedTableManager =
+    ProcessedTableManager<
+      _$AppDatabase,
+      $TerminalTabsTable,
+      TerminalTabRow,
+      $$TerminalTabsTableFilterComposer,
+      $$TerminalTabsTableOrderingComposer,
+      $$TerminalTabsTableAnnotationComposer,
+      $$TerminalTabsTableCreateCompanionBuilder,
+      $$TerminalTabsTableUpdateCompanionBuilder,
+      (TerminalTabRow, $$TerminalTabsTableReferences),
+      TerminalTabRow,
+      PrefetchHooks Function({bool projectId})
+    >;
 
 class $AppDatabaseManager {
   final _$AppDatabase _db;
@@ -12901,4 +14054,6 @@ class $AppDatabaseManager {
       );
   $$TemplateShortcutsTableTableManager get templateShortcuts =>
       $$TemplateShortcutsTableTableManager(_db, _db.templateShortcuts);
+  $$TerminalTabsTableTableManager get terminalTabs =>
+      $$TerminalTabsTableTableManager(_db, _db.terminalTabs);
 }

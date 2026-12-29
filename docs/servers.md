@@ -67,3 +67,4 @@ Delivers local-first SSH Server, Server Group, and Server Tag CRUD, search/filte
 - Editing a Server's connection details propagates automatically to referencing features once Stage 4 Projects link to `servers.id`.
 - `projectCount` truthfully reads `0` and `connectionStatus` truthfully reads `disconnected` until Stage 4 and Stages 5–6 plug in real providers.
 - **Changed in v0.1.0:** Stage 4 wired `serverProjectCountProvider` to `DriftProjectRepository` for live project counts, updated `ServersListScreen` cards to open `/servers/:serverId/projects` (with a dedicated settings icon button opening `/servers/:serverId`), and added an **Open Projects** action to `ServerDetailsScreen`. See [docs/projects.md](projects.md).
+- **Changed in v0.1.0:** Stage 6 wired `serverConnectionStatusProvider` to `SessionRegistry` so Server cards reflect truthful live connection status (`Connected` / `Connecting` / `Disconnected`).

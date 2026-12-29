@@ -139,6 +139,7 @@ GoRouter createAppRouter({
         builder: (context, state) => ProjectTerminalScreen(
           serverId: state.pathParameters['serverId']!,
           projectId: state.pathParameters['projectId']!,
+          initialTabId: state.uri.queryParameters['tabId'],
         ),
       ),
       GoRoute(

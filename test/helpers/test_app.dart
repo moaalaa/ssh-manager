@@ -23,6 +23,8 @@ import 'package:ssh_manager/core/time/clock.dart';
 import 'package:ssh_manager/features/app_lock/domain/app_lock_service.dart';
 import 'package:ssh_manager/features/app_lock/domain/biometric_authenticator.dart';
 import 'package:ssh_manager/features/app_lock/presentation/app_lock_providers.dart';
+import 'package:ssh_manager/features/sessions/domain/background_session_bridge.dart';
+import 'package:ssh_manager/features/sessions/presentation/sessions_providers.dart';
 import 'package:ssh_manager/features/ssh/domain/ssh_transport.dart';
 import 'package:ssh_manager/features/ssh_keys/domain/device_file_picker.dart';
 import 'package:ssh_manager/features/ssh_keys/presentation/ssh_keys_providers.dart';
@@ -31,6 +33,7 @@ import 'package:ssh_manager/features/terminal/presentation/terminal_providers.da
 import 'package:ssh_manager/l10n/app_localizations.dart';
 
 import 'fake_app_private_directory.dart';
+import 'fake_background_session_bridge.dart';
 import 'fake_biometric_authenticator.dart';
 import 'fake_clock.dart';
 import 'fake_device_file_picker.dart';
@@ -88,6 +91,7 @@ Future<InMemoryAppPreferencesRepository> pumpSshManagerApp(
   AppLockService? appLockService,
   SshTransport? sshTransport,
   TerminalPtyTransport? terminalPtyTransport,
+  BackgroundSessionBridge? backgroundSessionBridge,
   DeviceFilePicker? deviceFilePicker,
   FakeIdGenerator? idGenerator,
   bool enableLockRedirect = false,
@@ -151,6 +155,8 @@ Future<InMemoryAppPreferencesRepository> pumpSshManagerApp(
   final effectiveTransport = sshTransport ?? FakeSshTransport();
   final effectivePtyTransport =
       terminalPtyTransport ?? FakeTerminalPtyTransport();
+  final effectiveBgBridge =
+      backgroundSessionBridge ?? FakeBackgroundSessionBridge();
   final effectivePicker = deviceFilePicker ?? FakeDeviceFilePicker();
   final effectiveIdGen = idGenerator ?? FakeIdGenerator();
 
@@ -172,6 +178,7 @@ Future<InMemoryAppPreferencesRepository> pumpSshManagerApp(
     initialAppLockStateProvider.overrideWithValue(effectiveLockState),
     sshTransportProvider.overrideWithValue(effectiveTransport),
     terminalPtyTransportProvider.overrideWithValue(effectivePtyTransport),
+    backgroundSessionBridgeProvider.overrideWithValue(effectiveBgBridge),
     deviceFilePickerProvider.overrideWithValue(effectivePicker),
     idGeneratorProvider.overrideWithValue(effectiveIdGen),
   ];
