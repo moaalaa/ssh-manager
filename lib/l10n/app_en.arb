@@ -133,5 +133,139 @@
   "backToServers": "Back to Servers",
   "@backToServers": {
     "description": "Action button returning from an invalid route to Servers"
+  },
+  "appLockSetupTitle": "Set Up App Lock",
+  "@appLockSetupTitle": {
+    "description": "App bar title on the mandatory App Lock setup screen"
+  },
+  "appLockSetupHeading": "Protect your SSH manager",
+  "@appLockSetupHeading": {
+    "description": "Heading on the mandatory App Lock setup screen"
+  },
+  "appLockSetupSubtitle": "Create a 4–8 digit fallback PIN before using the app. Screenshots are blocked on this screen.",
+  "@appLockSetupSubtitle": {
+    "description": "Explanation on the mandatory App Lock setup screen"
+  },
+  "appLockUnlockTitle": "App Locked",
+  "@appLockUnlockTitle": {
+    "description": "App bar title on the unlock screen"
+  },
+  "appLockUnlockHeading": "Unlock SSH Manager",
+  "@appLockUnlockHeading": {
+    "description": "Heading on the unlock screen"
+  },
+  "appLockUnlockSubtitle": "Authenticate to access your servers and terminal settings.",
+  "@appLockUnlockSubtitle": {
+    "description": "Subtitle on the unlock screen"
+  },
+  "appLockPinLabel": "PIN",
+  "@appLockPinLabel": {
+    "description": "Label for PIN input field"
+  },
+  "appLockPinHint": "4 to 8 digits",
+  "@appLockPinHint": {
+    "description": "Hint for PIN input field"
+  },
+  "appLockConfirmPinLabel": "Confirm PIN",
+  "@appLockConfirmPinLabel": {
+    "description": "Label for confirm PIN input field"
+  },
+  "secretRevealTooltip": "Temporarily reveal value",
+  "@secretRevealTooltip": {
+    "description": "Tooltip for revealing an obscured secret field"
+  },
+  "secretHideTooltip": "Hide value",
+  "@secretHideTooltip": {
+    "description": "Tooltip for hiding a revealed secret field"
+  },
+  "appLockBiometricsToggleTitle": "Enable biometric unlock",
+  "@appLockBiometricsToggleTitle": {
+    "description": "Title for enabling biometric unlock"
+  },
+  "appLockBiometricsToggleSubtitle": "Use fingerprint or face unlock alongside your PIN.",
+  "@appLockBiometricsToggleSubtitle": {
+    "description": "Subtitle for enabling biometric unlock"
+  },
+  "appLockTimeoutTitle": "Auto-lock after inactivity",
+  "@appLockTimeoutTitle": {
+    "description": "Heading for inactivity auto-lock timeout choices"
+  },
+  "lockTimeoutImmediately": "Immediately",
+  "@lockTimeoutImmediately": {
+    "description": "Auto-lock immediately on backgrounding"
+  },
+  "lockTimeout30Seconds": "30 seconds",
+  "@lockTimeout30Seconds": {
+    "description": "Auto-lock after 30 seconds"
+  },
+  "lockTimeout1Minute": "1 minute",
+  "@lockTimeout1Minute": {
+    "description": "Auto-lock after 1 minute"
+  },
+  "lockTimeout5Minutes": "5 minutes",
+  "@lockTimeout5Minutes": {
+    "description": "Auto-lock after 5 minutes"
+  },
+  "lockTimeout15Minutes": "15 minutes",
+  "@lockTimeout15Minutes": {
+    "description": "Auto-lock after 15 minutes"
+  },
+  "appLockSetupSubmit": "Enable App Lock",
+  "@appLockSetupSubmit": {
+    "description": "Submit button on App Lock setup screen"
+  },
+  "appLockUnlockAction": "Unlock",
+  "@appLockUnlockAction": {
+    "description": "Unlock button label using PIN"
+  },
+  "appLockBiometricAction": "Use Biometrics",
+  "@appLockBiometricAction": {
+    "description": "Button label to trigger biometric authentication"
+  },
+  "appLockBiometricReason": "Authenticate to unlock SSH Manager",
+  "@appLockBiometricReason": {
+    "description": "System biometric prompt reason"
+  },
+  "appLockNowAction": "Lock Now",
+  "@appLockNowAction": {
+    "description": "Button in Settings to immediately lock the app"
+  },
+  "appLockErrorInvalidPin": "PIN must be 4 to 8 digits.",
+  "@appLockErrorInvalidPin": {
+    "description": "Validation error for invalid PIN format"
+  },
+  "appLockErrorPinMismatch": "PIN entries do not match.",
+  "@appLockErrorPinMismatch": {
+    "description": "Validation error when confirm PIN does not match"
+  },
+  "appLockErrorIncorrectPin": "Incorrect PIN. Please try again.",
+  "@appLockErrorIncorrectPin": {
+    "description": "Error shown after an incorrect PIN attempt"
+  },
+  "appLockErrorLockedOut": "Too many failed attempts. Try again in {seconds} seconds.",
+  "@appLockErrorLockedOut": {
+    "description": "Cooldown message after repeated failed PIN attempts",
+    "placeholders": {
+      "seconds": {
+        "type": "int",
+        "example": "30"
+      }
+    }
+  },
+  "appLockErrorBiometricFailed": "Biometric authentication failed. Use your PIN instead.",
+  "@appLockErrorBiometricFailed": {
+    "description": "Error shown when biometric unlock fails"
+  },
+  "appLockErrorBiometricUnavailable": "Biometrics are unavailable on this device. Use your PIN instead.",
+  "@appLockErrorBiometricUnavailable": {
+    "description": "Error shown when biometrics cannot be used"
+  },
+  "settingsAppLockTitle": "App Lock",
+  "@settingsAppLockTitle": {
+    "description": "Heading for the App Lock card in Settings"
+  },
+  "settingsAppLockSubtitle": "Control inactivity lock timeout and biometric unlock.",
+  "@settingsAppLockSubtitle": {
+    "description": "Subtitle for the App Lock card in Settings"
   }
 }

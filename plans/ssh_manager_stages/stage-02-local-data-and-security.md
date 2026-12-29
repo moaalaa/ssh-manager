@@ -1,7 +1,7 @@
 # Stage 2 — Local Data & Security Foundation
 
-- **Status:** Pending
-- **User Accepted:** No
+- **Status:** Accepted
+- **User Accepted:** Yes
 
 ## Objective
 

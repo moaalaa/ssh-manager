@@ -5,15 +5,20 @@ import '../../core/preferences/app_locale.dart';
 import '../../core/preferences/app_preferences.dart';
 import '../../core/preferences/app_theme_preference.dart';
 import '../../core/preferences/terminal_theme_id.dart';
+import '../../core/storage/models/app_lock_timeout.dart';
+import '../../features/app_lock/domain/biometric_authenticator.dart';
+import '../../features/app_lock/presentation/app_lock_providers.dart';
 import '../../l10n/app_localizations.dart';
+import '../../shared/design_system/components/app_button.dart';
 import '../../shared/design_system/components/app_surface_card.dart';
 import '../../shared/design_system/components/ltr_boundary.dart';
 import '../../shared/design_system/tokens/design_system_context.dart';
 import '../../shared/design_system/tokens/terminal_theme_tokens.dart';
 import '../bootstrap/app_preferences_providers.dart';
 
-/// Stage 1 Settings shell providing working, persisted language, app theme,
-/// and independent terminal theme switching with an LTR preview swatch.
+/// Stage 1–2 Settings shell providing persisted language, app theme,
+/// independent terminal theme switching with an LTR preview swatch, and App
+/// Lock timeout/biometric controls.
 class SettingsShellView extends ConsumerWidget {
   const SettingsShellView({super.key});
 
@@ -24,6 +29,8 @@ class SettingsShellView extends ConsumerWidget {
         ref.watch(appPreferencesControllerProvider).value ??
         const AppPreferences();
     final controller = ref.read(appPreferencesControllerProvider.notifier);
+    final lockState = ref.watch(appLockControllerProvider).value;
+    final lockController = ref.read(appLockControllerProvider.notifier);
     final spacing = context.spacing;
 
     return ListView(
@@ -95,6 +102,58 @@ class SettingsShellView extends ConsumerWidget {
             ],
           ),
         ),
+        if (lockState != null && lockState.config.isConfigured) ...<Widget>[
+          SizedBox(height: spacing.sectionGap),
+          _SectionCard(
+            title: l10n.settingsAppLockTitle,
+            subtitle: l10n.settingsAppLockSubtitle,
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: <Widget>[
+                Text(
+                  l10n.appLockTimeoutTitle,
+                  style: Theme.of(context).textTheme.labelLarge
+                      ?.copyWith(color: context.colors.foreground),
+                ),
+                SizedBox(height: spacing.xs),
+                Wrap(
+                  spacing: spacing.xs,
+                  runSpacing: spacing.xs,
+                  children: <Widget>[
+                    for (final option in AppLockTimeout.values)
+                      _PreferenceChip(
+                        key: Key('settings_lock_timeout_${option.value}'),
+                        label: _lockTimeoutLabel(l10n, option),
+                        selected: lockState.config.timeout == option,
+                        onSelected: () => lockController.updateTimeout(option),
+                      ),
+                  ],
+                ),
+                if (lockState.biometricAvailability ==
+                    BiometricAvailability.available) ...<Widget>[
+                  SizedBox(height: spacing.md),
+                  SwitchListTile(
+                    key: const Key('settings_biometrics_switch'),
+                    contentPadding: EdgeInsets.zero,
+                    title: Text(l10n.appLockBiometricsToggleTitle),
+                    subtitle: Text(l10n.appLockBiometricsToggleSubtitle),
+                    value: lockState.config.biometricEnabled,
+                    onChanged: (value) =>
+                        lockController.setBiometricEnabled(value),
+                  ),
+                ],
+                SizedBox(height: spacing.md),
+                AppButton(
+                  key: const Key('settings_lock_now_button'),
+                  label: l10n.appLockNowAction,
+                  variant: AppButtonVariant.outlined,
+                  leadingIcon: Icons.lock_outline,
+                  onPressed: lockController.lockNow,
+                ),
+              ],
+            ),
+          ),
+        ],
       ],
     );
   }
@@ -122,6 +181,16 @@ class SettingsShellView extends ConsumerWidget {
       TerminalThemeId.dracula => l10n.terminalThemeDracula,
       TerminalThemeId.nord => l10n.terminalThemeNord,
       TerminalThemeId.oneDark => l10n.terminalThemeOneDark,
+    };
+  }
+
+  String _lockTimeoutLabel(AppLocalizations l10n, AppLockTimeout timeout) {
+    return switch (timeout) {
+      AppLockTimeout.immediately => l10n.lockTimeoutImmediately,
+      AppLockTimeout.thirtySeconds => l10n.lockTimeout30Seconds,
+      AppLockTimeout.oneMinute => l10n.lockTimeout1Minute,
+      AppLockTimeout.fiveMinutes => l10n.lockTimeout5Minutes,
+      AppLockTimeout.fifteenMinutes => l10n.lockTimeout15Minutes,
     };
   }
 }

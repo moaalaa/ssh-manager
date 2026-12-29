@@ -119,4 +119,108 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get backToServers => 'Back to Servers';
+
+  @override
+  String get appLockSetupTitle => 'Set Up App Lock';
+
+  @override
+  String get appLockSetupHeading => 'Protect your SSH manager';
+
+  @override
+  String get appLockSetupSubtitle =>
+      'Create a 4–8 digit fallback PIN before using the app. Screenshots are blocked on this screen.';
+
+  @override
+  String get appLockUnlockTitle => 'App Locked';
+
+  @override
+  String get appLockUnlockHeading => 'Unlock SSH Manager';
+
+  @override
+  String get appLockUnlockSubtitle =>
+      'Authenticate to access your servers and terminal settings.';
+
+  @override
+  String get appLockPinLabel => 'PIN';
+
+  @override
+  String get appLockPinHint => '4 to 8 digits';
+
+  @override
+  String get appLockConfirmPinLabel => 'Confirm PIN';
+
+  @override
+  String get secretRevealTooltip => 'Temporarily reveal value';
+
+  @override
+  String get secretHideTooltip => 'Hide value';
+
+  @override
+  String get appLockBiometricsToggleTitle => 'Enable biometric unlock';
+
+  @override
+  String get appLockBiometricsToggleSubtitle =>
+      'Use fingerprint or face unlock alongside your PIN.';
+
+  @override
+  String get appLockTimeoutTitle => 'Auto-lock after inactivity';
+
+  @override
+  String get lockTimeoutImmediately => 'Immediately';
+
+  @override
+  String get lockTimeout30Seconds => '30 seconds';
+
+  @override
+  String get lockTimeout1Minute => '1 minute';
+
+  @override
+  String get lockTimeout5Minutes => '5 minutes';
+
+  @override
+  String get lockTimeout15Minutes => '15 minutes';
+
+  @override
+  String get appLockSetupSubmit => 'Enable App Lock';
+
+  @override
+  String get appLockUnlockAction => 'Unlock';
+
+  @override
+  String get appLockBiometricAction => 'Use Biometrics';
+
+  @override
+  String get appLockBiometricReason => 'Authenticate to unlock SSH Manager';
+
+  @override
+  String get appLockNowAction => 'Lock Now';
+
+  @override
+  String get appLockErrorInvalidPin => 'PIN must be 4 to 8 digits.';
+
+  @override
+  String get appLockErrorPinMismatch => 'PIN entries do not match.';
+
+  @override
+  String get appLockErrorIncorrectPin => 'Incorrect PIN. Please try again.';
+
+  @override
+  String appLockErrorLockedOut(int seconds) {
+    return 'Too many failed attempts. Try again in $seconds seconds.';
+  }
+
+  @override
+  String get appLockErrorBiometricFailed =>
+      'Biometric authentication failed. Use your PIN instead.';
+
+  @override
+  String get appLockErrorBiometricUnavailable =>
+      'Biometrics are unavailable on this device. Use your PIN instead.';
+
+  @override
+  String get settingsAppLockTitle => 'App Lock';
+
+  @override
+  String get settingsAppLockSubtitle =>
+      'Control inactivity lock timeout and biometric unlock.';
 }

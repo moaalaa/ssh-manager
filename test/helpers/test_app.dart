@@ -7,12 +7,52 @@ import 'package:ssh_manager/app/navigation/app_router.dart';
 import 'package:ssh_manager/app/navigation/app_routes.dart';
 import 'package:ssh_manager/app/theme/app_theme.dart';
 import 'package:ssh_manager/core/preferences/app_preferences.dart';
+import 'package:ssh_manager/core/security/argon2_config.dart';
+import 'package:ssh_manager/core/security/pin_hasher.dart';
+import 'package:ssh_manager/core/security/screen_security_service.dart';
+import 'package:ssh_manager/core/security/secret_store.dart';
+import 'package:ssh_manager/core/storage/app_lock_config_repository.dart';
+import 'package:ssh_manager/core/storage/models/app_lock_config.dart';
+import 'package:ssh_manager/core/time/clock.dart';
+import 'package:ssh_manager/features/app_lock/domain/app_lock_service.dart';
+import 'package:ssh_manager/features/app_lock/domain/biometric_authenticator.dart';
+import 'package:ssh_manager/features/app_lock/presentation/app_lock_providers.dart';
 import 'package:ssh_manager/l10n/app_localizations.dart';
 
+import 'fake_biometric_authenticator.dart';
+import 'fake_clock.dart';
+import 'fake_screen_security_service.dart';
+import 'fake_secret_store.dart';
 import 'in_memory_app_preferences_repository.dart';
 
-/// Pumps [SshManagerApp] with fake preferences storage and optional route,
-/// device locale, brightness, text scale, and Reduce Motion overrides.
+/// Fast Argon2id parameters strictly for unit/widget tests.
+const Argon2Config testArgon2Config = Argon2Config(
+  memoryKib: 64,
+  iterations: 1,
+  parallelism: 1,
+  hashLength: 32,
+);
+
+/// In-memory fake [AppLockConfigRepository] for fast widget tests.
+class InMemoryAppLockConfigRepository implements AppLockConfigRepository {
+  InMemoryAppLockConfigRepository([this._config]);
+
+  AppLockConfig? _config;
+
+  @override
+  Future<AppLockConfig?> load() async => _config;
+
+  @override
+  Future<void> save(AppLockConfig config) async {
+    _config = config;
+  }
+}
+
+/// Pumps [SshManagerApp] with fake preferences storage and an unlocked
+/// default App Lock state (so Stage 1 shell/router tests remain unaffected).
+///
+/// Set [enableLockRedirect] to `true` to exercise the real `goRouterProvider`
+/// redirect gate and App Lock setup/unlock flows.
 Future<InMemoryAppPreferencesRepository> pumpSshManagerApp(
   WidgetTester tester, {
   AppPreferences initialPreferences = const AppPreferences(),
@@ -21,6 +61,14 @@ Future<InMemoryAppPreferencesRepository> pumpSshManagerApp(
   Brightness? platformBrightness,
   TextScaler? textScaler,
   bool? disableAnimations,
+  AppLockState? initialAppLockState,
+  AppLockConfigRepository? lockConfigRepository,
+  SecretStore? secretStore,
+  BiometricAuthenticator? biometricAuthenticator,
+  ScreenSecurityService? screenSecurityService,
+  Clock? clock,
+  AppLockService? appLockService,
+  bool enableLockRedirect = false,
 }) async {
   if (deviceLocale != null) {
     tester.platformDispatcher.localeTestValue = deviceLocale;
@@ -33,11 +81,55 @@ Future<InMemoryAppPreferencesRepository> pumpSshManagerApp(
     addTearDown(tester.platformDispatcher.clearPlatformBrightnessTestValue);
   }
 
+  final effectiveClock = clock ?? FakeClock();
+  final effectiveSecretStore = secretStore ?? FakeSecretStore();
+  final effectiveBiometrics =
+      biometricAuthenticator ?? FakeBiometricAuthenticator();
+  final effectiveScreenSecurity =
+      screenSecurityService ?? FakeScreenSecurityService();
+  final effectiveLockConfigRepo =
+      lockConfigRepository ?? InMemoryAppLockConfigRepository();
+  final effectiveLockService =
+      appLockService ??
+      AppLockService(
+        configRepository: effectiveLockConfigRepo,
+        secretStore: effectiveSecretStore,
+        pinHasher: PinHasher(config: testArgon2Config),
+        biometricAuthenticator: effectiveBiometrics,
+        clock: effectiveClock,
+      );
+  final effectiveLockState =
+      initialAppLockState ??
+      AppLockState(
+        status: AppLockStatus.unlocked,
+        config: AppLockConfig(
+          isConfigured: true,
+          updatedAt: effectiveClock.now(),
+        ),
+        biometricAvailability: BiometricAvailability.available,
+      );
+
   final repository = InMemoryAppPreferencesRepository(
     initial: initialPreferences,
   );
-  final router = createAppRouter(initialLocation: initialLocation);
-  addTearDown(router.dispose);
+
+  final overrides = [
+    appPreferencesRepositoryProvider.overrideWithValue(repository),
+    initialAppPreferencesProvider.overrideWithValue(initialPreferences),
+    clockProvider.overrideWithValue(effectiveClock),
+    secretStoreProvider.overrideWithValue(effectiveSecretStore),
+    biometricAuthenticatorProvider.overrideWithValue(effectiveBiometrics),
+    screenSecurityServiceProvider.overrideWithValue(effectiveScreenSecurity),
+    appLockConfigRepositoryProvider.overrideWithValue(effectiveLockConfigRepo),
+    appLockServiceProvider.overrideWithValue(effectiveLockService),
+    initialAppLockStateProvider.overrideWithValue(effectiveLockState),
+  ];
+
+  if (!enableLockRedirect) {
+    final router = createAppRouter(initialLocation: initialLocation);
+    addTearDown(router.dispose);
+    overrides.add(goRouterProvider.overrideWithValue(router));
+  }
 
   Widget app = const SshManagerApp();
   if (textScaler != null || disableAnimations != null) {
@@ -46,16 +138,7 @@ Future<InMemoryAppPreferencesRepository> pumpSshManagerApp(
     app = MediaQuery(data: baseData, child: app);
   }
 
-  await tester.pumpWidget(
-    ProviderScope(
-      overrides: [
-        appPreferencesRepositoryProvider.overrideWithValue(repository),
-        initialAppPreferencesProvider.overrideWithValue(initialPreferences),
-        goRouterProvider.overrideWithValue(router),
-      ],
-      child: app,
-    ),
-  );
+  await tester.pumpWidget(ProviderScope(overrides: overrides, child: app));
   await tester.pumpAndSettle();
   return repository;
 }

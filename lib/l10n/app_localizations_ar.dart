@@ -121,4 +121,108 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get backToServers => 'العودة إلى الخوادم';
+
+  @override
+  String get appLockSetupTitle => 'إعداد قفل التطبيق';
+
+  @override
+  String get appLockSetupHeading => 'احمِ تطبيق SSH Manager';
+
+  @override
+  String get appLockSetupSubtitle =>
+      'أنشئ رمز PIN احتياطيًا من 4 إلى 8 أرقام قبل استخدام التطبيق. لقطات الشاشة محظورة في هذه الشاشة.';
+
+  @override
+  String get appLockUnlockTitle => 'التطبيق مقفل';
+
+  @override
+  String get appLockUnlockHeading => 'افتح قفل SSH Manager';
+
+  @override
+  String get appLockUnlockSubtitle =>
+      'تحقق من هويتك للوصول إلى الخوادم وإعدادات الطرفية.';
+
+  @override
+  String get appLockPinLabel => 'رمز PIN';
+
+  @override
+  String get appLockPinHint => 'من 4 إلى 8 أرقام';
+
+  @override
+  String get appLockConfirmPinLabel => 'تأكيد رمز PIN';
+
+  @override
+  String get secretRevealTooltip => 'إظهار القيمة مؤقتًا';
+
+  @override
+  String get secretHideTooltip => 'إخفاء القيمة';
+
+  @override
+  String get appLockBiometricsToggleTitle => 'تفعيل الفتح بالبصمة';
+
+  @override
+  String get appLockBiometricsToggleSubtitle =>
+      'استخدم البصمة أو الوجه إلى جانب رمز PIN.';
+
+  @override
+  String get appLockTimeoutTitle => 'القفل التلقائي بعد عدم النشاط';
+
+  @override
+  String get lockTimeoutImmediately => 'فورًا';
+
+  @override
+  String get lockTimeout30Seconds => '30 ثانية';
+
+  @override
+  String get lockTimeout1Minute => 'دقيقة واحدة';
+
+  @override
+  String get lockTimeout5Minutes => '5 دقائق';
+
+  @override
+  String get lockTimeout15Minutes => '15 دقيقة';
+
+  @override
+  String get appLockSetupSubmit => 'تفعيل قفل التطبيق';
+
+  @override
+  String get appLockUnlockAction => 'فتح القفل';
+
+  @override
+  String get appLockBiometricAction => 'استخدام البصمة';
+
+  @override
+  String get appLockBiometricReason => 'تحقق من هويتك لفتح SSH Manager';
+
+  @override
+  String get appLockNowAction => 'قفل الآن';
+
+  @override
+  String get appLockErrorInvalidPin => 'يجب أن يتكون رمز PIN من 4 إلى 8 أرقام.';
+
+  @override
+  String get appLockErrorPinMismatch => 'رمزا PIN غير متطابقين.';
+
+  @override
+  String get appLockErrorIncorrectPin => 'رمز PIN غير صحيح. حاول مرة أخرى.';
+
+  @override
+  String appLockErrorLockedOut(int seconds) {
+    return 'محاولات فاشلة كثيرة. حاول مرة أخرى بعد $seconds ثانية.';
+  }
+
+  @override
+  String get appLockErrorBiometricFailed =>
+      'فشلت المصادقة بالبصمة. استخدم رمز PIN بدلًا من ذلك.';
+
+  @override
+  String get appLockErrorBiometricUnavailable =>
+      'المصادقة الحيوية غير متاحة على هذا الجهاز. استخدم رمز PIN.';
+
+  @override
+  String get settingsAppLockTitle => 'قفل التطبيق';
+
+  @override
+  String get settingsAppLockSubtitle =>
+      'تحكم في مهلة القفل التلقائي والمصادقة الحيوية.';
 }

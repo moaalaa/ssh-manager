@@ -4,18 +4,53 @@ import 'package:material_ui/material_ui.dart';
 import '../core/preferences/app_locale.dart';
 import '../core/preferences/app_preferences.dart';
 import '../core/preferences/app_theme_preference.dart';
+import '../features/app_lock/presentation/app_lock_providers.dart';
 import '../l10n/app_localizations.dart';
 import 'bootstrap/app_preferences_providers.dart';
 import 'navigation/app_router.dart';
 import 'theme/app_theme.dart';
 
-/// Root application widget wiring Riverpod state, `go_router`, themes, and
-/// Arabic/English localization delegates via decoupled `material_ui`.
-class SshManagerApp extends ConsumerWidget {
+/// Root application widget wiring Riverpod state, `go_router`, themes,
+/// App Lock lifecycle tracking, and Arabic/English localization delegates via
+/// decoupled `material_ui`.
+class SshManagerApp extends ConsumerStatefulWidget {
   const SshManagerApp({super.key});
 
   @override
-  Widget build(BuildContext context, WidgetRef ref) {
+  ConsumerState<SshManagerApp> createState() => _SshManagerAppState();
+}
+
+class _SshManagerAppState extends ConsumerState<SshManagerApp>
+    with WidgetsBindingObserver {
+  @override
+  void initState() {
+    super.initState();
+    WidgetsBinding.instance.addObserver(this);
+  }
+
+  @override
+  void dispose() {
+    WidgetsBinding.instance.removeObserver(this);
+    super.dispose();
+  }
+
+  @override
+  void didChangeAppLifecycleState(AppLifecycleState state) {
+    final lockController = ref.read(appLockControllerProvider.notifier);
+    switch (state) {
+      case AppLifecycleState.paused:
+      case AppLifecycleState.hidden:
+        lockController.handleAppBackgrounded();
+      case AppLifecycleState.resumed:
+        lockController.handleAppResumed();
+      case AppLifecycleState.inactive:
+      case AppLifecycleState.detached:
+        break;
+    }
+  }
+
+  @override
+  Widget build(BuildContext context) {
     final prefs =
         ref.watch(appPreferencesControllerProvider).value ??
         const AppPreferences();

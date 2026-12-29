@@ -286,6 +286,198 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Back to Servers'**
   String get backToServers;
+
+  /// App bar title on the mandatory App Lock setup screen
+  ///
+  /// In en, this message translates to:
+  /// **'Set Up App Lock'**
+  String get appLockSetupTitle;
+
+  /// Heading on the mandatory App Lock setup screen
+  ///
+  /// In en, this message translates to:
+  /// **'Protect your SSH manager'**
+  String get appLockSetupHeading;
+
+  /// Explanation on the mandatory App Lock setup screen
+  ///
+  /// In en, this message translates to:
+  /// **'Create a 4–8 digit fallback PIN before using the app. Screenshots are blocked on this screen.'**
+  String get appLockSetupSubtitle;
+
+  /// App bar title on the unlock screen
+  ///
+  /// In en, this message translates to:
+  /// **'App Locked'**
+  String get appLockUnlockTitle;
+
+  /// Heading on the unlock screen
+  ///
+  /// In en, this message translates to:
+  /// **'Unlock SSH Manager'**
+  String get appLockUnlockHeading;
+
+  /// Subtitle on the unlock screen
+  ///
+  /// In en, this message translates to:
+  /// **'Authenticate to access your servers and terminal settings.'**
+  String get appLockUnlockSubtitle;
+
+  /// Label for PIN input field
+  ///
+  /// In en, this message translates to:
+  /// **'PIN'**
+  String get appLockPinLabel;
+
+  /// Hint for PIN input field
+  ///
+  /// In en, this message translates to:
+  /// **'4 to 8 digits'**
+  String get appLockPinHint;
+
+  /// Label for confirm PIN input field
+  ///
+  /// In en, this message translates to:
+  /// **'Confirm PIN'**
+  String get appLockConfirmPinLabel;
+
+  /// Tooltip for revealing an obscured secret field
+  ///
+  /// In en, this message translates to:
+  /// **'Temporarily reveal value'**
+  String get secretRevealTooltip;
+
+  /// Tooltip for hiding a revealed secret field
+  ///
+  /// In en, this message translates to:
+  /// **'Hide value'**
+  String get secretHideTooltip;
+
+  /// Title for enabling biometric unlock
+  ///
+  /// In en, this message translates to:
+  /// **'Enable biometric unlock'**
+  String get appLockBiometricsToggleTitle;
+
+  /// Subtitle for enabling biometric unlock
+  ///
+  /// In en, this message translates to:
+  /// **'Use fingerprint or face unlock alongside your PIN.'**
+  String get appLockBiometricsToggleSubtitle;
+
+  /// Heading for inactivity auto-lock timeout choices
+  ///
+  /// In en, this message translates to:
+  /// **'Auto-lock after inactivity'**
+  String get appLockTimeoutTitle;
+
+  /// Auto-lock immediately on backgrounding
+  ///
+  /// In en, this message translates to:
+  /// **'Immediately'**
+  String get lockTimeoutImmediately;
+
+  /// Auto-lock after 30 seconds
+  ///
+  /// In en, this message translates to:
+  /// **'30 seconds'**
+  String get lockTimeout30Seconds;
+
+  /// Auto-lock after 1 minute
+  ///
+  /// In en, this message translates to:
+  /// **'1 minute'**
+  String get lockTimeout1Minute;
+
+  /// Auto-lock after 5 minutes
+  ///
+  /// In en, this message translates to:
+  /// **'5 minutes'**
+  String get lockTimeout5Minutes;
+
+  /// Auto-lock after 15 minutes
+  ///
+  /// In en, this message translates to:
+  /// **'15 minutes'**
+  String get lockTimeout15Minutes;
+
+  /// Submit button on App Lock setup screen
+  ///
+  /// In en, this message translates to:
+  /// **'Enable App Lock'**
+  String get appLockSetupSubmit;
+
+  /// Unlock button label using PIN
+  ///
+  /// In en, this message translates to:
+  /// **'Unlock'**
+  String get appLockUnlockAction;
+
+  /// Button label to trigger biometric authentication
+  ///
+  /// In en, this message translates to:
+  /// **'Use Biometrics'**
+  String get appLockBiometricAction;
+
+  /// System biometric prompt reason
+  ///
+  /// In en, this message translates to:
+  /// **'Authenticate to unlock SSH Manager'**
+  String get appLockBiometricReason;
+
+  /// Button in Settings to immediately lock the app
+  ///
+  /// In en, this message translates to:
+  /// **'Lock Now'**
+  String get appLockNowAction;
+
+  /// Validation error for invalid PIN format
+  ///
+  /// In en, this message translates to:
+  /// **'PIN must be 4 to 8 digits.'**
+  String get appLockErrorInvalidPin;
+
+  /// Validation error when confirm PIN does not match
+  ///
+  /// In en, this message translates to:
+  /// **'PIN entries do not match.'**
+  String get appLockErrorPinMismatch;
+
+  /// Error shown after an incorrect PIN attempt
+  ///
+  /// In en, this message translates to:
+  /// **'Incorrect PIN. Please try again.'**
+  String get appLockErrorIncorrectPin;
+
+  /// Cooldown message after repeated failed PIN attempts
+  ///
+  /// In en, this message translates to:
+  /// **'Too many failed attempts. Try again in {seconds} seconds.'**
+  String appLockErrorLockedOut(int seconds);
+
+  /// Error shown when biometric unlock fails
+  ///
+  /// In en, this message translates to:
+  /// **'Biometric authentication failed. Use your PIN instead.'**
+  String get appLockErrorBiometricFailed;
+
+  /// Error shown when biometrics cannot be used
+  ///
+  /// In en, this message translates to:
+  /// **'Biometrics are unavailable on this device. Use your PIN instead.'**
+  String get appLockErrorBiometricUnavailable;
+
+  /// Heading for the App Lock card in Settings
+  ///
+  /// In en, this message translates to:
+  /// **'App Lock'**
+  String get settingsAppLockTitle;
+
+  /// Subtitle for the App Lock card in Settings
+  ///
+  /// In en, this message translates to:
+  /// **'Control inactivity lock timeout and biometric unlock.'**
+  String get settingsAppLockSubtitle;
 }
 
 class _AppLocalizationsDelegate
