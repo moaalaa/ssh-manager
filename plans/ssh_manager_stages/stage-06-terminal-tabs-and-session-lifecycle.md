@@ -1,7 +1,7 @@
 # Stage 6 — Terminal Tabs & Session Lifecycle
 
-- **Status:** Completed (Pending User Acceptance)
-- **User Accepted:** No
+- **Status:** Accepted
+- **User Accepted:** Yes
 
 ## Objective
 

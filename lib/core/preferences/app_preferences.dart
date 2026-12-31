@@ -1,5 +1,6 @@
 import 'app_locale.dart';
 import 'app_theme_preference.dart';
+import 'command_risk_level.dart';
 import 'terminal_theme_id.dart';
 
 /// Immutable, versioned non-secret UI preferences for SSH Manager.
@@ -12,6 +13,8 @@ class AppPreferences {
     this.themePreference = AppThemePreference.system,
     this.terminalTheme = TerminalThemeId.dark,
     this.maxActiveSessions = defaultMaxActiveSessions,
+    this.hapticsEnabled = true,
+    this.commandRiskLevel = CommandRiskLevel.standard,
     this.schemaVersion = currentSchemaVersion,
   });
 
@@ -24,6 +27,8 @@ class AppPreferences {
   final AppThemePreference themePreference;
   final TerminalThemeId terminalTheme;
   final int maxActiveSessions;
+  final bool hapticsEnabled;
+  final CommandRiskLevel commandRiskLevel;
   final int schemaVersion;
 
   static int clampMaxActiveSessions(int value) =>
@@ -34,6 +39,8 @@ class AppPreferences {
     AppThemePreference? themePreference,
     TerminalThemeId? terminalTheme,
     int? maxActiveSessions,
+    bool? hapticsEnabled,
+    CommandRiskLevel? commandRiskLevel,
     int? schemaVersion,
   }) {
     return AppPreferences(
@@ -43,6 +50,8 @@ class AppPreferences {
       maxActiveSessions: maxActiveSessions == null
           ? this.maxActiveSessions
           : clampMaxActiveSessions(maxActiveSessions),
+      hapticsEnabled: hapticsEnabled ?? this.hapticsEnabled,
+      commandRiskLevel: commandRiskLevel ?? this.commandRiskLevel,
       schemaVersion: schemaVersion ?? this.schemaVersion,
     );
   }
@@ -54,6 +63,8 @@ class AppPreferences {
       'themePreference': themePreference.value,
       'terminalTheme': terminalTheme.value,
       'maxActiveSessions': maxActiveSessions,
+      'hapticsEnabled': hapticsEnabled,
+      'commandRiskLevel': commandRiskLevel.value,
     };
   }
 
@@ -121,11 +132,39 @@ class AppPreferences {
       );
     }
 
+    final Object? rawHapticsEnabled = json['hapticsEnabled'];
+    final bool hapticsEnabled;
+    if (rawHapticsEnabled == null) {
+      hapticsEnabled = true;
+    } else if (rawHapticsEnabled is bool) {
+      hapticsEnabled = rawHapticsEnabled;
+    } else {
+      throw FormatException(
+        'Expected bool for hapticsEnabled, got '
+        '${rawHapticsEnabled.runtimeType}',
+      );
+    }
+
+    final Object? rawCommandRiskLevel = json['commandRiskLevel'];
+    final CommandRiskLevel commandRiskLevel;
+    if (rawCommandRiskLevel == null) {
+      commandRiskLevel = CommandRiskLevel.standard;
+    } else if (rawCommandRiskLevel is String) {
+      commandRiskLevel = CommandRiskLevel.fromValue(rawCommandRiskLevel);
+    } else {
+      throw FormatException(
+        'Expected String for commandRiskLevel, got '
+        '${rawCommandRiskLevel.runtimeType}',
+      );
+    }
+
     return AppPreferences(
       locale: locale,
       themePreference: themePreference,
       terminalTheme: terminalTheme,
       maxActiveSessions: maxActiveSessions,
+      hapticsEnabled: hapticsEnabled,
+      commandRiskLevel: commandRiskLevel,
       schemaVersion: schemaVersion,
     );
   }
@@ -138,6 +177,8 @@ class AppPreferences {
             other.themePreference == themePreference &&
             other.terminalTheme == terminalTheme &&
             other.maxActiveSessions == maxActiveSessions &&
+            other.hapticsEnabled == hapticsEnabled &&
+            other.commandRiskLevel == commandRiskLevel &&
             other.schemaVersion == schemaVersion);
   }
 
@@ -147,6 +188,8 @@ class AppPreferences {
     themePreference,
     terminalTheme,
     maxActiveSessions,
+    hapticsEnabled,
+    commandRiskLevel,
     schemaVersion,
   );
 }

@@ -20,8 +20,8 @@ Primary flow: Servers → Projects → Project Terminal. A server can contain mu
 | Terminal | Project terminal | Connection state, tabs, output, command input, terminal toolbar, shortcuts access | [Specified](terminal.md) |
 | Terminal | Terminal tabs management | Create, rename, reorder, switch, close; independent sessions | [Specified](sessions.md#2-terminal-tabs-management-inside-projectterminalscreen) |
 | Sessions | Active sessions | Sessions by server, project, tab, and status | [Specified](sessions.md#1-active-sessions-sessions-via-sessionsshellview) |
-| Shortcuts | Shortcuts browser | Global/project shortcuts, groups, favorites, variables, insert into input | Inventory |
-| Shortcuts | Shortcut editor | Create/edit/delete snippets and group/favorite settings | Inventory |
+| Shortcuts | Shortcuts browser | Global/project shortcuts, groups, favorites, variables, insert into input | [Specified](shortcuts.md#1-shortcuts-bottom-sheet-inside-projectterminalscreen) |
+| Shortcuts | Shortcut editor | Create/edit/delete snippets and group/favorite settings | [Specified](shortcuts.md#2-global-shortcuts-manager-shortcuts) |
 | Templates | Templates browser/editor | Built-in and custom project templates; edit and reuse | [Specified](projects.md#5-project-templates-browser--editor-templates-templatesnew-templatestemplateidedit) |
 | Keys | SSH key library | Import, replace, inspect usage, safely delete keys | [Specified](servers.md#5-ssh-key-library-keys) |
 | Import | SSH config import | Parse device config, review/edit entries, import available keys, surface unsupported ProxyJump | [Specified](servers.md#6-ssh-config-import-review-serversimport-config) |

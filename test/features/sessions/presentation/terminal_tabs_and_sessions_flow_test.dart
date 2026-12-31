@@ -98,8 +98,9 @@ void main() {
       await tester.pumpAndSettle();
       expect(find.text('Terminal 2'), findsOneWidget);
 
-      // Closing idle tab-2 happens immediately without dialog.
-      await tester.tap(find.byKey(const Key('terminal_tab_close_tab-2')));
+      // Closing idle Terminal 2 happens immediately without dialog.
+      // (`tab-2` id was consumed by recording command history for 'npm run watch'.)
+      await tester.tap(find.byKey(const Key('terminal_tab_close_tab-3')));
       await tester.pumpAndSettle();
       expect(find.text('Close running tab?'), findsNothing);
       expect(find.text('Terminal 2'), findsNothing);

@@ -1060,4 +1060,203 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get exitWarningConfirmAction => 'Close & Exit';
+
+  @override
+  String get settingsGlobalShortcutsTitle => 'Global Shortcuts';
+
+  @override
+  String get settingsGlobalShortcutsSubtitle =>
+      'Reusable single-command snippets shared across all projects.';
+
+  @override
+  String get settingsGlobalShortcutsAction => 'Manage Shortcuts';
+
+  @override
+  String get settingsHapticsTitle => 'Haptic Feedback';
+
+  @override
+  String get settingsHapticsSubtitle =>
+      'Subtle feedback when selecting shortcuts, running commands, switching tabs, or connecting.';
+
+  @override
+  String get settingsHapticsToggleLabel => 'Enable haptic feedback';
+
+  @override
+  String get settingsRiskLevelTitle => 'Dangerous Command Protection';
+
+  @override
+  String get settingsRiskLevelSubtitle =>
+      'Warn before running risky commands. Never silently blocks commands.';
+
+  @override
+  String get riskLevelOff => 'Off';
+
+  @override
+  String get riskLevelHighOnly => 'High only';
+
+  @override
+  String get riskLevelStandard => 'Standard';
+
+  @override
+  String get riskLevelStrict => 'Strict';
+
+  @override
+  String get shortcutsTitle => 'Shortcuts';
+
+  @override
+  String get globalShortcutsTitle => 'Global Shortcuts';
+
+  @override
+  String get shortcutsManageGlobalAction => 'Manage Global';
+
+  @override
+  String get shortcutsAddGroupAction => 'New Group';
+
+  @override
+  String get shortcutsAddShortcutAction => 'Add Shortcut';
+
+  @override
+  String get shortcutsGroupNameLabel => 'Group name';
+
+  @override
+  String get shortcutsNameLabel => 'Shortcut name';
+
+  @override
+  String get shortcutsCommandLabel => 'Single command';
+
+  @override
+  String shortcutsCommandHint(Object project_path) {
+    return 'e.g. cd $project_path && ls -la';
+  }
+
+  @override
+  String get shortcutsEmptyTitle => 'No shortcuts yet';
+
+  @override
+  String get shortcutsEmptyDescription =>
+      'Create a group to save reusable single-command snippets. Shortcuts only insert text — they never auto-execute.';
+
+  @override
+  String get shortcutsFavoritesSection => 'Favorites';
+
+  @override
+  String get shortcutsProjectSection => 'Project Shortcuts';
+
+  @override
+  String get shortcutsGlobalSection => 'Global Shortcuts';
+
+  @override
+  String get shortcutsErrorCommandEmpty => 'Enter a command.';
+
+  @override
+  String get shortcutsErrorCommandMultiline =>
+      'Each shortcut must be a single command (no newlines).';
+
+  @override
+  String get shortcutsErrorGroupRequired => 'Enter a group name.';
+
+  @override
+  String get shortcutsErrorNameRequired => 'Enter a shortcut name.';
+
+  @override
+  String get shortcutsDeleteGroupTitle => 'Delete shortcut group?';
+
+  @override
+  String shortcutsDeleteGroupBody(String name) {
+    return 'Remove \"$name\" and all shortcuts inside it?';
+  }
+
+  @override
+  String get shortcutsDeleteShortcutTitle => 'Delete shortcut?';
+
+  @override
+  String shortcutsDeleteShortcutBody(String name) {
+    return 'Remove \"$name\" permanently?';
+  }
+
+  @override
+  String get shortcutsCustomVarsTitle => 'Shortcut Variables';
+
+  @override
+  String get shortcutsCustomVarsDescription =>
+      'Enter values to insert this command for review. It will not execute automatically.';
+
+  @override
+  String get shortcutsCustomVarRequired => 'Enter a value without newlines.';
+
+  @override
+  String get shortcutsInsertAction => 'Insert';
+
+  @override
+  String get terminalShortcutsTooltip => 'Shortcuts';
+
+  @override
+  String get terminalHistoryTooltip => 'Command history';
+
+  @override
+  String get terminalSearchTooltip => 'Search output';
+
+  @override
+  String get terminalSearchHint => 'Search current tab output...';
+
+  @override
+  String get terminalSearchPrevTooltip => 'Previous match';
+
+  @override
+  String get terminalSearchNextTooltip => 'Next match';
+
+  @override
+  String get terminalCopyTooltip => 'Copy';
+
+  @override
+  String get terminalPasteTooltip => 'Paste';
+
+  @override
+  String get terminalCopiedMessage => 'Copied to clipboard.';
+
+  @override
+  String get terminalHistoryTitle => 'Project Command History';
+
+  @override
+  String get terminalHistoryEmpty =>
+      'No commands recorded for this project yet.';
+
+  @override
+  String get terminalHistoryClearAction => 'Clear History';
+
+  @override
+  String get terminalHistoryClearTitle => 'Clear command history?';
+
+  @override
+  String get terminalHistoryClearBody =>
+      'Delete all saved command history for this project?';
+
+  @override
+  String get terminalHistoryInsertHint =>
+      'Tap a command to insert it for review. It never auto-executes.';
+
+  @override
+  String get commandRiskTitle => 'Confirm Risky Command';
+
+  @override
+  String get commandRiskHighTitle => 'High-Risk Command Warning';
+
+  @override
+  String get commandRiskServerLabel => 'Server';
+
+  @override
+  String get commandRiskProjectLabel => 'Project';
+
+  @override
+  String get commandRiskPatternLabel => 'Matched pattern';
+
+  @override
+  String get commandRiskAckLabel =>
+      'I understand the risk on this server and project.';
+
+  @override
+  String get commandRiskRunAction => 'Run Command';
+
+  @override
+  String get terminalGlobalBadge => 'Global';
 }

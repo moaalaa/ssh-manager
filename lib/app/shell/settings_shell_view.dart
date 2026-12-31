@@ -7,6 +7,7 @@ import '../navigation/app_routes.dart';
 import '../../core/preferences/app_locale.dart';
 import '../../core/preferences/app_preferences.dart';
 import '../../core/preferences/app_theme_preference.dart';
+import '../../core/preferences/command_risk_level.dart';
 import '../../core/preferences/terminal_theme_id.dart';
 import '../../core/storage/models/app_lock_timeout.dart';
 import '../../features/app_lock/domain/biometric_authenticator.dart';
@@ -183,6 +184,48 @@ class SettingsShellView extends ConsumerWidget {
         ),
         SizedBox(height: spacing.sectionGap),
         _SectionCard(
+          title: l10n.settingsGlobalShortcutsTitle,
+          subtitle: l10n.settingsGlobalShortcutsSubtitle,
+          child: AppButton(
+            key: const Key('settings_manage_global_shortcuts_button'),
+            label: l10n.settingsGlobalShortcutsAction,
+            variant: AppButtonVariant.outlined,
+            leadingIcon: Icons.bolt_outlined,
+            onPressed: () => context.push(AppRoutes.shortcuts),
+          ),
+        ),
+        SizedBox(height: spacing.sectionGap),
+        _SectionCard(
+          title: l10n.settingsHapticsTitle,
+          subtitle: l10n.settingsHapticsSubtitle,
+          child: SwitchListTile(
+            key: const Key('settings_haptics_switch'),
+            contentPadding: EdgeInsets.zero,
+            title: Text(l10n.settingsHapticsToggleLabel),
+            value: prefs.hapticsEnabled,
+            onChanged: controller.setHapticsEnabled,
+          ),
+        ),
+        SizedBox(height: spacing.sectionGap),
+        _SectionCard(
+          title: l10n.settingsRiskLevelTitle,
+          subtitle: l10n.settingsRiskLevelSubtitle,
+          child: Wrap(
+            spacing: spacing.xs,
+            runSpacing: spacing.xs,
+            children: <Widget>[
+              for (final level in CommandRiskLevel.values)
+                _PreferenceChip(
+                  key: Key('settings_risk_level_${level.value}'),
+                  label: _riskLevelLabel(l10n, level),
+                  selected: prefs.commandRiskLevel == level,
+                  onSelected: () => controller.setCommandRiskLevel(level),
+                ),
+            ],
+          ),
+        ),
+        SizedBox(height: spacing.sectionGap),
+        _SectionCard(
           title: l10n.settingsSessionLimitTitle,
           subtitle: l10n.settingsSessionLimitSubtitle,
           child: Column(
@@ -237,6 +280,15 @@ class SettingsShellView extends ConsumerWidget {
       TerminalThemeId.dracula => l10n.terminalThemeDracula,
       TerminalThemeId.nord => l10n.terminalThemeNord,
       TerminalThemeId.oneDark => l10n.terminalThemeOneDark,
+    };
+  }
+
+  String _riskLevelLabel(AppLocalizations l10n, CommandRiskLevel level) {
+    return switch (level) {
+      CommandRiskLevel.off => l10n.riskLevelOff,
+      CommandRiskLevel.highOnly => l10n.riskLevelHighOnly,
+      CommandRiskLevel.standard => l10n.riskLevelStandard,
+      CommandRiskLevel.strict => l10n.riskLevelStrict,
     };
   }
 

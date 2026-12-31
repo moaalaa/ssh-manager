@@ -268,6 +268,55 @@ class TerminalTabs extends Table {
   Set<Column<Object>> get primaryKey => <Column<Object>>{id};
 }
 
+/// Global Shortcut Groups reusable across all Projects (schema v5).
+@DataClassName('GlobalShortcutGroupRow')
+class GlobalShortcutGroups extends Table {
+  TextColumn get id => text()();
+  TextColumn get name => text()();
+  IntColumn get sortOrder => integer()();
+  IntColumn get createdAtEpochMs => integer()();
+  IntColumn get updatedAtEpochMs => integer()();
+
+  @override
+  Set<Column<Object>> get primaryKey => <Column<Object>>{id};
+}
+
+/// Global single-command Shortcuts reusable across all Projects (schema v5).
+@DataClassName('GlobalShortcutRow')
+class GlobalShortcuts extends Table {
+  TextColumn get id => text()();
+  TextColumn get groupId => text().references(
+    GlobalShortcutGroups,
+    #id,
+    onDelete: KeyAction.cascade,
+  )();
+  TextColumn get name => text()();
+  TextColumn get command => text()();
+  BoolColumn get isFavorite => boolean().withDefault(const Constant(false))();
+  IntColumn get sortOrder => integer()();
+  IntColumn get createdAtEpochMs => integer()();
+  IntColumn get updatedAtEpochMs => integer()();
+
+  @override
+  Set<Column<Object>> get primaryKey => <Column<Object>>{id};
+}
+
+/// Persistent Project-level insert-only Command History (schema v5, `SSHM-11`).
+///
+/// Separate from transient Terminal Output and excluded from Project duplication.
+/// Capped at 500 entries per Project; never stores no-echo/password input.
+@DataClassName('ProjectCommandHistoryRow')
+class ProjectCommandHistoryEntries extends Table {
+  TextColumn get id => text()();
+  TextColumn get projectId =>
+      text().references(Projects, #id, onDelete: KeyAction.cascade)();
+  TextColumn get command => text()();
+  IntColumn get createdAtEpochMs => integer()();
+
+  @override
+  Set<Column<Object>> get primaryKey => <Column<Object>>{id};
+}
+
 /// Versioned local relational database for SSH Manager (ADR-0008).
 ///
 /// - Schema v1 (Stage 2): `AppLockConfigs`, `SshKeyMetadataEntries`,
@@ -278,6 +327,8 @@ class TerminalTabs extends Table {
 ///   `ProjectShortcuts`, `ProjectTemplates`, `TemplateShortcutGroups`,
 ///   `TemplateShortcuts`.
 /// - Schema v4 (Stage 6): `TerminalTabs` (metadata only — zero output/process state).
+/// - Schema v5 (Stage 7): `GlobalShortcutGroups`, `GlobalShortcuts`,
+///   `ProjectCommandHistoryEntries` (insert-only, no secrets).
 ///
 /// Contains zero secret columns and zero Phase B / SFTP tables.
 @DriftDatabase(
@@ -298,6 +349,9 @@ class TerminalTabs extends Table {
     TemplateShortcutGroups,
     TemplateShortcuts,
     TerminalTabs,
+    GlobalShortcutGroups,
+    GlobalShortcuts,
+    ProjectCommandHistoryEntries,
   ],
 )
 class AppDatabase extends _$AppDatabase {
@@ -305,7 +359,7 @@ class AppDatabase extends _$AppDatabase {
 
   AppDatabase.defaults() : super(driftDatabase(name: 'ssh_manager'));
 
-  static const int currentSchemaVersion = 4;
+  static const int currentSchemaVersion = 5;
 
   @override
   int get schemaVersion => currentSchemaVersion;
@@ -338,6 +392,11 @@ class AppDatabase extends _$AppDatabase {
       }
       if (from < 4) {
         await migrator.createTable(terminalTabs);
+      }
+      if (from < 5) {
+        await migrator.createTable(globalShortcutGroups);
+        await migrator.createTable(globalShortcuts);
+        await migrator.createTable(projectCommandHistoryEntries);
       }
     },
     beforeOpen: (details) async {

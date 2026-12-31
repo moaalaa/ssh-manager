@@ -2,6 +2,7 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:ssh_manager/core/preferences/app_locale.dart';
 import 'package:ssh_manager/core/preferences/app_preferences.dart';
 import 'package:ssh_manager/core/preferences/app_theme_preference.dart';
+import 'package:ssh_manager/core/preferences/command_risk_level.dart';
 import 'package:ssh_manager/core/preferences/terminal_theme_id.dart';
 
 void main() {
@@ -76,6 +77,8 @@ void main() {
         'themePreference': 'dark',
         'terminalTheme': 'dracula',
         'maxActiveSessions': 5,
+        'hapticsEnabled': true,
+        'commandRiskLevel': 'standard',
       });
       expect(AppPreferences.fromJson(json), prefs);
     });
@@ -124,6 +127,22 @@ void main() {
         AppPreferences.fromJson(const <String, Object?>{'maxActiveSessions': 0})
             .maxActiveSessions,
         AppPreferences.minMaxActiveSessions,
+      );
+      expect(
+        () => AppPreferences.fromJson(const <String, Object?>{
+          'hapticsEnabled': 'yes',
+        }),
+        throwsFormatException,
+      );
+      expect(
+        () => AppPreferences.fromJson(const <String, Object?>{
+          'commandRiskLevel': 'extreme',
+        }),
+        throwsFormatException,
+      );
+      expect(
+        CommandRiskLevel.fromValue('high_only'),
+        CommandRiskLevel.highOnly,
       );
     });
 

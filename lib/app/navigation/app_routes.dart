@@ -60,6 +60,9 @@ final class AppRoutes {
     return '$base?tabId=${Uri.encodeQueryComponent(tabId)}';
   }
 
+  // Stage 7 — Global Shortcuts Manager
+  static const String shortcuts = '/shortcuts';
+
   // Stage 8 — Skippable first-launch Onboarding
   static const String onboarding = '/onboarding';
 }

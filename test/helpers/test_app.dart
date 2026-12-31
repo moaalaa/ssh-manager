@@ -9,6 +9,7 @@ import 'package:ssh_manager/app/bootstrap/app_preferences_providers.dart';
 import 'package:ssh_manager/app/navigation/app_router.dart';
 import 'package:ssh_manager/app/navigation/app_routes.dart';
 import 'package:ssh_manager/app/theme/app_theme.dart';
+import 'package:ssh_manager/core/feedback/app_haptics.dart';
 import 'package:ssh_manager/core/preferences/app_preferences.dart';
 import 'package:ssh_manager/core/security/argon2_config.dart';
 import 'package:ssh_manager/core/security/key_material_store.dart';
@@ -32,6 +33,7 @@ import 'package:ssh_manager/features/terminal/domain/terminal_pty_channel.dart';
 import 'package:ssh_manager/features/terminal/presentation/terminal_providers.dart';
 import 'package:ssh_manager/l10n/app_localizations.dart';
 
+import 'fake_app_haptics.dart';
 import 'fake_app_private_directory.dart';
 import 'fake_background_session_bridge.dart';
 import 'fake_biometric_authenticator.dart';
@@ -92,6 +94,7 @@ Future<InMemoryAppPreferencesRepository> pumpSshManagerApp(
   SshTransport? sshTransport,
   TerminalPtyTransport? terminalPtyTransport,
   BackgroundSessionBridge? backgroundSessionBridge,
+  AppHaptics? appHaptics,
   DeviceFilePicker? deviceFilePicker,
   FakeIdGenerator? idGenerator,
   bool enableLockRedirect = false,
@@ -157,6 +160,7 @@ Future<InMemoryAppPreferencesRepository> pumpSshManagerApp(
       terminalPtyTransport ?? FakeTerminalPtyTransport();
   final effectiveBgBridge =
       backgroundSessionBridge ?? FakeBackgroundSessionBridge();
+  final effectiveHaptics = appHaptics ?? FakeAppHaptics();
   final effectivePicker = deviceFilePicker ?? FakeDeviceFilePicker();
   final effectiveIdGen = idGenerator ?? FakeIdGenerator();
 
@@ -179,6 +183,7 @@ Future<InMemoryAppPreferencesRepository> pumpSshManagerApp(
     sshTransportProvider.overrideWithValue(effectiveTransport),
     terminalPtyTransportProvider.overrideWithValue(effectivePtyTransport),
     backgroundSessionBridgeProvider.overrideWithValue(effectiveBgBridge),
+    appHapticsProvider.overrideWithValue(effectiveHaptics),
     deviceFilePickerProvider.overrideWithValue(effectivePicker),
     idGeneratorProvider.overrideWithValue(effectiveIdGen),
   ];

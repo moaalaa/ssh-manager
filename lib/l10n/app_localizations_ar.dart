@@ -1057,4 +1057,202 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get exitWarningConfirmAction => 'إغلاق والخروج';
+
+  @override
+  String get settingsGlobalShortcutsTitle => 'الاختصارات العامة';
+
+  @override
+  String get settingsGlobalShortcutsSubtitle =>
+      'أوامر مفردة قابلة لإعادة الاستخدام عبر جميع المشاريع.';
+
+  @override
+  String get settingsGlobalShortcutsAction => 'إدارة الاختصارات';
+
+  @override
+  String get settingsHapticsTitle => 'الاستجابة اللمسية';
+
+  @override
+  String get settingsHapticsSubtitle =>
+      'اهتزاز خفيف عند اختيار اختصار أو تنفيذ أمر أو تبديل التبويبات أو الاتصال.';
+
+  @override
+  String get settingsHapticsToggleLabel => 'تفعيل الاستجابة اللمسية';
+
+  @override
+  String get settingsRiskLevelTitle => 'الحماية من الأوامر الخطرة';
+
+  @override
+  String get settingsRiskLevelSubtitle =>
+      'تحذير قبل تنفيذ الأوامر الخطرة. لا يتم حظر أي أمر بصمت.';
+
+  @override
+  String get riskLevelOff => 'إيقاف';
+
+  @override
+  String get riskLevelHighOnly => 'العالية فقط';
+
+  @override
+  String get riskLevelStandard => 'قياسي';
+
+  @override
+  String get riskLevelStrict => 'صارم';
+
+  @override
+  String get shortcutsTitle => 'الاختصارات';
+
+  @override
+  String get globalShortcutsTitle => 'الاختصارات العامة';
+
+  @override
+  String get shortcutsManageGlobalAction => 'إدارة العامة';
+
+  @override
+  String get shortcutsAddGroupAction => 'مجموعة جديدة';
+
+  @override
+  String get shortcutsAddShortcutAction => 'إضافة اختصار';
+
+  @override
+  String get shortcutsGroupNameLabel => 'اسم المجموعة';
+
+  @override
+  String get shortcutsNameLabel => 'اسم الاختصار';
+
+  @override
+  String get shortcutsCommandLabel => 'أمر واحد';
+
+  @override
+  String shortcutsCommandHint(Object project_path) {
+    return 'مثال: cd $project_path && ls -la';
+  }
+
+  @override
+  String get shortcutsEmptyTitle => 'لا توجد اختصارات بعد';
+
+  @override
+  String get shortcutsEmptyDescription =>
+      'أنشئ مجموعة لحفظ أوامر مفردة متكررة. الاختصارات تُدرج النص فقط ولا تُنفّذ تلقائيًا.';
+
+  @override
+  String get shortcutsFavoritesSection => 'المفضلة';
+
+  @override
+  String get shortcutsProjectSection => 'اختصارات المشروع';
+
+  @override
+  String get shortcutsGlobalSection => 'الاختصارات العامة';
+
+  @override
+  String get shortcutsErrorCommandEmpty => 'أدخل أمرًا.';
+
+  @override
+  String get shortcutsErrorCommandMultiline =>
+      'يجب أن يكون كل اختصار أمرًا واحدًا بدون أسطر متعددة.';
+
+  @override
+  String get shortcutsErrorGroupRequired => 'أدخل اسم المجموعة.';
+
+  @override
+  String get shortcutsErrorNameRequired => 'أدخل اسم الاختصار.';
+
+  @override
+  String get shortcutsDeleteGroupTitle => 'حذف مجموعة الاختصارات؟';
+
+  @override
+  String shortcutsDeleteGroupBody(String name) {
+    return 'إزالة \"$name\" وجميع الاختصارات بداخلها؟';
+  }
+
+  @override
+  String get shortcutsDeleteShortcutTitle => 'حذف الاختصار؟';
+
+  @override
+  String shortcutsDeleteShortcutBody(String name) {
+    return 'إزالة \"$name\" نهائيًا؟';
+  }
+
+  @override
+  String get shortcutsCustomVarsTitle => 'متغيرات الاختصار';
+
+  @override
+  String get shortcutsCustomVarsDescription =>
+      'أدخل القيم لإدراج الأمر للمراجعة. لن يتم تنفيذه تلقائيًا.';
+
+  @override
+  String get shortcutsCustomVarRequired => 'أدخل قيمة بدون أسطر جديدة.';
+
+  @override
+  String get shortcutsInsertAction => 'إدراج';
+
+  @override
+  String get terminalShortcutsTooltip => 'الاختصارات';
+
+  @override
+  String get terminalHistoryTooltip => 'سجل الأوامر';
+
+  @override
+  String get terminalSearchTooltip => 'البحث في المخرجات';
+
+  @override
+  String get terminalSearchHint => 'ابحث في مخرجات التبويب الحالي...';
+
+  @override
+  String get terminalSearchPrevTooltip => 'النتيجة السابقة';
+
+  @override
+  String get terminalSearchNextTooltip => 'النتيجة التالية';
+
+  @override
+  String get terminalCopyTooltip => 'نسخ';
+
+  @override
+  String get terminalPasteTooltip => 'لصق';
+
+  @override
+  String get terminalCopiedMessage => 'تم النسخ إلى الحافظة.';
+
+  @override
+  String get terminalHistoryTitle => 'سجل أوامر المشروع';
+
+  @override
+  String get terminalHistoryEmpty => 'لم يتم تسجيل أي أوامر لهذا المشروع بعد.';
+
+  @override
+  String get terminalHistoryClearAction => 'مسح السجل';
+
+  @override
+  String get terminalHistoryClearTitle => 'مسح سجل الأوامر؟';
+
+  @override
+  String get terminalHistoryClearBody =>
+      'حذف كل سجل الأوامر المحفوظ لهذا المشروع؟';
+
+  @override
+  String get terminalHistoryInsertHint =>
+      'اضغط على أي أمر لإدراجه للمراجعة. لا يتم تنفيذه تلقائيًا.';
+
+  @override
+  String get commandRiskTitle => 'تأكيد أمر خطر';
+
+  @override
+  String get commandRiskHighTitle => 'تحذير: أمر عالي الخطورة';
+
+  @override
+  String get commandRiskServerLabel => 'الخادم';
+
+  @override
+  String get commandRiskProjectLabel => 'المشروع';
+
+  @override
+  String get commandRiskPatternLabel => 'النمط المطابق';
+
+  @override
+  String get commandRiskAckLabel =>
+      'أدرك خطورة تنفيذ هذا الأمر على الخادم والمشروع.';
+
+  @override
+  String get commandRiskRunAction => 'تنفيذ الأمر';
+
+  @override
+  String get terminalGlobalBadge => 'عام';
 }

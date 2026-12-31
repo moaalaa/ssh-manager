@@ -48,6 +48,10 @@ class TerminalSessionController {
   static final RegExp _cdCommandPattern = RegExp(
     r'''^\s*cd\s+(?:'([^']*)'|"([^"]*)"|([^\s;&|]+))\s*$''',
   );
+  static final RegExp _secretPromptPattern = RegExp(
+    r'(password|passphrase|enter pin|verification code)\s*(\([^)]*\))?:\s*$',
+    caseSensitive: false,
+  );
 
   final TerminalPtyTransport _ptyTransport;
   final HostTrustVerifier _trustVerifier;
@@ -74,6 +78,11 @@ class TerminalSessionController {
 
   /// Most recently observed remote working directory (OSC 7 / `cd`).
   String? lastKnownPath;
+
+  /// Best-effort indicator that the remote shell appears to be awaiting
+  /// no-echo secret input (password/passphrase prompt) so Command History
+  /// skips recording the next submission (`ADR-0011` / `SSHM-11`).
+  bool isAwaitingSecretInput = false;
 
   TerminalSessionState get state => _state;
 
@@ -264,6 +273,7 @@ class TerminalSessionController {
     if (session == null) {
       return;
     }
+    isAwaitingSecretInput = false;
     draftCommandInput = '';
     final payload = encoder.encodeCommandSubmission(command);
     if (command.trim().isNotEmpty) {
@@ -343,6 +353,14 @@ class TerminalSessionController {
       final codeStr = match.group(1);
       final exitCode = codeStr == null ? null : int.tryParse(codeStr);
       notifyCommandCompleted(exitCode: exitCode);
+    }
+
+    final stripped = chunk.replaceAll(
+      RegExp(r'\x1b\[[0-9;]*[A-Za-z]|\x1b\][^\x07\x1b]*(?:\x07|\x1b\\)'),
+      '',
+    );
+    if (stripped.trim().isNotEmpty) {
+      isAwaitingSecretInput = _secretPromptPattern.hasMatch(stripped);
     }
   }
 

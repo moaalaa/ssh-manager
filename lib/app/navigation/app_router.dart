@@ -10,6 +10,7 @@ import '../../features/projects/presentation/project_form_screen.dart';
 import '../../features/projects/presentation/projects_list_screen.dart';
 import '../../features/projects/presentation/template_form_screen.dart';
 import '../../features/projects/presentation/templates_screen.dart';
+import '../../features/shortcuts/presentation/global_shortcuts_screen.dart';
 import '../../features/servers/presentation/server_details_screen.dart';
 import '../../features/servers/presentation/server_form_screen.dart';
 import '../../features/servers/presentation/ssh_config_import_screen.dart';
@@ -117,6 +118,11 @@ GoRouter createAppRouter({
         path: AppRoutes.templates,
         parentNavigatorKey: rootNavigatorKey,
         builder: (context, state) => const TemplatesScreen(),
+      ),
+      GoRoute(
+        path: AppRoutes.shortcuts,
+        parentNavigatorKey: rootNavigatorKey,
+        builder: (context, state) => const GlobalShortcutsScreen(),
       ),
       // Stage 4 project routes (static `/new` before `/:projectId`).
       GoRoute(

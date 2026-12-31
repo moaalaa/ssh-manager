@@ -4,6 +4,7 @@ import '../../core/preferences/app_locale.dart';
 import '../../core/preferences/app_preferences.dart';
 import '../../core/preferences/app_preferences_repository.dart';
 import '../../core/preferences/app_theme_preference.dart';
+import '../../core/preferences/command_risk_level.dart';
 import '../../core/preferences/terminal_theme_id.dart';
 
 /// [AppPreferencesRepository] backed by `shared_preferences`.
@@ -20,6 +21,8 @@ class SharedPreferencesAppPreferencesRepository
   static const String themePreferenceKey = 'app_theme';
   static const String terminalThemeKey = 'terminal_theme';
   static const String maxActiveSessionsKey = 'max_active_sessions';
+  static const String hapticsEnabledKey = 'haptics_enabled';
+  static const String commandRiskLevelKey = 'command_risk_level';
 
   SharedPreferences? _preferences;
 
@@ -36,6 +39,8 @@ class SharedPreferencesAppPreferencesRepository
     final rawTheme = prefs.getString(themePreferenceKey);
     final rawTerminalTheme = prefs.getString(terminalThemeKey);
     final rawMaxActiveSessions = prefs.getInt(maxActiveSessionsKey);
+    final rawHapticsEnabled = prefs.getBool(hapticsEnabledKey);
+    final rawCommandRiskLevel = prefs.getString(commandRiskLevelKey);
 
     return AppPreferences(
       schemaVersion: rawSchemaVersion ?? AppPreferences.currentSchemaVersion,
@@ -53,6 +58,12 @@ class SharedPreferencesAppPreferencesRepository
       maxActiveSessions: rawMaxActiveSessions == null
           ? AppPreferences.defaultMaxActiveSessions
           : AppPreferences.clampMaxActiveSessions(rawMaxActiveSessions),
+      hapticsEnabled: rawHapticsEnabled ?? true,
+      commandRiskLevel: _decodeEnum(
+        rawCommandRiskLevel,
+        CommandRiskLevel.fromValue,
+        CommandRiskLevel.standard,
+      ),
     );
   }
 
@@ -67,6 +78,11 @@ class SharedPreferencesAppPreferencesRepository
     );
     await prefs.setString(terminalThemeKey, preferences.terminalTheme.value);
     await prefs.setInt(maxActiveSessionsKey, preferences.maxActiveSessions);
+    await prefs.setBool(hapticsEnabledKey, preferences.hapticsEnabled);
+    await prefs.setString(
+      commandRiskLevelKey,
+      preferences.commandRiskLevel.value,
+    );
   }
 
   T _decodeEnum<T>(String? raw, T Function(String value) parser, T fallback) {

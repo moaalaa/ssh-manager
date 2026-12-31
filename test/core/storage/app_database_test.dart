@@ -27,13 +27,13 @@ void main() {
   });
 
   group('AppDatabase schema & pragmas', () {
-    test('uses schemaVersion 4 and enables PRAGMA foreign_keys', () async {
-      expect(db.schemaVersion, 4);
+    test('uses schemaVersion 5 and enables PRAGMA foreign_keys', () async {
+      expect(db.schemaVersion, 5);
       final row = await db.customSelect('PRAGMA foreign_keys').getSingle();
       expect(row.read<int>('foreign_keys'), 1);
     });
 
-    test('contains no secret columns across all schema v1–v4 tables', () async {
+    test('contains no secret columns across all schema v1–v5 tables', () async {
       final allowedMetadataFlags = <String>{
         'has_passphrase',
         'passphrase_saved',
@@ -55,6 +55,9 @@ void main() {
         'template_shortcut_groups',
         'template_shortcuts',
         'terminal_tabs',
+        'global_shortcut_groups',
+        'global_shortcuts',
+        'project_command_history_entries',
       ];
       for (final table in tablesToCheck) {
         final cols = (await db.customSelect('PRAGMA table_info($table)').get())
@@ -82,9 +85,9 @@ void main() {
       }
     });
 
-    test('onUpgrade from v0 creates all v1–v4 tables cleanly', () async {
+    test('onUpgrade from v0 creates all v1–v5 tables cleanly', () async {
       final migrator = db.createMigrator();
-      await db.migration.onUpgrade(migrator, 0, 4);
+      await db.migration.onUpgrade(migrator, 0, 5);
       final tables =
           (await db
                   .customSelect(
@@ -112,6 +115,9 @@ void main() {
           'template_shortcut_groups',
           'template_shortcuts',
           'terminal_tabs',
+          'global_shortcut_groups',
+          'global_shortcuts',
+          'project_command_history_entries',
         ]),
       );
     });

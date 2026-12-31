@@ -1,5 +1,6 @@
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
+import '../../app_lock/presentation/app_lock_providers.dart';
 import '../../projects/domain/project.dart';
 import '../../projects/presentation/projects_providers.dart';
 import '../../servers/domain/server.dart';
@@ -8,7 +9,23 @@ import '../../ssh/domain/auth_method.dart';
 import '../../ssh/domain/ssh_transport.dart';
 import '../../ssh_keys/presentation/ssh_keys_providers.dart';
 import '../data/dartssh2_pty_transport.dart';
+import '../data/drift_command_history_repository.dart';
+import '../domain/command_history.dart';
+import '../domain/command_history_repository.dart';
 import '../domain/terminal_pty_channel.dart';
+
+/// Drift-backed Project-level Command History repository (schema v5).
+final commandHistoryRepositoryProvider = Provider<CommandHistoryRepository>(
+  (ref) => DriftCommandHistoryRepository(ref.watch(appDatabaseProvider)),
+);
+
+/// Loaded Project-level Command History entries (shared across tabs).
+final projectCommandHistoryProvider =
+    FutureProvider.family<List<CommandHistoryEntry>, String>((ref, projectId) {
+      return ref
+          .watch(commandHistoryRepositoryProvider)
+          .listForProject(projectId);
+    });
 
 /// Overridable PTY transport provider (`DartSshPtyTransport` in production,
 /// fake in automated tests).

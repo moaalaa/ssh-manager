@@ -621,5 +621,80 @@
     }
   },
   "exitWarningStayAction": "Stay in App",
-  "exitWarningConfirmAction": "Close & Exit"
+  "exitWarningConfirmAction": "Close & Exit",
+  "settingsGlobalShortcutsTitle": "Global Shortcuts",
+  "settingsGlobalShortcutsSubtitle": "Reusable single-command snippets shared across all projects.",
+  "settingsGlobalShortcutsAction": "Manage Shortcuts",
+  "settingsHapticsTitle": "Haptic Feedback",
+  "settingsHapticsSubtitle": "Subtle feedback when selecting shortcuts, running commands, switching tabs, or connecting.",
+  "settingsHapticsToggleLabel": "Enable haptic feedback",
+  "settingsRiskLevelTitle": "Dangerous Command Protection",
+  "settingsRiskLevelSubtitle": "Warn before running risky commands. Never silently blocks commands.",
+  "riskLevelOff": "Off",
+  "riskLevelHighOnly": "High only",
+  "riskLevelStandard": "Standard",
+  "riskLevelStrict": "Strict",
+  "shortcutsTitle": "Shortcuts",
+  "globalShortcutsTitle": "Global Shortcuts",
+  "shortcutsManageGlobalAction": "Manage Global",
+  "shortcutsAddGroupAction": "New Group",
+  "shortcutsAddShortcutAction": "Add Shortcut",
+  "shortcutsGroupNameLabel": "Group name",
+  "shortcutsNameLabel": "Shortcut name",
+  "shortcutsCommandLabel": "Single command",
+  "shortcutsCommandHint": "e.g. cd {project_path} && ls -la",
+  "shortcutsEmptyTitle": "No shortcuts yet",
+  "shortcutsEmptyDescription": "Create a group to save reusable single-command snippets. Shortcuts only insert text — they never auto-execute.",
+  "shortcutsFavoritesSection": "Favorites",
+  "shortcutsProjectSection": "Project Shortcuts",
+  "shortcutsGlobalSection": "Global Shortcuts",
+  "shortcutsErrorCommandEmpty": "Enter a command.",
+  "shortcutsErrorCommandMultiline": "Each shortcut must be a single command (no newlines).",
+  "shortcutsErrorGroupRequired": "Enter a group name.",
+  "shortcutsErrorNameRequired": "Enter a shortcut name.",
+  "shortcutsDeleteGroupTitle": "Delete shortcut group?",
+  "shortcutsDeleteGroupBody": "Remove \"{name}\" and all shortcuts inside it?",
+  "@shortcutsDeleteGroupBody": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "shortcutsDeleteShortcutTitle": "Delete shortcut?",
+  "shortcutsDeleteShortcutBody": "Remove \"{name}\" permanently?",
+  "@shortcutsDeleteShortcutBody": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "shortcutsCustomVarsTitle": "Shortcut Variables",
+  "shortcutsCustomVarsDescription": "Enter values to insert this command for review. It will not execute automatically.",
+  "shortcutsCustomVarRequired": "Enter a value without newlines.",
+  "shortcutsInsertAction": "Insert",
+  "terminalShortcutsTooltip": "Shortcuts",
+  "terminalHistoryTooltip": "Command history",
+  "terminalSearchTooltip": "Search output",
+  "terminalSearchHint": "Search current tab output...",
+  "terminalSearchPrevTooltip": "Previous match",
+  "terminalSearchNextTooltip": "Next match",
+  "terminalCopyTooltip": "Copy",
+  "terminalPasteTooltip": "Paste",
+  "terminalCopiedMessage": "Copied to clipboard.",
+  "terminalHistoryTitle": "Project Command History",
+  "terminalHistoryEmpty": "No commands recorded for this project yet.",
+  "terminalHistoryClearAction": "Clear History",
+  "terminalHistoryClearTitle": "Clear command history?",
+  "terminalHistoryClearBody": "Delete all saved command history for this project?",
+  "terminalHistoryInsertHint": "Tap a command to insert it for review. It never auto-executes.",
+  "commandRiskTitle": "Confirm Risky Command",
+  "commandRiskHighTitle": "High-Risk Command Warning",
+  "commandRiskServerLabel": "Server",
+  "commandRiskProjectLabel": "Project",
+  "commandRiskPatternLabel": "Matched pattern",
+  "commandRiskAckLabel": "I understand the risk on this server and project.",
+  "commandRiskRunAction": "Run Command",
+  "terminalGlobalBadge": "Global"
 }

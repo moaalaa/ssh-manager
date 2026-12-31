@@ -7130,6 +7130,1240 @@ class TerminalTabsCompanion extends UpdateCompanion<TerminalTabRow> {
   }
 }
 
+class $GlobalShortcutGroupsTable extends GlobalShortcutGroups
+    with TableInfo<$GlobalShortcutGroupsTable, GlobalShortcutGroupRow> {
+  @override
+  final GeneratedDatabase attachedDatabase;
+  final String? _alias;
+  $GlobalShortcutGroupsTable(this.attachedDatabase, [this._alias]);
+  static const VerificationMeta _idMeta = const VerificationMeta('id');
+  @override
+  late final GeneratedColumn<String> id = GeneratedColumn<String>(
+    'id',
+    aliasedName,
+    false,
+    type: DriftSqlType.string,
+    requiredDuringInsert: true,
+  );
+  static const VerificationMeta _nameMeta = const VerificationMeta('name');
+  @override
+  late final GeneratedColumn<String> name = GeneratedColumn<String>(
+    'name',
+    aliasedName,
+    false,
+    type: DriftSqlType.string,
+    requiredDuringInsert: true,
+  );
+  static const VerificationMeta _sortOrderMeta = const VerificationMeta(
+    'sortOrder',
+  );
+  @override
+  late final GeneratedColumn<int> sortOrder = GeneratedColumn<int>(
+    'sort_order',
+    aliasedName,
+    false,
+    type: DriftSqlType.int,
+    requiredDuringInsert: true,
+  );
+  static const VerificationMeta _createdAtEpochMsMeta = const VerificationMeta(
+    'createdAtEpochMs',
+  );
+  @override
+  late final GeneratedColumn<int> createdAtEpochMs = GeneratedColumn<int>(
+    'created_at_epoch_ms',
+    aliasedName,
+    false,
+    type: DriftSqlType.int,
+    requiredDuringInsert: true,
+  );
+  static const VerificationMeta _updatedAtEpochMsMeta = const VerificationMeta(
+    'updatedAtEpochMs',
+  );
+  @override
+  late final GeneratedColumn<int> updatedAtEpochMs = GeneratedColumn<int>(
+    'updated_at_epoch_ms',
+    aliasedName,
+    false,
+    type: DriftSqlType.int,
+    requiredDuringInsert: true,
+  );
+  @override
+  List<GeneratedColumn> get $columns => [
+    id,
+    name,
+    sortOrder,
+    createdAtEpochMs,
+    updatedAtEpochMs,
+  ];
+  @override
+  String get aliasedName => _alias ?? actualTableName;
+  @override
+  String get actualTableName => $name;
+  static const String $name = 'global_shortcut_groups';
+  @override
+  VerificationContext validateIntegrity(
+    Insertable<GlobalShortcutGroupRow> instance, {
+    bool isInserting = false,
+  }) {
+    final context = VerificationContext();
+    final data = instance.toColumns(true);
+    if (data.containsKey('id')) {
+      context.handle(_idMeta, id.isAcceptableOrUnknown(data['id']!, _idMeta));
+    } else if (isInserting) {
+      context.missing(_idMeta);
+    }
+    if (data.containsKey('name')) {
+      context.handle(
+        _nameMeta,
+        name.isAcceptableOrUnknown(data['name']!, _nameMeta),
+      );
+    } else if (isInserting) {
+      context.missing(_nameMeta);
+    }
+    if (data.containsKey('sort_order')) {
+      context.handle(
+        _sortOrderMeta,
+        sortOrder.isAcceptableOrUnknown(data['sort_order']!, _sortOrderMeta),
+      );
+    } else if (isInserting) {
+      context.missing(_sortOrderMeta);
+    }
+    if (data.containsKey('created_at_epoch_ms')) {
+      context.handle(
+        _createdAtEpochMsMeta,
+        createdAtEpochMs.isAcceptableOrUnknown(
+          data['created_at_epoch_ms']!,
+          _createdAtEpochMsMeta,
+        ),
+      );
+    } else if (isInserting) {
+      context.missing(_createdAtEpochMsMeta);
+    }
+    if (data.containsKey('updated_at_epoch_ms')) {
+      context.handle(
+        _updatedAtEpochMsMeta,
+        updatedAtEpochMs.isAcceptableOrUnknown(
+          data['updated_at_epoch_ms']!,
+          _updatedAtEpochMsMeta,
+        ),
+      );
+    } else if (isInserting) {
+      context.missing(_updatedAtEpochMsMeta);
+    }
+    return context;
+  }
+
+  @override
+  Set<GeneratedColumn> get $primaryKey => {id};
+  @override
+  GlobalShortcutGroupRow map(Map<String, dynamic> data, {String? tablePrefix}) {
+    final effectivePrefix = tablePrefix != null ? '$tablePrefix.' : '';
+    return GlobalShortcutGroupRow(
+      id: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}id'],
+      )!,
+      name: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}name'],
+      )!,
+      sortOrder: attachedDatabase.typeMapping.read(
+        DriftSqlType.int,
+        data['${effectivePrefix}sort_order'],
+      )!,
+      createdAtEpochMs: attachedDatabase.typeMapping.read(
+        DriftSqlType.int,
+        data['${effectivePrefix}created_at_epoch_ms'],
+      )!,
+      updatedAtEpochMs: attachedDatabase.typeMapping.read(
+        DriftSqlType.int,
+        data['${effectivePrefix}updated_at_epoch_ms'],
+      )!,
+    );
+  }
+
+  @override
+  $GlobalShortcutGroupsTable createAlias(String alias) {
+    return $GlobalShortcutGroupsTable(attachedDatabase, alias);
+  }
+}
+
+class GlobalShortcutGroupRow extends DataClass
+    implements Insertable<GlobalShortcutGroupRow> {
+  final String id;
+  final String name;
+  final int sortOrder;
+  final int createdAtEpochMs;
+  final int updatedAtEpochMs;
+  const GlobalShortcutGroupRow({
+    required this.id,
+    required this.name,
+    required this.sortOrder,
+    required this.createdAtEpochMs,
+    required this.updatedAtEpochMs,
+  });
+  @override
+  Map<String, Expression> toColumns(bool nullToAbsent) {
+    final map = <String, Expression>{};
+    map['id'] = Variable<String>(id);
+    map['name'] = Variable<String>(name);
+    map['sort_order'] = Variable<int>(sortOrder);
+    map['created_at_epoch_ms'] = Variable<int>(createdAtEpochMs);
+    map['updated_at_epoch_ms'] = Variable<int>(updatedAtEpochMs);
+    return map;
+  }
+
+  GlobalShortcutGroupsCompanion toCompanion(bool nullToAbsent) {
+    return GlobalShortcutGroupsCompanion(
+      id: Value(id),
+      name: Value(name),
+      sortOrder: Value(sortOrder),
+      createdAtEpochMs: Value(createdAtEpochMs),
+      updatedAtEpochMs: Value(updatedAtEpochMs),
+    );
+  }
+
+  factory GlobalShortcutGroupRow.fromJson(
+    Map<String, dynamic> json, {
+    ValueSerializer? serializer,
+  }) {
+    serializer ??= driftRuntimeOptions.defaultSerializer;
+    return GlobalShortcutGroupRow(
+      id: serializer.fromJson<String>(json['id']),
+      name: serializer.fromJson<String>(json['name']),
+      sortOrder: serializer.fromJson<int>(json['sortOrder']),
+      createdAtEpochMs: serializer.fromJson<int>(json['createdAtEpochMs']),
+      updatedAtEpochMs: serializer.fromJson<int>(json['updatedAtEpochMs']),
+    );
+  }
+  @override
+  Map<String, dynamic> toJson({ValueSerializer? serializer}) {
+    serializer ??= driftRuntimeOptions.defaultSerializer;
+    return <String, dynamic>{
+      'id': serializer.toJson<String>(id),
+      'name': serializer.toJson<String>(name),
+      'sortOrder': serializer.toJson<int>(sortOrder),
+      'createdAtEpochMs': serializer.toJson<int>(createdAtEpochMs),
+      'updatedAtEpochMs': serializer.toJson<int>(updatedAtEpochMs),
+    };
+  }
+
+  GlobalShortcutGroupRow copyWith({
+    String? id,
+    String? name,
+    int? sortOrder,
+    int? createdAtEpochMs,
+    int? updatedAtEpochMs,
+  }) => GlobalShortcutGroupRow(
+    id: id ?? this.id,
+    name: name ?? this.name,
+    sortOrder: sortOrder ?? this.sortOrder,
+    createdAtEpochMs: createdAtEpochMs ?? this.createdAtEpochMs,
+    updatedAtEpochMs: updatedAtEpochMs ?? this.updatedAtEpochMs,
+  );
+  GlobalShortcutGroupRow copyWithCompanion(GlobalShortcutGroupsCompanion data) {
+    return GlobalShortcutGroupRow(
+      id: data.id.present ? data.id.value : this.id,
+      name: data.name.present ? data.name.value : this.name,
+      sortOrder: data.sortOrder.present ? data.sortOrder.value : this.sortOrder,
+      createdAtEpochMs: data.createdAtEpochMs.present
+          ? data.createdAtEpochMs.value
+          : this.createdAtEpochMs,
+      updatedAtEpochMs: data.updatedAtEpochMs.present
+          ? data.updatedAtEpochMs.value
+          : this.updatedAtEpochMs,
+    );
+  }
+
+  @override
+  String toString() {
+    return (StringBuffer('GlobalShortcutGroupRow(')
+          ..write('id: $id, ')
+          ..write('name: $name, ')
+          ..write('sortOrder: $sortOrder, ')
+          ..write('createdAtEpochMs: $createdAtEpochMs, ')
+          ..write('updatedAtEpochMs: $updatedAtEpochMs')
+          ..write(')'))
+        .toString();
+  }
+
+  @override
+  int get hashCode =>
+      Object.hash(id, name, sortOrder, createdAtEpochMs, updatedAtEpochMs);
+  @override
+  bool operator ==(Object other) =>
+      identical(this, other) ||
+      (other is GlobalShortcutGroupRow &&
+          other.id == this.id &&
+          other.name == this.name &&
+          other.sortOrder == this.sortOrder &&
+          other.createdAtEpochMs == this.createdAtEpochMs &&
+          other.updatedAtEpochMs == this.updatedAtEpochMs);
+}
+
+class GlobalShortcutGroupsCompanion
+    extends UpdateCompanion<GlobalShortcutGroupRow> {
+  final Value<String> id;
+  final Value<String> name;
+  final Value<int> sortOrder;
+  final Value<int> createdAtEpochMs;
+  final Value<int> updatedAtEpochMs;
+  final Value<int> rowid;
+  const GlobalShortcutGroupsCompanion({
+    this.id = const Value.absent(),
+    this.name = const Value.absent(),
+    this.sortOrder = const Value.absent(),
+    this.createdAtEpochMs = const Value.absent(),
+    this.updatedAtEpochMs = const Value.absent(),
+    this.rowid = const Value.absent(),
+  });
+  GlobalShortcutGroupsCompanion.insert({
+    required String id,
+    required String name,
+    required int sortOrder,
+    required int createdAtEpochMs,
+    required int updatedAtEpochMs,
+    this.rowid = const Value.absent(),
+  }) : id = Value(id),
+       name = Value(name),
+       sortOrder = Value(sortOrder),
+       createdAtEpochMs = Value(createdAtEpochMs),
+       updatedAtEpochMs = Value(updatedAtEpochMs);
+  static Insertable<GlobalShortcutGroupRow> custom({
+    Expression<String>? id,
+    Expression<String>? name,
+    Expression<int>? sortOrder,
+    Expression<int>? createdAtEpochMs,
+    Expression<int>? updatedAtEpochMs,
+    Expression<int>? rowid,
+  }) {
+    return RawValuesInsertable({
+      if (id != null) 'id': id,
+      if (name != null) 'name': name,
+      if (sortOrder != null) 'sort_order': sortOrder,
+      if (createdAtEpochMs != null) 'created_at_epoch_ms': createdAtEpochMs,
+      if (updatedAtEpochMs != null) 'updated_at_epoch_ms': updatedAtEpochMs,
+      if (rowid != null) 'rowid': rowid,
+    });
+  }
+
+  GlobalShortcutGroupsCompanion copyWith({
+    Value<String>? id,
+    Value<String>? name,
+    Value<int>? sortOrder,
+    Value<int>? createdAtEpochMs,
+    Value<int>? updatedAtEpochMs,
+    Value<int>? rowid,
+  }) {
+    return GlobalShortcutGroupsCompanion(
+      id: id ?? this.id,
+      name: name ?? this.name,
+      sortOrder: sortOrder ?? this.sortOrder,
+      createdAtEpochMs: createdAtEpochMs ?? this.createdAtEpochMs,
+      updatedAtEpochMs: updatedAtEpochMs ?? this.updatedAtEpochMs,
+      rowid: rowid ?? this.rowid,
+    );
+  }
+
+  @override
+  Map<String, Expression> toColumns(bool nullToAbsent) {
+    final map = <String, Expression>{};
+    if (id.present) {
+      map['id'] = Variable<String>(id.value);
+    }
+    if (name.present) {
+      map['name'] = Variable<String>(name.value);
+    }
+    if (sortOrder.present) {
+      map['sort_order'] = Variable<int>(sortOrder.value);
+    }
+    if (createdAtEpochMs.present) {
+      map['created_at_epoch_ms'] = Variable<int>(createdAtEpochMs.value);
+    }
+    if (updatedAtEpochMs.present) {
+      map['updated_at_epoch_ms'] = Variable<int>(updatedAtEpochMs.value);
+    }
+    if (rowid.present) {
+      map['rowid'] = Variable<int>(rowid.value);
+    }
+    return map;
+  }
+
+  @override
+  String toString() {
+    return (StringBuffer('GlobalShortcutGroupsCompanion(')
+          ..write('id: $id, ')
+          ..write('name: $name, ')
+          ..write('sortOrder: $sortOrder, ')
+          ..write('createdAtEpochMs: $createdAtEpochMs, ')
+          ..write('updatedAtEpochMs: $updatedAtEpochMs, ')
+          ..write('rowid: $rowid')
+          ..write(')'))
+        .toString();
+  }
+}
+
+class $GlobalShortcutsTable extends GlobalShortcuts
+    with TableInfo<$GlobalShortcutsTable, GlobalShortcutRow> {
+  @override
+  final GeneratedDatabase attachedDatabase;
+  final String? _alias;
+  $GlobalShortcutsTable(this.attachedDatabase, [this._alias]);
+  static const VerificationMeta _idMeta = const VerificationMeta('id');
+  @override
+  late final GeneratedColumn<String> id = GeneratedColumn<String>(
+    'id',
+    aliasedName,
+    false,
+    type: DriftSqlType.string,
+    requiredDuringInsert: true,
+  );
+  static const VerificationMeta _groupIdMeta = const VerificationMeta(
+    'groupId',
+  );
+  @override
+  late final GeneratedColumn<String> groupId = GeneratedColumn<String>(
+    'group_id',
+    aliasedName,
+    false,
+    type: DriftSqlType.string,
+    requiredDuringInsert: true,
+    defaultConstraints: GeneratedColumn.constraintIsAlways(
+      'REFERENCES global_shortcut_groups (id) ON DELETE CASCADE',
+    ),
+  );
+  static const VerificationMeta _nameMeta = const VerificationMeta('name');
+  @override
+  late final GeneratedColumn<String> name = GeneratedColumn<String>(
+    'name',
+    aliasedName,
+    false,
+    type: DriftSqlType.string,
+    requiredDuringInsert: true,
+  );
+  static const VerificationMeta _commandMeta = const VerificationMeta(
+    'command',
+  );
+  @override
+  late final GeneratedColumn<String> command = GeneratedColumn<String>(
+    'command',
+    aliasedName,
+    false,
+    type: DriftSqlType.string,
+    requiredDuringInsert: true,
+  );
+  static const VerificationMeta _isFavoriteMeta = const VerificationMeta(
+    'isFavorite',
+  );
+  @override
+  late final GeneratedColumn<bool> isFavorite = GeneratedColumn<bool>(
+    'is_favorite',
+    aliasedName,
+    false,
+    type: DriftSqlType.bool,
+    requiredDuringInsert: false,
+    defaultConstraints: GeneratedColumn.constraintIsAlways(
+      'CHECK ("is_favorite" IN (0, 1))',
+    ),
+    defaultValue: const Constant(false),
+  );
+  static const VerificationMeta _sortOrderMeta = const VerificationMeta(
+    'sortOrder',
+  );
+  @override
+  late final GeneratedColumn<int> sortOrder = GeneratedColumn<int>(
+    'sort_order',
+    aliasedName,
+    false,
+    type: DriftSqlType.int,
+    requiredDuringInsert: true,
+  );
+  static const VerificationMeta _createdAtEpochMsMeta = const VerificationMeta(
+    'createdAtEpochMs',
+  );
+  @override
+  late final GeneratedColumn<int> createdAtEpochMs = GeneratedColumn<int>(
+    'created_at_epoch_ms',
+    aliasedName,
+    false,
+    type: DriftSqlType.int,
+    requiredDuringInsert: true,
+  );
+  static const VerificationMeta _updatedAtEpochMsMeta = const VerificationMeta(
+    'updatedAtEpochMs',
+  );
+  @override
+  late final GeneratedColumn<int> updatedAtEpochMs = GeneratedColumn<int>(
+    'updated_at_epoch_ms',
+    aliasedName,
+    false,
+    type: DriftSqlType.int,
+    requiredDuringInsert: true,
+  );
+  @override
+  List<GeneratedColumn> get $columns => [
+    id,
+    groupId,
+    name,
+    command,
+    isFavorite,
+    sortOrder,
+    createdAtEpochMs,
+    updatedAtEpochMs,
+  ];
+  @override
+  String get aliasedName => _alias ?? actualTableName;
+  @override
+  String get actualTableName => $name;
+  static const String $name = 'global_shortcuts';
+  @override
+  VerificationContext validateIntegrity(
+    Insertable<GlobalShortcutRow> instance, {
+    bool isInserting = false,
+  }) {
+    final context = VerificationContext();
+    final data = instance.toColumns(true);
+    if (data.containsKey('id')) {
+      context.handle(_idMeta, id.isAcceptableOrUnknown(data['id']!, _idMeta));
+    } else if (isInserting) {
+      context.missing(_idMeta);
+    }
+    if (data.containsKey('group_id')) {
+      context.handle(
+        _groupIdMeta,
+        groupId.isAcceptableOrUnknown(data['group_id']!, _groupIdMeta),
+      );
+    } else if (isInserting) {
+      context.missing(_groupIdMeta);
+    }
+    if (data.containsKey('name')) {
+      context.handle(
+        _nameMeta,
+        name.isAcceptableOrUnknown(data['name']!, _nameMeta),
+      );
+    } else if (isInserting) {
+      context.missing(_nameMeta);
+    }
+    if (data.containsKey('command')) {
+      context.handle(
+        _commandMeta,
+        command.isAcceptableOrUnknown(data['command']!, _commandMeta),
+      );
+    } else if (isInserting) {
+      context.missing(_commandMeta);
+    }
+    if (data.containsKey('is_favorite')) {
+      context.handle(
+        _isFavoriteMeta,
+        isFavorite.isAcceptableOrUnknown(data['is_favorite']!, _isFavoriteMeta),
+      );
+    }
+    if (data.containsKey('sort_order')) {
+      context.handle(
+        _sortOrderMeta,
+        sortOrder.isAcceptableOrUnknown(data['sort_order']!, _sortOrderMeta),
+      );
+    } else if (isInserting) {
+      context.missing(_sortOrderMeta);
+    }
+    if (data.containsKey('created_at_epoch_ms')) {
+      context.handle(
+        _createdAtEpochMsMeta,
+        createdAtEpochMs.isAcceptableOrUnknown(
+          data['created_at_epoch_ms']!,
+          _createdAtEpochMsMeta,
+        ),
+      );
+    } else if (isInserting) {
+      context.missing(_createdAtEpochMsMeta);
+    }
+    if (data.containsKey('updated_at_epoch_ms')) {
+      context.handle(
+        _updatedAtEpochMsMeta,
+        updatedAtEpochMs.isAcceptableOrUnknown(
+          data['updated_at_epoch_ms']!,
+          _updatedAtEpochMsMeta,
+        ),
+      );
+    } else if (isInserting) {
+      context.missing(_updatedAtEpochMsMeta);
+    }
+    return context;
+  }
+
+  @override
+  Set<GeneratedColumn> get $primaryKey => {id};
+  @override
+  GlobalShortcutRow map(Map<String, dynamic> data, {String? tablePrefix}) {
+    final effectivePrefix = tablePrefix != null ? '$tablePrefix.' : '';
+    return GlobalShortcutRow(
+      id: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}id'],
+      )!,
+      groupId: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}group_id'],
+      )!,
+      name: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}name'],
+      )!,
+      command: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}command'],
+      )!,
+      isFavorite: attachedDatabase.typeMapping.read(
+        DriftSqlType.bool,
+        data['${effectivePrefix}is_favorite'],
+      )!,
+      sortOrder: attachedDatabase.typeMapping.read(
+        DriftSqlType.int,
+        data['${effectivePrefix}sort_order'],
+      )!,
+      createdAtEpochMs: attachedDatabase.typeMapping.read(
+        DriftSqlType.int,
+        data['${effectivePrefix}created_at_epoch_ms'],
+      )!,
+      updatedAtEpochMs: attachedDatabase.typeMapping.read(
+        DriftSqlType.int,
+        data['${effectivePrefix}updated_at_epoch_ms'],
+      )!,
+    );
+  }
+
+  @override
+  $GlobalShortcutsTable createAlias(String alias) {
+    return $GlobalShortcutsTable(attachedDatabase, alias);
+  }
+}
+
+class GlobalShortcutRow extends DataClass
+    implements Insertable<GlobalShortcutRow> {
+  final String id;
+  final String groupId;
+  final String name;
+  final String command;
+  final bool isFavorite;
+  final int sortOrder;
+  final int createdAtEpochMs;
+  final int updatedAtEpochMs;
+  const GlobalShortcutRow({
+    required this.id,
+    required this.groupId,
+    required this.name,
+    required this.command,
+    required this.isFavorite,
+    required this.sortOrder,
+    required this.createdAtEpochMs,
+    required this.updatedAtEpochMs,
+  });
+  @override
+  Map<String, Expression> toColumns(bool nullToAbsent) {
+    final map = <String, Expression>{};
+    map['id'] = Variable<String>(id);
+    map['group_id'] = Variable<String>(groupId);
+    map['name'] = Variable<String>(name);
+    map['command'] = Variable<String>(command);
+    map['is_favorite'] = Variable<bool>(isFavorite);
+    map['sort_order'] = Variable<int>(sortOrder);
+    map['created_at_epoch_ms'] = Variable<int>(createdAtEpochMs);
+    map['updated_at_epoch_ms'] = Variable<int>(updatedAtEpochMs);
+    return map;
+  }
+
+  GlobalShortcutsCompanion toCompanion(bool nullToAbsent) {
+    return GlobalShortcutsCompanion(
+      id: Value(id),
+      groupId: Value(groupId),
+      name: Value(name),
+      command: Value(command),
+      isFavorite: Value(isFavorite),
+      sortOrder: Value(sortOrder),
+      createdAtEpochMs: Value(createdAtEpochMs),
+      updatedAtEpochMs: Value(updatedAtEpochMs),
+    );
+  }
+
+  factory GlobalShortcutRow.fromJson(
+    Map<String, dynamic> json, {
+    ValueSerializer? serializer,
+  }) {
+    serializer ??= driftRuntimeOptions.defaultSerializer;
+    return GlobalShortcutRow(
+      id: serializer.fromJson<String>(json['id']),
+      groupId: serializer.fromJson<String>(json['groupId']),
+      name: serializer.fromJson<String>(json['name']),
+      command: serializer.fromJson<String>(json['command']),
+      isFavorite: serializer.fromJson<bool>(json['isFavorite']),
+      sortOrder: serializer.fromJson<int>(json['sortOrder']),
+      createdAtEpochMs: serializer.fromJson<int>(json['createdAtEpochMs']),
+      updatedAtEpochMs: serializer.fromJson<int>(json['updatedAtEpochMs']),
+    );
+  }
+  @override
+  Map<String, dynamic> toJson({ValueSerializer? serializer}) {
+    serializer ??= driftRuntimeOptions.defaultSerializer;
+    return <String, dynamic>{
+      'id': serializer.toJson<String>(id),
+      'groupId': serializer.toJson<String>(groupId),
+      'name': serializer.toJson<String>(name),
+      'command': serializer.toJson<String>(command),
+      'isFavorite': serializer.toJson<bool>(isFavorite),
+      'sortOrder': serializer.toJson<int>(sortOrder),
+      'createdAtEpochMs': serializer.toJson<int>(createdAtEpochMs),
+      'updatedAtEpochMs': serializer.toJson<int>(updatedAtEpochMs),
+    };
+  }
+
+  GlobalShortcutRow copyWith({
+    String? id,
+    String? groupId,
+    String? name,
+    String? command,
+    bool? isFavorite,
+    int? sortOrder,
+    int? createdAtEpochMs,
+    int? updatedAtEpochMs,
+  }) => GlobalShortcutRow(
+    id: id ?? this.id,
+    groupId: groupId ?? this.groupId,
+    name: name ?? this.name,
+    command: command ?? this.command,
+    isFavorite: isFavorite ?? this.isFavorite,
+    sortOrder: sortOrder ?? this.sortOrder,
+    createdAtEpochMs: createdAtEpochMs ?? this.createdAtEpochMs,
+    updatedAtEpochMs: updatedAtEpochMs ?? this.updatedAtEpochMs,
+  );
+  GlobalShortcutRow copyWithCompanion(GlobalShortcutsCompanion data) {
+    return GlobalShortcutRow(
+      id: data.id.present ? data.id.value : this.id,
+      groupId: data.groupId.present ? data.groupId.value : this.groupId,
+      name: data.name.present ? data.name.value : this.name,
+      command: data.command.present ? data.command.value : this.command,
+      isFavorite: data.isFavorite.present
+          ? data.isFavorite.value
+          : this.isFavorite,
+      sortOrder: data.sortOrder.present ? data.sortOrder.value : this.sortOrder,
+      createdAtEpochMs: data.createdAtEpochMs.present
+          ? data.createdAtEpochMs.value
+          : this.createdAtEpochMs,
+      updatedAtEpochMs: data.updatedAtEpochMs.present
+          ? data.updatedAtEpochMs.value
+          : this.updatedAtEpochMs,
+    );
+  }
+
+  @override
+  String toString() {
+    return (StringBuffer('GlobalShortcutRow(')
+          ..write('id: $id, ')
+          ..write('groupId: $groupId, ')
+          ..write('name: $name, ')
+          ..write('command: $command, ')
+          ..write('isFavorite: $isFavorite, ')
+          ..write('sortOrder: $sortOrder, ')
+          ..write('createdAtEpochMs: $createdAtEpochMs, ')
+          ..write('updatedAtEpochMs: $updatedAtEpochMs')
+          ..write(')'))
+        .toString();
+  }
+
+  @override
+  int get hashCode => Object.hash(
+    id,
+    groupId,
+    name,
+    command,
+    isFavorite,
+    sortOrder,
+    createdAtEpochMs,
+    updatedAtEpochMs,
+  );
+  @override
+  bool operator ==(Object other) =>
+      identical(this, other) ||
+      (other is GlobalShortcutRow &&
+          other.id == this.id &&
+          other.groupId == this.groupId &&
+          other.name == this.name &&
+          other.command == this.command &&
+          other.isFavorite == this.isFavorite &&
+          other.sortOrder == this.sortOrder &&
+          other.createdAtEpochMs == this.createdAtEpochMs &&
+          other.updatedAtEpochMs == this.updatedAtEpochMs);
+}
+
+class GlobalShortcutsCompanion extends UpdateCompanion<GlobalShortcutRow> {
+  final Value<String> id;
+  final Value<String> groupId;
+  final Value<String> name;
+  final Value<String> command;
+  final Value<bool> isFavorite;
+  final Value<int> sortOrder;
+  final Value<int> createdAtEpochMs;
+  final Value<int> updatedAtEpochMs;
+  final Value<int> rowid;
+  const GlobalShortcutsCompanion({
+    this.id = const Value.absent(),
+    this.groupId = const Value.absent(),
+    this.name = const Value.absent(),
+    this.command = const Value.absent(),
+    this.isFavorite = const Value.absent(),
+    this.sortOrder = const Value.absent(),
+    this.createdAtEpochMs = const Value.absent(),
+    this.updatedAtEpochMs = const Value.absent(),
+    this.rowid = const Value.absent(),
+  });
+  GlobalShortcutsCompanion.insert({
+    required String id,
+    required String groupId,
+    required String name,
+    required String command,
+    this.isFavorite = const Value.absent(),
+    required int sortOrder,
+    required int createdAtEpochMs,
+    required int updatedAtEpochMs,
+    this.rowid = const Value.absent(),
+  }) : id = Value(id),
+       groupId = Value(groupId),
+       name = Value(name),
+       command = Value(command),
+       sortOrder = Value(sortOrder),
+       createdAtEpochMs = Value(createdAtEpochMs),
+       updatedAtEpochMs = Value(updatedAtEpochMs);
+  static Insertable<GlobalShortcutRow> custom({
+    Expression<String>? id,
+    Expression<String>? groupId,
+    Expression<String>? name,
+    Expression<String>? command,
+    Expression<bool>? isFavorite,
+    Expression<int>? sortOrder,
+    Expression<int>? createdAtEpochMs,
+    Expression<int>? updatedAtEpochMs,
+    Expression<int>? rowid,
+  }) {
+    return RawValuesInsertable({
+      if (id != null) 'id': id,
+      if (groupId != null) 'group_id': groupId,
+      if (name != null) 'name': name,
+      if (command != null) 'command': command,
+      if (isFavorite != null) 'is_favorite': isFavorite,
+      if (sortOrder != null) 'sort_order': sortOrder,
+      if (createdAtEpochMs != null) 'created_at_epoch_ms': createdAtEpochMs,
+      if (updatedAtEpochMs != null) 'updated_at_epoch_ms': updatedAtEpochMs,
+      if (rowid != null) 'rowid': rowid,
+    });
+  }
+
+  GlobalShortcutsCompanion copyWith({
+    Value<String>? id,
+    Value<String>? groupId,
+    Value<String>? name,
+    Value<String>? command,
+    Value<bool>? isFavorite,
+    Value<int>? sortOrder,
+    Value<int>? createdAtEpochMs,
+    Value<int>? updatedAtEpochMs,
+    Value<int>? rowid,
+  }) {
+    return GlobalShortcutsCompanion(
+      id: id ?? this.id,
+      groupId: groupId ?? this.groupId,
+      name: name ?? this.name,
+      command: command ?? this.command,
+      isFavorite: isFavorite ?? this.isFavorite,
+      sortOrder: sortOrder ?? this.sortOrder,
+      createdAtEpochMs: createdAtEpochMs ?? this.createdAtEpochMs,
+      updatedAtEpochMs: updatedAtEpochMs ?? this.updatedAtEpochMs,
+      rowid: rowid ?? this.rowid,
+    );
+  }
+
+  @override
+  Map<String, Expression> toColumns(bool nullToAbsent) {
+    final map = <String, Expression>{};
+    if (id.present) {
+      map['id'] = Variable<String>(id.value);
+    }
+    if (groupId.present) {
+      map['group_id'] = Variable<String>(groupId.value);
+    }
+    if (name.present) {
+      map['name'] = Variable<String>(name.value);
+    }
+    if (command.present) {
+      map['command'] = Variable<String>(command.value);
+    }
+    if (isFavorite.present) {
+      map['is_favorite'] = Variable<bool>(isFavorite.value);
+    }
+    if (sortOrder.present) {
+      map['sort_order'] = Variable<int>(sortOrder.value);
+    }
+    if (createdAtEpochMs.present) {
+      map['created_at_epoch_ms'] = Variable<int>(createdAtEpochMs.value);
+    }
+    if (updatedAtEpochMs.present) {
+      map['updated_at_epoch_ms'] = Variable<int>(updatedAtEpochMs.value);
+    }
+    if (rowid.present) {
+      map['rowid'] = Variable<int>(rowid.value);
+    }
+    return map;
+  }
+
+  @override
+  String toString() {
+    return (StringBuffer('GlobalShortcutsCompanion(')
+          ..write('id: $id, ')
+          ..write('groupId: $groupId, ')
+          ..write('name: $name, ')
+          ..write('command: $command, ')
+          ..write('isFavorite: $isFavorite, ')
+          ..write('sortOrder: $sortOrder, ')
+          ..write('createdAtEpochMs: $createdAtEpochMs, ')
+          ..write('updatedAtEpochMs: $updatedAtEpochMs, ')
+          ..write('rowid: $rowid')
+          ..write(')'))
+        .toString();
+  }
+}
+
+class $ProjectCommandHistoryEntriesTable extends ProjectCommandHistoryEntries
+    with
+        TableInfo<
+          $ProjectCommandHistoryEntriesTable,
+          ProjectCommandHistoryRow
+        > {
+  @override
+  final GeneratedDatabase attachedDatabase;
+  final String? _alias;
+  $ProjectCommandHistoryEntriesTable(this.attachedDatabase, [this._alias]);
+  static const VerificationMeta _idMeta = const VerificationMeta('id');
+  @override
+  late final GeneratedColumn<String> id = GeneratedColumn<String>(
+    'id',
+    aliasedName,
+    false,
+    type: DriftSqlType.string,
+    requiredDuringInsert: true,
+  );
+  static const VerificationMeta _projectIdMeta = const VerificationMeta(
+    'projectId',
+  );
+  @override
+  late final GeneratedColumn<String> projectId = GeneratedColumn<String>(
+    'project_id',
+    aliasedName,
+    false,
+    type: DriftSqlType.string,
+    requiredDuringInsert: true,
+    defaultConstraints: GeneratedColumn.constraintIsAlways(
+      'REFERENCES projects (id) ON DELETE CASCADE',
+    ),
+  );
+  static const VerificationMeta _commandMeta = const VerificationMeta(
+    'command',
+  );
+  @override
+  late final GeneratedColumn<String> command = GeneratedColumn<String>(
+    'command',
+    aliasedName,
+    false,
+    type: DriftSqlType.string,
+    requiredDuringInsert: true,
+  );
+  static const VerificationMeta _createdAtEpochMsMeta = const VerificationMeta(
+    'createdAtEpochMs',
+  );
+  @override
+  late final GeneratedColumn<int> createdAtEpochMs = GeneratedColumn<int>(
+    'created_at_epoch_ms',
+    aliasedName,
+    false,
+    type: DriftSqlType.int,
+    requiredDuringInsert: true,
+  );
+  @override
+  List<GeneratedColumn> get $columns => [
+    id,
+    projectId,
+    command,
+    createdAtEpochMs,
+  ];
+  @override
+  String get aliasedName => _alias ?? actualTableName;
+  @override
+  String get actualTableName => $name;
+  static const String $name = 'project_command_history_entries';
+  @override
+  VerificationContext validateIntegrity(
+    Insertable<ProjectCommandHistoryRow> instance, {
+    bool isInserting = false,
+  }) {
+    final context = VerificationContext();
+    final data = instance.toColumns(true);
+    if (data.containsKey('id')) {
+      context.handle(_idMeta, id.isAcceptableOrUnknown(data['id']!, _idMeta));
+    } else if (isInserting) {
+      context.missing(_idMeta);
+    }
+    if (data.containsKey('project_id')) {
+      context.handle(
+        _projectIdMeta,
+        projectId.isAcceptableOrUnknown(data['project_id']!, _projectIdMeta),
+      );
+    } else if (isInserting) {
+      context.missing(_projectIdMeta);
+    }
+    if (data.containsKey('command')) {
+      context.handle(
+        _commandMeta,
+        command.isAcceptableOrUnknown(data['command']!, _commandMeta),
+      );
+    } else if (isInserting) {
+      context.missing(_commandMeta);
+    }
+    if (data.containsKey('created_at_epoch_ms')) {
+      context.handle(
+        _createdAtEpochMsMeta,
+        createdAtEpochMs.isAcceptableOrUnknown(
+          data['created_at_epoch_ms']!,
+          _createdAtEpochMsMeta,
+        ),
+      );
+    } else if (isInserting) {
+      context.missing(_createdAtEpochMsMeta);
+    }
+    return context;
+  }
+
+  @override
+  Set<GeneratedColumn> get $primaryKey => {id};
+  @override
+  ProjectCommandHistoryRow map(
+    Map<String, dynamic> data, {
+    String? tablePrefix,
+  }) {
+    final effectivePrefix = tablePrefix != null ? '$tablePrefix.' : '';
+    return ProjectCommandHistoryRow(
+      id: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}id'],
+      )!,
+      projectId: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}project_id'],
+      )!,
+      command: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}command'],
+      )!,
+      createdAtEpochMs: attachedDatabase.typeMapping.read(
+        DriftSqlType.int,
+        data['${effectivePrefix}created_at_epoch_ms'],
+      )!,
+    );
+  }
+
+  @override
+  $ProjectCommandHistoryEntriesTable createAlias(String alias) {
+    return $ProjectCommandHistoryEntriesTable(attachedDatabase, alias);
+  }
+}
+
+class ProjectCommandHistoryRow extends DataClass
+    implements Insertable<ProjectCommandHistoryRow> {
+  final String id;
+  final String projectId;
+  final String command;
+  final int createdAtEpochMs;
+  const ProjectCommandHistoryRow({
+    required this.id,
+    required this.projectId,
+    required this.command,
+    required this.createdAtEpochMs,
+  });
+  @override
+  Map<String, Expression> toColumns(bool nullToAbsent) {
+    final map = <String, Expression>{};
+    map['id'] = Variable<String>(id);
+    map['project_id'] = Variable<String>(projectId);
+    map['command'] = Variable<String>(command);
+    map['created_at_epoch_ms'] = Variable<int>(createdAtEpochMs);
+    return map;
+  }
+
+  ProjectCommandHistoryEntriesCompanion toCompanion(bool nullToAbsent) {
+    return ProjectCommandHistoryEntriesCompanion(
+      id: Value(id),
+      projectId: Value(projectId),
+      command: Value(command),
+      createdAtEpochMs: Value(createdAtEpochMs),
+    );
+  }
+
+  factory ProjectCommandHistoryRow.fromJson(
+    Map<String, dynamic> json, {
+    ValueSerializer? serializer,
+  }) {
+    serializer ??= driftRuntimeOptions.defaultSerializer;
+    return ProjectCommandHistoryRow(
+      id: serializer.fromJson<String>(json['id']),
+      projectId: serializer.fromJson<String>(json['projectId']),
+      command: serializer.fromJson<String>(json['command']),
+      createdAtEpochMs: serializer.fromJson<int>(json['createdAtEpochMs']),
+    );
+  }
+  @override
+  Map<String, dynamic> toJson({ValueSerializer? serializer}) {
+    serializer ??= driftRuntimeOptions.defaultSerializer;
+    return <String, dynamic>{
+      'id': serializer.toJson<String>(id),
+      'projectId': serializer.toJson<String>(projectId),
+      'command': serializer.toJson<String>(command),
+      'createdAtEpochMs': serializer.toJson<int>(createdAtEpochMs),
+    };
+  }
+
+  ProjectCommandHistoryRow copyWith({
+    String? id,
+    String? projectId,
+    String? command,
+    int? createdAtEpochMs,
+  }) => ProjectCommandHistoryRow(
+    id: id ?? this.id,
+    projectId: projectId ?? this.projectId,
+    command: command ?? this.command,
+    createdAtEpochMs: createdAtEpochMs ?? this.createdAtEpochMs,
+  );
+  ProjectCommandHistoryRow copyWithCompanion(
+    ProjectCommandHistoryEntriesCompanion data,
+  ) {
+    return ProjectCommandHistoryRow(
+      id: data.id.present ? data.id.value : this.id,
+      projectId: data.projectId.present ? data.projectId.value : this.projectId,
+      command: data.command.present ? data.command.value : this.command,
+      createdAtEpochMs: data.createdAtEpochMs.present
+          ? data.createdAtEpochMs.value
+          : this.createdAtEpochMs,
+    );
+  }
+
+  @override
+  String toString() {
+    return (StringBuffer('ProjectCommandHistoryRow(')
+          ..write('id: $id, ')
+          ..write('projectId: $projectId, ')
+          ..write('command: $command, ')
+          ..write('createdAtEpochMs: $createdAtEpochMs')
+          ..write(')'))
+        .toString();
+  }
+
+  @override
+  int get hashCode => Object.hash(id, projectId, command, createdAtEpochMs);
+  @override
+  bool operator ==(Object other) =>
+      identical(this, other) ||
+      (other is ProjectCommandHistoryRow &&
+          other.id == this.id &&
+          other.projectId == this.projectId &&
+          other.command == this.command &&
+          other.createdAtEpochMs == this.createdAtEpochMs);
+}
+
+class ProjectCommandHistoryEntriesCompanion
+    extends UpdateCompanion<ProjectCommandHistoryRow> {
+  final Value<String> id;
+  final Value<String> projectId;
+  final Value<String> command;
+  final Value<int> createdAtEpochMs;
+  final Value<int> rowid;
+  const ProjectCommandHistoryEntriesCompanion({
+    this.id = const Value.absent(),
+    this.projectId = const Value.absent(),
+    this.command = const Value.absent(),
+    this.createdAtEpochMs = const Value.absent(),
+    this.rowid = const Value.absent(),
+  });
+  ProjectCommandHistoryEntriesCompanion.insert({
+    required String id,
+    required String projectId,
+    required String command,
+    required int createdAtEpochMs,
+    this.rowid = const Value.absent(),
+  }) : id = Value(id),
+       projectId = Value(projectId),
+       command = Value(command),
+       createdAtEpochMs = Value(createdAtEpochMs);
+  static Insertable<ProjectCommandHistoryRow> custom({
+    Expression<String>? id,
+    Expression<String>? projectId,
+    Expression<String>? command,
+    Expression<int>? createdAtEpochMs,
+    Expression<int>? rowid,
+  }) {
+    return RawValuesInsertable({
+      if (id != null) 'id': id,
+      if (projectId != null) 'project_id': projectId,
+      if (command != null) 'command': command,
+      if (createdAtEpochMs != null) 'created_at_epoch_ms': createdAtEpochMs,
+      if (rowid != null) 'rowid': rowid,
+    });
+  }
+
+  ProjectCommandHistoryEntriesCompanion copyWith({
+    Value<String>? id,
+    Value<String>? projectId,
+    Value<String>? command,
+    Value<int>? createdAtEpochMs,
+    Value<int>? rowid,
+  }) {
+    return ProjectCommandHistoryEntriesCompanion(
+      id: id ?? this.id,
+      projectId: projectId ?? this.projectId,
+      command: command ?? this.command,
+      createdAtEpochMs: createdAtEpochMs ?? this.createdAtEpochMs,
+      rowid: rowid ?? this.rowid,
+    );
+  }
+
+  @override
+  Map<String, Expression> toColumns(bool nullToAbsent) {
+    final map = <String, Expression>{};
+    if (id.present) {
+      map['id'] = Variable<String>(id.value);
+    }
+    if (projectId.present) {
+      map['project_id'] = Variable<String>(projectId.value);
+    }
+    if (command.present) {
+      map['command'] = Variable<String>(command.value);
+    }
+    if (createdAtEpochMs.present) {
+      map['created_at_epoch_ms'] = Variable<int>(createdAtEpochMs.value);
+    }
+    if (rowid.present) {
+      map['rowid'] = Variable<int>(rowid.value);
+    }
+    return map;
+  }
+
+  @override
+  String toString() {
+    return (StringBuffer('ProjectCommandHistoryEntriesCompanion(')
+          ..write('id: $id, ')
+          ..write('projectId: $projectId, ')
+          ..write('command: $command, ')
+          ..write('createdAtEpochMs: $createdAtEpochMs, ')
+          ..write('rowid: $rowid')
+          ..write(')'))
+        .toString();
+  }
+}
+
 abstract class _$AppDatabase extends GeneratedDatabase {
   _$AppDatabase(QueryExecutor e) : super(e);
   $AppDatabaseManager get managers => $AppDatabaseManager(this);
@@ -7159,6 +8393,13 @@ abstract class _$AppDatabase extends GeneratedDatabase {
   late final $TemplateShortcutsTable templateShortcuts =
       $TemplateShortcutsTable(this);
   late final $TerminalTabsTable terminalTabs = $TerminalTabsTable(this);
+  late final $GlobalShortcutGroupsTable globalShortcutGroups =
+      $GlobalShortcutGroupsTable(this);
+  late final $GlobalShortcutsTable globalShortcuts = $GlobalShortcutsTable(
+    this,
+  );
+  late final $ProjectCommandHistoryEntriesTable projectCommandHistoryEntries =
+      $ProjectCommandHistoryEntriesTable(this);
   @override
   Iterable<TableInfo<Table, Object?>> get allTables =>
       allSchemaEntities.whereType<TableInfo<Table, Object?>>();
@@ -7180,6 +8421,9 @@ abstract class _$AppDatabase extends GeneratedDatabase {
     templateShortcutGroups,
     templateShortcuts,
     terminalTabs,
+    globalShortcutGroups,
+    globalShortcuts,
+    projectCommandHistoryEntries,
   ];
   @override
   StreamQueryUpdateRules get streamUpdateRules => const StreamQueryUpdateRules([
@@ -7282,6 +8526,22 @@ abstract class _$AppDatabase extends GeneratedDatabase {
         limitUpdateKind: UpdateKind.delete,
       ),
       result: [TableUpdate('terminal_tabs', kind: UpdateKind.delete)],
+    ),
+    WritePropagation(
+      on: TableUpdateQuery.onTableName(
+        'global_shortcut_groups',
+        limitUpdateKind: UpdateKind.delete,
+      ),
+      result: [TableUpdate('global_shortcuts', kind: UpdateKind.delete)],
+    ),
+    WritePropagation(
+      on: TableUpdateQuery.onTableName(
+        'projects',
+        limitUpdateKind: UpdateKind.delete,
+      ),
+      result: [
+        TableUpdate('project_command_history_entries', kind: UpdateKind.delete),
+      ],
     ),
   ]);
 }
@@ -10291,6 +11551,31 @@ final class $$ProjectsTableReferences
       manager.$state.copyWith(prefetchedData: cache),
     );
   }
+
+  static MultiTypedResultKey<
+    $ProjectCommandHistoryEntriesTable,
+    List<ProjectCommandHistoryRow>
+  >
+  _projectCommandHistoryEntriesRefsTable(_$AppDatabase db) =>
+      MultiTypedResultKey.fromTable(
+        db.projectCommandHistoryEntries,
+        aliasName: 'projects__id__project_command_history_entries__project_id',
+      );
+
+  $$ProjectCommandHistoryEntriesTableProcessedTableManager
+  get projectCommandHistoryEntriesRefs {
+    final manager = $$ProjectCommandHistoryEntriesTableTableManager(
+      $_db,
+      $_db.projectCommandHistoryEntries,
+    ).filter((f) => f.projectId.id.sqlEquals($_itemColumn<String>('id')!));
+
+    final cache = $_typedResult.readTableOrNull(
+      _projectCommandHistoryEntriesRefsTable($_db),
+    );
+    return ProcessedTableManager(
+      manager.$state.copyWith(prefetchedData: cache),
+    );
+  }
 }
 
 class $$ProjectsTableFilterComposer
@@ -10487,6 +11772,35 @@ class $$ProjectsTableFilterComposer
                 $removeJoinBuilderFromRootComposer,
           ),
     );
+    return f(composer);
+  }
+
+  Expression<bool> projectCommandHistoryEntriesRefs(
+    Expression<bool> Function(
+      $$ProjectCommandHistoryEntriesTableFilterComposer f,
+    )
+    f,
+  ) {
+    final $$ProjectCommandHistoryEntriesTableFilterComposer composer =
+        $composerBuilder(
+          composer: this,
+          getCurrentColumn: (t) => t.id,
+          referencedTable: $db.projectCommandHistoryEntries,
+          getReferencedColumn: (t) => t.projectId,
+          builder:
+              (
+                joinBuilder, {
+                $addJoinBuilderToRootComposer,
+                $removeJoinBuilderFromRootComposer,
+              }) => $$ProjectCommandHistoryEntriesTableFilterComposer(
+                $db: $db,
+                $table: $db.projectCommandHistoryEntries,
+                $addJoinBuilderToRootComposer: $addJoinBuilderToRootComposer,
+                joinBuilder: joinBuilder,
+                $removeJoinBuilderFromRootComposer:
+                    $removeJoinBuilderFromRootComposer,
+              ),
+        );
     return f(composer);
   }
 }
@@ -10780,6 +12094,35 @@ class $$ProjectsTableAnnotationComposer
     );
     return f(composer);
   }
+
+  Expression<T> projectCommandHistoryEntriesRefs<T extends Object>(
+    Expression<T> Function(
+      $$ProjectCommandHistoryEntriesTableAnnotationComposer a,
+    )
+    f,
+  ) {
+    final $$ProjectCommandHistoryEntriesTableAnnotationComposer composer =
+        $composerBuilder(
+          composer: this,
+          getCurrentColumn: (t) => t.id,
+          referencedTable: $db.projectCommandHistoryEntries,
+          getReferencedColumn: (t) => t.projectId,
+          builder:
+              (
+                joinBuilder, {
+                $addJoinBuilderToRootComposer,
+                $removeJoinBuilderFromRootComposer,
+              }) => $$ProjectCommandHistoryEntriesTableAnnotationComposer(
+                $db: $db,
+                $table: $db.projectCommandHistoryEntries,
+                $addJoinBuilderToRootComposer: $addJoinBuilderToRootComposer,
+                joinBuilder: joinBuilder,
+                $removeJoinBuilderFromRootComposer:
+                    $removeJoinBuilderFromRootComposer,
+              ),
+        );
+    return f(composer);
+  }
 }
 
 class $$ProjectsTableTableManager
@@ -10802,6 +12145,7 @@ class $$ProjectsTableTableManager
             bool projectShortcutGroupsRefs,
             bool projectShortcutsRefs,
             bool terminalTabsRefs,
+            bool projectCommandHistoryEntriesRefs,
           })
         > {
   $$ProjectsTableTableManager(_$AppDatabase db, $ProjectsTable table)
@@ -10883,6 +12227,7 @@ class $$ProjectsTableTableManager
                 projectShortcutGroupsRefs = false,
                 projectShortcutsRefs = false,
                 terminalTabsRefs = false,
+                projectCommandHistoryEntriesRefs = false,
               }) {
                 return PrefetchHooks(
                   db: db,
@@ -10891,6 +12236,8 @@ class $$ProjectsTableTableManager
                     if (projectShortcutGroupsRefs) db.projectShortcutGroups,
                     if (projectShortcutsRefs) db.projectShortcuts,
                     if (terminalTabsRefs) db.terminalTabs,
+                    if (projectCommandHistoryEntriesRefs)
+                      db.projectCommandHistoryEntries,
                   ],
                   addJoins:
                       <
@@ -11015,6 +12362,26 @@ class $$ProjectsTableTableManager
                           referencedColumn: 'project_id',
                           typedResults: items,
                         ),
+                      if (projectCommandHistoryEntriesRefs)
+                        await $_getPrefetchedDataByColumns<
+                          ProjectRow,
+                          $ProjectsTable,
+                          ProjectCommandHistoryRow,
+                          $ProjectCommandHistoryEntriesTable
+                        >(
+                          currentTable: table,
+                          referencedTable: $$ProjectsTableReferences
+                              ._projectCommandHistoryEntriesRefsTable(db),
+                          managerFromTypedResult: (p0) =>
+                              $$ProjectsTableReferences(
+                                db,
+                                table,
+                                p0,
+                              ).projectCommandHistoryEntriesRefs,
+                          currentColumn: 'id',
+                          referencedColumn: 'project_id',
+                          typedResults: items,
+                        ),
                     ];
                   },
                 );
@@ -11042,6 +12409,7 @@ typedef $$ProjectsTableProcessedTableManager =
         bool projectShortcutGroupsRefs,
         bool projectShortcutsRefs,
         bool terminalTabsRefs,
+        bool projectCommandHistoryEntriesRefs,
       })
     >;
 typedef $$ProjectNotesTableCreateCompanionBuilder =
@@ -14014,6 +15382,1054 @@ typedef $$TerminalTabsTableProcessedTableManager =
       TerminalTabRow,
       PrefetchHooks Function({bool projectId})
     >;
+typedef $$GlobalShortcutGroupsTableCreateCompanionBuilder =
+    GlobalShortcutGroupsCompanion Function({
+      required String id,
+      required String name,
+      required int sortOrder,
+      required int createdAtEpochMs,
+      required int updatedAtEpochMs,
+      Value<int> rowid,
+    });
+typedef $$GlobalShortcutGroupsTableUpdateCompanionBuilder =
+    GlobalShortcutGroupsCompanion Function({
+      Value<String> id,
+      Value<String> name,
+      Value<int> sortOrder,
+      Value<int> createdAtEpochMs,
+      Value<int> updatedAtEpochMs,
+      Value<int> rowid,
+    });
+
+final class $$GlobalShortcutGroupsTableReferences
+    extends
+        BaseReferences<
+          _$AppDatabase,
+          $GlobalShortcutGroupsTable,
+          GlobalShortcutGroupRow
+        > {
+  $$GlobalShortcutGroupsTableReferences(
+    super.$_db,
+    super.$_table,
+    super.$_typedResult,
+  );
+
+  static MultiTypedResultKey<$GlobalShortcutsTable, List<GlobalShortcutRow>>
+  _globalShortcutsRefsTable(_$AppDatabase db) => MultiTypedResultKey.fromTable(
+    db.globalShortcuts,
+    aliasName: 'global_shortcut_groups__id__global_shortcuts__group_id',
+  );
+
+  $$GlobalShortcutsTableProcessedTableManager get globalShortcutsRefs {
+    final manager = $$GlobalShortcutsTableTableManager(
+      $_db,
+      $_db.globalShortcuts,
+    ).filter((f) => f.groupId.id.sqlEquals($_itemColumn<String>('id')!));
+
+    final cache = $_typedResult.readTableOrNull(
+      _globalShortcutsRefsTable($_db),
+    );
+    return ProcessedTableManager(
+      manager.$state.copyWith(prefetchedData: cache),
+    );
+  }
+}
+
+class $$GlobalShortcutGroupsTableFilterComposer
+    extends Composer<_$AppDatabase, $GlobalShortcutGroupsTable> {
+  $$GlobalShortcutGroupsTableFilterComposer({
+    required super.$db,
+    required super.$table,
+    super.joinBuilder,
+    super.$addJoinBuilderToRootComposer,
+    super.$removeJoinBuilderFromRootComposer,
+  });
+  ColumnFilters<String> get id => $composableBuilder(
+    column: $table.id,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<String> get name => $composableBuilder(
+    column: $table.name,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<int> get sortOrder => $composableBuilder(
+    column: $table.sortOrder,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<int> get createdAtEpochMs => $composableBuilder(
+    column: $table.createdAtEpochMs,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<int> get updatedAtEpochMs => $composableBuilder(
+    column: $table.updatedAtEpochMs,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  Expression<bool> globalShortcutsRefs(
+    Expression<bool> Function($$GlobalShortcutsTableFilterComposer f) f,
+  ) {
+    final $$GlobalShortcutsTableFilterComposer composer = $composerBuilder(
+      composer: this,
+      getCurrentColumn: (t) => t.id,
+      referencedTable: $db.globalShortcuts,
+      getReferencedColumn: (t) => t.groupId,
+      builder:
+          (
+            joinBuilder, {
+            $addJoinBuilderToRootComposer,
+            $removeJoinBuilderFromRootComposer,
+          }) => $$GlobalShortcutsTableFilterComposer(
+            $db: $db,
+            $table: $db.globalShortcuts,
+            $addJoinBuilderToRootComposer: $addJoinBuilderToRootComposer,
+            joinBuilder: joinBuilder,
+            $removeJoinBuilderFromRootComposer:
+                $removeJoinBuilderFromRootComposer,
+          ),
+    );
+    return f(composer);
+  }
+}
+
+class $$GlobalShortcutGroupsTableOrderingComposer
+    extends Composer<_$AppDatabase, $GlobalShortcutGroupsTable> {
+  $$GlobalShortcutGroupsTableOrderingComposer({
+    required super.$db,
+    required super.$table,
+    super.joinBuilder,
+    super.$addJoinBuilderToRootComposer,
+    super.$removeJoinBuilderFromRootComposer,
+  });
+  ColumnOrderings<String> get id => $composableBuilder(
+    column: $table.id,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<String> get name => $composableBuilder(
+    column: $table.name,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<int> get sortOrder => $composableBuilder(
+    column: $table.sortOrder,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<int> get createdAtEpochMs => $composableBuilder(
+    column: $table.createdAtEpochMs,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<int> get updatedAtEpochMs => $composableBuilder(
+    column: $table.updatedAtEpochMs,
+    builder: (column) => ColumnOrderings(column),
+  );
+}
+
+class $$GlobalShortcutGroupsTableAnnotationComposer
+    extends Composer<_$AppDatabase, $GlobalShortcutGroupsTable> {
+  $$GlobalShortcutGroupsTableAnnotationComposer({
+    required super.$db,
+    required super.$table,
+    super.joinBuilder,
+    super.$addJoinBuilderToRootComposer,
+    super.$removeJoinBuilderFromRootComposer,
+  });
+  GeneratedColumn<String> get id =>
+      $composableBuilder(column: $table.id, builder: (column) => column);
+
+  GeneratedColumn<String> get name =>
+      $composableBuilder(column: $table.name, builder: (column) => column);
+
+  GeneratedColumn<int> get sortOrder =>
+      $composableBuilder(column: $table.sortOrder, builder: (column) => column);
+
+  GeneratedColumn<int> get createdAtEpochMs => $composableBuilder(
+    column: $table.createdAtEpochMs,
+    builder: (column) => column,
+  );
+
+  GeneratedColumn<int> get updatedAtEpochMs => $composableBuilder(
+    column: $table.updatedAtEpochMs,
+    builder: (column) => column,
+  );
+
+  Expression<T> globalShortcutsRefs<T extends Object>(
+    Expression<T> Function($$GlobalShortcutsTableAnnotationComposer a) f,
+  ) {
+    final $$GlobalShortcutsTableAnnotationComposer composer = $composerBuilder(
+      composer: this,
+      getCurrentColumn: (t) => t.id,
+      referencedTable: $db.globalShortcuts,
+      getReferencedColumn: (t) => t.groupId,
+      builder:
+          (
+            joinBuilder, {
+            $addJoinBuilderToRootComposer,
+            $removeJoinBuilderFromRootComposer,
+          }) => $$GlobalShortcutsTableAnnotationComposer(
+            $db: $db,
+            $table: $db.globalShortcuts,
+            $addJoinBuilderToRootComposer: $addJoinBuilderToRootComposer,
+            joinBuilder: joinBuilder,
+            $removeJoinBuilderFromRootComposer:
+                $removeJoinBuilderFromRootComposer,
+          ),
+    );
+    return f(composer);
+  }
+}
+
+class $$GlobalShortcutGroupsTableTableManager
+    extends
+        RootTableManager<
+          _$AppDatabase,
+          $GlobalShortcutGroupsTable,
+          GlobalShortcutGroupRow,
+          $$GlobalShortcutGroupsTableFilterComposer,
+          $$GlobalShortcutGroupsTableOrderingComposer,
+          $$GlobalShortcutGroupsTableAnnotationComposer,
+          $$GlobalShortcutGroupsTableCreateCompanionBuilder,
+          $$GlobalShortcutGroupsTableUpdateCompanionBuilder,
+          (GlobalShortcutGroupRow, $$GlobalShortcutGroupsTableReferences),
+          GlobalShortcutGroupRow,
+          PrefetchHooks Function({bool globalShortcutsRefs})
+        > {
+  $$GlobalShortcutGroupsTableTableManager(
+    _$AppDatabase db,
+    $GlobalShortcutGroupsTable table,
+  ) : super(
+        TableManagerState(
+          db: db,
+          table: table,
+          createFilteringComposer: () =>
+              $$GlobalShortcutGroupsTableFilterComposer($db: db, $table: table),
+          createOrderingComposer: () =>
+              $$GlobalShortcutGroupsTableOrderingComposer(
+                $db: db,
+                $table: table,
+              ),
+          createComputedFieldComposer: () =>
+              $$GlobalShortcutGroupsTableAnnotationComposer(
+                $db: db,
+                $table: table,
+              ),
+          updateCompanionCallback:
+              ({
+                Value<String> id = const Value.absent(),
+                Value<String> name = const Value.absent(),
+                Value<int> sortOrder = const Value.absent(),
+                Value<int> createdAtEpochMs = const Value.absent(),
+                Value<int> updatedAtEpochMs = const Value.absent(),
+                Value<int> rowid = const Value.absent(),
+              }) => GlobalShortcutGroupsCompanion(
+                id: id,
+                name: name,
+                sortOrder: sortOrder,
+                createdAtEpochMs: createdAtEpochMs,
+                updatedAtEpochMs: updatedAtEpochMs,
+                rowid: rowid,
+              ),
+          createCompanionCallback:
+              ({
+                required String id,
+                required String name,
+                required int sortOrder,
+                required int createdAtEpochMs,
+                required int updatedAtEpochMs,
+                Value<int> rowid = const Value.absent(),
+              }) => GlobalShortcutGroupsCompanion.insert(
+                id: id,
+                name: name,
+                sortOrder: sortOrder,
+                createdAtEpochMs: createdAtEpochMs,
+                updatedAtEpochMs: updatedAtEpochMs,
+                rowid: rowid,
+              ),
+          withReferenceMapper: (p0) => p0
+              .map(
+                (e) => (
+                  e.readTable<
+                    $GlobalShortcutGroupsTable,
+                    GlobalShortcutGroupRow
+                  >(table),
+                  $$GlobalShortcutGroupsTableReferences(db, table, e),
+                ),
+              )
+              .toList(),
+          prefetchHooksCallback: ({globalShortcutsRefs = false}) {
+            return PrefetchHooks(
+              db: db,
+              explicitlyWatchedTables: [
+                if (globalShortcutsRefs) db.globalShortcuts,
+              ],
+              addJoins: null,
+              getPrefetchedDataCallback: (items) async {
+                return [
+                  if (globalShortcutsRefs)
+                    await $_getPrefetchedDataByColumns<
+                      GlobalShortcutGroupRow,
+                      $GlobalShortcutGroupsTable,
+                      GlobalShortcutRow,
+                      $GlobalShortcutsTable
+                    >(
+                      currentTable: table,
+                      referencedTable: $$GlobalShortcutGroupsTableReferences
+                          ._globalShortcutsRefsTable(db),
+                      managerFromTypedResult: (p0) =>
+                          $$GlobalShortcutGroupsTableReferences(
+                            db,
+                            table,
+                            p0,
+                          ).globalShortcutsRefs,
+                      currentColumn: 'id',
+                      referencedColumn: 'group_id',
+                      typedResults: items,
+                    ),
+                ];
+              },
+            );
+          },
+        ),
+      );
+}
+
+typedef $$GlobalShortcutGroupsTableProcessedTableManager =
+    ProcessedTableManager<
+      _$AppDatabase,
+      $GlobalShortcutGroupsTable,
+      GlobalShortcutGroupRow,
+      $$GlobalShortcutGroupsTableFilterComposer,
+      $$GlobalShortcutGroupsTableOrderingComposer,
+      $$GlobalShortcutGroupsTableAnnotationComposer,
+      $$GlobalShortcutGroupsTableCreateCompanionBuilder,
+      $$GlobalShortcutGroupsTableUpdateCompanionBuilder,
+      (GlobalShortcutGroupRow, $$GlobalShortcutGroupsTableReferences),
+      GlobalShortcutGroupRow,
+      PrefetchHooks Function({bool globalShortcutsRefs})
+    >;
+typedef $$GlobalShortcutsTableCreateCompanionBuilder =
+    GlobalShortcutsCompanion Function({
+      required String id,
+      required String groupId,
+      required String name,
+      required String command,
+      Value<bool> isFavorite,
+      required int sortOrder,
+      required int createdAtEpochMs,
+      required int updatedAtEpochMs,
+      Value<int> rowid,
+    });
+typedef $$GlobalShortcutsTableUpdateCompanionBuilder =
+    GlobalShortcutsCompanion Function({
+      Value<String> id,
+      Value<String> groupId,
+      Value<String> name,
+      Value<String> command,
+      Value<bool> isFavorite,
+      Value<int> sortOrder,
+      Value<int> createdAtEpochMs,
+      Value<int> updatedAtEpochMs,
+      Value<int> rowid,
+    });
+
+final class $$GlobalShortcutsTableReferences
+    extends
+        BaseReferences<
+          _$AppDatabase,
+          $GlobalShortcutsTable,
+          GlobalShortcutRow
+        > {
+  $$GlobalShortcutsTableReferences(
+    super.$_db,
+    super.$_table,
+    super.$_typedResult,
+  );
+
+  static $GlobalShortcutGroupsTable _groupIdTable(_$AppDatabase db) => db
+      .globalShortcutGroups
+      .createAlias('global_shortcuts__group_id__global_shortcut_groups__id');
+
+  $$GlobalShortcutGroupsTableProcessedTableManager get groupId {
+    final $_column = $_itemColumn<String>('group_id')!;
+
+    final manager = $$GlobalShortcutGroupsTableTableManager(
+      $_db,
+      $_db.globalShortcutGroups,
+    ).filter((f) => f.id.sqlEquals($_column));
+    final item = $_typedResult.readTableOrNull(_groupIdTable($_db));
+    if (item == null) return manager;
+    return ProcessedTableManager(
+      manager.$state.copyWith(prefetchedData: [item]),
+    );
+  }
+}
+
+class $$GlobalShortcutsTableFilterComposer
+    extends Composer<_$AppDatabase, $GlobalShortcutsTable> {
+  $$GlobalShortcutsTableFilterComposer({
+    required super.$db,
+    required super.$table,
+    super.joinBuilder,
+    super.$addJoinBuilderToRootComposer,
+    super.$removeJoinBuilderFromRootComposer,
+  });
+  ColumnFilters<String> get id => $composableBuilder(
+    column: $table.id,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<String> get name => $composableBuilder(
+    column: $table.name,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<String> get command => $composableBuilder(
+    column: $table.command,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<bool> get isFavorite => $composableBuilder(
+    column: $table.isFavorite,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<int> get sortOrder => $composableBuilder(
+    column: $table.sortOrder,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<int> get createdAtEpochMs => $composableBuilder(
+    column: $table.createdAtEpochMs,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<int> get updatedAtEpochMs => $composableBuilder(
+    column: $table.updatedAtEpochMs,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  $$GlobalShortcutGroupsTableFilterComposer get groupId {
+    final $$GlobalShortcutGroupsTableFilterComposer composer = $composerBuilder(
+      composer: this,
+      getCurrentColumn: (t) => t.groupId,
+      referencedTable: $db.globalShortcutGroups,
+      getReferencedColumn: (t) => t.id,
+      builder:
+          (
+            joinBuilder, {
+            $addJoinBuilderToRootComposer,
+            $removeJoinBuilderFromRootComposer,
+          }) => $$GlobalShortcutGroupsTableFilterComposer(
+            $db: $db,
+            $table: $db.globalShortcutGroups,
+            $addJoinBuilderToRootComposer: $addJoinBuilderToRootComposer,
+            joinBuilder: joinBuilder,
+            $removeJoinBuilderFromRootComposer:
+                $removeJoinBuilderFromRootComposer,
+          ),
+    );
+    return composer;
+  }
+}
+
+class $$GlobalShortcutsTableOrderingComposer
+    extends Composer<_$AppDatabase, $GlobalShortcutsTable> {
+  $$GlobalShortcutsTableOrderingComposer({
+    required super.$db,
+    required super.$table,
+    super.joinBuilder,
+    super.$addJoinBuilderToRootComposer,
+    super.$removeJoinBuilderFromRootComposer,
+  });
+  ColumnOrderings<String> get id => $composableBuilder(
+    column: $table.id,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<String> get name => $composableBuilder(
+    column: $table.name,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<String> get command => $composableBuilder(
+    column: $table.command,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<bool> get isFavorite => $composableBuilder(
+    column: $table.isFavorite,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<int> get sortOrder => $composableBuilder(
+    column: $table.sortOrder,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<int> get createdAtEpochMs => $composableBuilder(
+    column: $table.createdAtEpochMs,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<int> get updatedAtEpochMs => $composableBuilder(
+    column: $table.updatedAtEpochMs,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  $$GlobalShortcutGroupsTableOrderingComposer get groupId {
+    final $$GlobalShortcutGroupsTableOrderingComposer composer =
+        $composerBuilder(
+          composer: this,
+          getCurrentColumn: (t) => t.groupId,
+          referencedTable: $db.globalShortcutGroups,
+          getReferencedColumn: (t) => t.id,
+          builder:
+              (
+                joinBuilder, {
+                $addJoinBuilderToRootComposer,
+                $removeJoinBuilderFromRootComposer,
+              }) => $$GlobalShortcutGroupsTableOrderingComposer(
+                $db: $db,
+                $table: $db.globalShortcutGroups,
+                $addJoinBuilderToRootComposer: $addJoinBuilderToRootComposer,
+                joinBuilder: joinBuilder,
+                $removeJoinBuilderFromRootComposer:
+                    $removeJoinBuilderFromRootComposer,
+              ),
+        );
+    return composer;
+  }
+}
+
+class $$GlobalShortcutsTableAnnotationComposer
+    extends Composer<_$AppDatabase, $GlobalShortcutsTable> {
+  $$GlobalShortcutsTableAnnotationComposer({
+    required super.$db,
+    required super.$table,
+    super.joinBuilder,
+    super.$addJoinBuilderToRootComposer,
+    super.$removeJoinBuilderFromRootComposer,
+  });
+  GeneratedColumn<String> get id =>
+      $composableBuilder(column: $table.id, builder: (column) => column);
+
+  GeneratedColumn<String> get name =>
+      $composableBuilder(column: $table.name, builder: (column) => column);
+
+  GeneratedColumn<String> get command =>
+      $composableBuilder(column: $table.command, builder: (column) => column);
+
+  GeneratedColumn<bool> get isFavorite => $composableBuilder(
+    column: $table.isFavorite,
+    builder: (column) => column,
+  );
+
+  GeneratedColumn<int> get sortOrder =>
+      $composableBuilder(column: $table.sortOrder, builder: (column) => column);
+
+  GeneratedColumn<int> get createdAtEpochMs => $composableBuilder(
+    column: $table.createdAtEpochMs,
+    builder: (column) => column,
+  );
+
+  GeneratedColumn<int> get updatedAtEpochMs => $composableBuilder(
+    column: $table.updatedAtEpochMs,
+    builder: (column) => column,
+  );
+
+  $$GlobalShortcutGroupsTableAnnotationComposer get groupId {
+    final $$GlobalShortcutGroupsTableAnnotationComposer composer =
+        $composerBuilder(
+          composer: this,
+          getCurrentColumn: (t) => t.groupId,
+          referencedTable: $db.globalShortcutGroups,
+          getReferencedColumn: (t) => t.id,
+          builder:
+              (
+                joinBuilder, {
+                $addJoinBuilderToRootComposer,
+                $removeJoinBuilderFromRootComposer,
+              }) => $$GlobalShortcutGroupsTableAnnotationComposer(
+                $db: $db,
+                $table: $db.globalShortcutGroups,
+                $addJoinBuilderToRootComposer: $addJoinBuilderToRootComposer,
+                joinBuilder: joinBuilder,
+                $removeJoinBuilderFromRootComposer:
+                    $removeJoinBuilderFromRootComposer,
+              ),
+        );
+    return composer;
+  }
+}
+
+class $$GlobalShortcutsTableTableManager
+    extends
+        RootTableManager<
+          _$AppDatabase,
+          $GlobalShortcutsTable,
+          GlobalShortcutRow,
+          $$GlobalShortcutsTableFilterComposer,
+          $$GlobalShortcutsTableOrderingComposer,
+          $$GlobalShortcutsTableAnnotationComposer,
+          $$GlobalShortcutsTableCreateCompanionBuilder,
+          $$GlobalShortcutsTableUpdateCompanionBuilder,
+          (GlobalShortcutRow, $$GlobalShortcutsTableReferences),
+          GlobalShortcutRow,
+          PrefetchHooks Function({bool groupId})
+        > {
+  $$GlobalShortcutsTableTableManager(
+    _$AppDatabase db,
+    $GlobalShortcutsTable table,
+  ) : super(
+        TableManagerState(
+          db: db,
+          table: table,
+          createFilteringComposer: () =>
+              $$GlobalShortcutsTableFilterComposer($db: db, $table: table),
+          createOrderingComposer: () =>
+              $$GlobalShortcutsTableOrderingComposer($db: db, $table: table),
+          createComputedFieldComposer: () =>
+              $$GlobalShortcutsTableAnnotationComposer($db: db, $table: table),
+          updateCompanionCallback:
+              ({
+                Value<String> id = const Value.absent(),
+                Value<String> groupId = const Value.absent(),
+                Value<String> name = const Value.absent(),
+                Value<String> command = const Value.absent(),
+                Value<bool> isFavorite = const Value.absent(),
+                Value<int> sortOrder = const Value.absent(),
+                Value<int> createdAtEpochMs = const Value.absent(),
+                Value<int> updatedAtEpochMs = const Value.absent(),
+                Value<int> rowid = const Value.absent(),
+              }) => GlobalShortcutsCompanion(
+                id: id,
+                groupId: groupId,
+                name: name,
+                command: command,
+                isFavorite: isFavorite,
+                sortOrder: sortOrder,
+                createdAtEpochMs: createdAtEpochMs,
+                updatedAtEpochMs: updatedAtEpochMs,
+                rowid: rowid,
+              ),
+          createCompanionCallback:
+              ({
+                required String id,
+                required String groupId,
+                required String name,
+                required String command,
+                Value<bool> isFavorite = const Value.absent(),
+                required int sortOrder,
+                required int createdAtEpochMs,
+                required int updatedAtEpochMs,
+                Value<int> rowid = const Value.absent(),
+              }) => GlobalShortcutsCompanion.insert(
+                id: id,
+                groupId: groupId,
+                name: name,
+                command: command,
+                isFavorite: isFavorite,
+                sortOrder: sortOrder,
+                createdAtEpochMs: createdAtEpochMs,
+                updatedAtEpochMs: updatedAtEpochMs,
+                rowid: rowid,
+              ),
+          withReferenceMapper: (p0) => p0
+              .map(
+                (e) => (
+                  e.readTable<$GlobalShortcutsTable, GlobalShortcutRow>(table),
+                  $$GlobalShortcutsTableReferences(db, table, e),
+                ),
+              )
+              .toList(),
+          prefetchHooksCallback: ({groupId = false}) {
+            return PrefetchHooks(
+              db: db,
+              explicitlyWatchedTables: [],
+              addJoins:
+                  <
+                    T extends TableManagerState<
+                      dynamic,
+                      dynamic,
+                      dynamic,
+                      dynamic,
+                      dynamic,
+                      dynamic,
+                      dynamic,
+                      dynamic,
+                      dynamic,
+                      dynamic,
+                      dynamic
+                    >
+                  >(state) {
+                    if (groupId) {
+                      state = state.withJoin(
+                        currentTable: table,
+                        currentColumn: table.groupId,
+                        referencedTable: $$GlobalShortcutsTableReferences
+                            ._groupIdTable(db),
+                        referencedColumn: $$GlobalShortcutsTableReferences
+                            ._groupIdTable(db)
+                            .id,
+                      ) as T;
+                    }
+
+                    return state;
+                  },
+              getPrefetchedDataCallback: (items) async {
+                return [];
+              },
+            );
+          },
+        ),
+      );
+}
+
+typedef $$GlobalShortcutsTableProcessedTableManager =
+    ProcessedTableManager<
+      _$AppDatabase,
+      $GlobalShortcutsTable,
+      GlobalShortcutRow,
+      $$GlobalShortcutsTableFilterComposer,
+      $$GlobalShortcutsTableOrderingComposer,
+      $$GlobalShortcutsTableAnnotationComposer,
+      $$GlobalShortcutsTableCreateCompanionBuilder,
+      $$GlobalShortcutsTableUpdateCompanionBuilder,
+      (GlobalShortcutRow, $$GlobalShortcutsTableReferences),
+      GlobalShortcutRow,
+      PrefetchHooks Function({bool groupId})
+    >;
+typedef $$ProjectCommandHistoryEntriesTableCreateCompanionBuilder =
+    ProjectCommandHistoryEntriesCompanion Function({
+      required String id,
+      required String projectId,
+      required String command,
+      required int createdAtEpochMs,
+      Value<int> rowid,
+    });
+typedef $$ProjectCommandHistoryEntriesTableUpdateCompanionBuilder =
+    ProjectCommandHistoryEntriesCompanion Function({
+      Value<String> id,
+      Value<String> projectId,
+      Value<String> command,
+      Value<int> createdAtEpochMs,
+      Value<int> rowid,
+    });
+
+final class $$ProjectCommandHistoryEntriesTableReferences
+    extends
+        BaseReferences<
+          _$AppDatabase,
+          $ProjectCommandHistoryEntriesTable,
+          ProjectCommandHistoryRow
+        > {
+  $$ProjectCommandHistoryEntriesTableReferences(
+    super.$_db,
+    super.$_table,
+    super.$_typedResult,
+  );
+
+  static $ProjectsTable _projectIdTable(_$AppDatabase db) => db.projects
+      .createAlias('project_command_history_entries__project_id__projects__id');
+
+  $$ProjectsTableProcessedTableManager get projectId {
+    final $_column = $_itemColumn<String>('project_id')!;
+
+    final manager = $$ProjectsTableTableManager(
+      $_db,
+      $_db.projects,
+    ).filter((f) => f.id.sqlEquals($_column));
+    final item = $_typedResult.readTableOrNull(_projectIdTable($_db));
+    if (item == null) return manager;
+    return ProcessedTableManager(
+      manager.$state.copyWith(prefetchedData: [item]),
+    );
+  }
+}
+
+class $$ProjectCommandHistoryEntriesTableFilterComposer
+    extends Composer<_$AppDatabase, $ProjectCommandHistoryEntriesTable> {
+  $$ProjectCommandHistoryEntriesTableFilterComposer({
+    required super.$db,
+    required super.$table,
+    super.joinBuilder,
+    super.$addJoinBuilderToRootComposer,
+    super.$removeJoinBuilderFromRootComposer,
+  });
+  ColumnFilters<String> get id => $composableBuilder(
+    column: $table.id,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<String> get command => $composableBuilder(
+    column: $table.command,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<int> get createdAtEpochMs => $composableBuilder(
+    column: $table.createdAtEpochMs,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  $$ProjectsTableFilterComposer get projectId {
+    final $$ProjectsTableFilterComposer composer = $composerBuilder(
+      composer: this,
+      getCurrentColumn: (t) => t.projectId,
+      referencedTable: $db.projects,
+      getReferencedColumn: (t) => t.id,
+      builder:
+          (
+            joinBuilder, {
+            $addJoinBuilderToRootComposer,
+            $removeJoinBuilderFromRootComposer,
+          }) => $$ProjectsTableFilterComposer(
+            $db: $db,
+            $table: $db.projects,
+            $addJoinBuilderToRootComposer: $addJoinBuilderToRootComposer,
+            joinBuilder: joinBuilder,
+            $removeJoinBuilderFromRootComposer:
+                $removeJoinBuilderFromRootComposer,
+          ),
+    );
+    return composer;
+  }
+}
+
+class $$ProjectCommandHistoryEntriesTableOrderingComposer
+    extends Composer<_$AppDatabase, $ProjectCommandHistoryEntriesTable> {
+  $$ProjectCommandHistoryEntriesTableOrderingComposer({
+    required super.$db,
+    required super.$table,
+    super.joinBuilder,
+    super.$addJoinBuilderToRootComposer,
+    super.$removeJoinBuilderFromRootComposer,
+  });
+  ColumnOrderings<String> get id => $composableBuilder(
+    column: $table.id,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<String> get command => $composableBuilder(
+    column: $table.command,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<int> get createdAtEpochMs => $composableBuilder(
+    column: $table.createdAtEpochMs,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  $$ProjectsTableOrderingComposer get projectId {
+    final $$ProjectsTableOrderingComposer composer = $composerBuilder(
+      composer: this,
+      getCurrentColumn: (t) => t.projectId,
+      referencedTable: $db.projects,
+      getReferencedColumn: (t) => t.id,
+      builder:
+          (
+            joinBuilder, {
+            $addJoinBuilderToRootComposer,
+            $removeJoinBuilderFromRootComposer,
+          }) => $$ProjectsTableOrderingComposer(
+            $db: $db,
+            $table: $db.projects,
+            $addJoinBuilderToRootComposer: $addJoinBuilderToRootComposer,
+            joinBuilder: joinBuilder,
+            $removeJoinBuilderFromRootComposer:
+                $removeJoinBuilderFromRootComposer,
+          ),
+    );
+    return composer;
+  }
+}
+
+class $$ProjectCommandHistoryEntriesTableAnnotationComposer
+    extends Composer<_$AppDatabase, $ProjectCommandHistoryEntriesTable> {
+  $$ProjectCommandHistoryEntriesTableAnnotationComposer({
+    required super.$db,
+    required super.$table,
+    super.joinBuilder,
+    super.$addJoinBuilderToRootComposer,
+    super.$removeJoinBuilderFromRootComposer,
+  });
+  GeneratedColumn<String> get id =>
+      $composableBuilder(column: $table.id, builder: (column) => column);
+
+  GeneratedColumn<String> get command =>
+      $composableBuilder(column: $table.command, builder: (column) => column);
+
+  GeneratedColumn<int> get createdAtEpochMs => $composableBuilder(
+    column: $table.createdAtEpochMs,
+    builder: (column) => column,
+  );
+
+  $$ProjectsTableAnnotationComposer get projectId {
+    final $$ProjectsTableAnnotationComposer composer = $composerBuilder(
+      composer: this,
+      getCurrentColumn: (t) => t.projectId,
+      referencedTable: $db.projects,
+      getReferencedColumn: (t) => t.id,
+      builder:
+          (
+            joinBuilder, {
+            $addJoinBuilderToRootComposer,
+            $removeJoinBuilderFromRootComposer,
+          }) => $$ProjectsTableAnnotationComposer(
+            $db: $db,
+            $table: $db.projects,
+            $addJoinBuilderToRootComposer: $addJoinBuilderToRootComposer,
+            joinBuilder: joinBuilder,
+            $removeJoinBuilderFromRootComposer:
+                $removeJoinBuilderFromRootComposer,
+          ),
+    );
+    return composer;
+  }
+}
+
+class $$ProjectCommandHistoryEntriesTableTableManager
+    extends
+        RootTableManager<
+          _$AppDatabase,
+          $ProjectCommandHistoryEntriesTable,
+          ProjectCommandHistoryRow,
+          $$ProjectCommandHistoryEntriesTableFilterComposer,
+          $$ProjectCommandHistoryEntriesTableOrderingComposer,
+          $$ProjectCommandHistoryEntriesTableAnnotationComposer,
+          $$ProjectCommandHistoryEntriesTableCreateCompanionBuilder,
+          $$ProjectCommandHistoryEntriesTableUpdateCompanionBuilder,
+          (
+            ProjectCommandHistoryRow,
+            $$ProjectCommandHistoryEntriesTableReferences,
+          ),
+          ProjectCommandHistoryRow,
+          PrefetchHooks Function({bool projectId})
+        > {
+  $$ProjectCommandHistoryEntriesTableTableManager(
+    _$AppDatabase db,
+    $ProjectCommandHistoryEntriesTable table,
+  ) : super(
+        TableManagerState(
+          db: db,
+          table: table,
+          createFilteringComposer: () =>
+              $$ProjectCommandHistoryEntriesTableFilterComposer(
+                $db: db,
+                $table: table,
+              ),
+          createOrderingComposer: () =>
+              $$ProjectCommandHistoryEntriesTableOrderingComposer(
+                $db: db,
+                $table: table,
+              ),
+          createComputedFieldComposer: () =>
+              $$ProjectCommandHistoryEntriesTableAnnotationComposer(
+                $db: db,
+                $table: table,
+              ),
+          updateCompanionCallback:
+              ({
+                Value<String> id = const Value.absent(),
+                Value<String> projectId = const Value.absent(),
+                Value<String> command = const Value.absent(),
+                Value<int> createdAtEpochMs = const Value.absent(),
+                Value<int> rowid = const Value.absent(),
+              }) => ProjectCommandHistoryEntriesCompanion(
+                id: id,
+                projectId: projectId,
+                command: command,
+                createdAtEpochMs: createdAtEpochMs,
+                rowid: rowid,
+              ),
+          createCompanionCallback:
+              ({
+                required String id,
+                required String projectId,
+                required String command,
+                required int createdAtEpochMs,
+                Value<int> rowid = const Value.absent(),
+              }) => ProjectCommandHistoryEntriesCompanion.insert(
+                id: id,
+                projectId: projectId,
+                command: command,
+                createdAtEpochMs: createdAtEpochMs,
+                rowid: rowid,
+              ),
+          withReferenceMapper: (p0) => p0
+              .map(
+                (e) => (
+                  e.readTable<
+                    $ProjectCommandHistoryEntriesTable,
+                    ProjectCommandHistoryRow
+                  >(table),
+                  $$ProjectCommandHistoryEntriesTableReferences(db, table, e),
+                ),
+              )
+              .toList(),
+          prefetchHooksCallback: ({projectId = false}) {
+            return PrefetchHooks(
+              db: db,
+              explicitlyWatchedTables: [],
+              addJoins:
+                  <
+                    T extends TableManagerState<
+                      dynamic,
+                      dynamic,
+                      dynamic,
+                      dynamic,
+                      dynamic,
+                      dynamic,
+                      dynamic,
+                      dynamic,
+                      dynamic,
+                      dynamic,
+                      dynamic
+                    >
+                  >(state) {
+                    if (projectId) {
+                      state = state.withJoin(
+                        currentTable: table,
+                        currentColumn: table.projectId,
+                        referencedTable:
+                            $$ProjectCommandHistoryEntriesTableReferences
+                                ._projectIdTable(db),
+                        referencedColumn:
+                            $$ProjectCommandHistoryEntriesTableReferences
+                                ._projectIdTable(db)
+                                .id,
+                      ) as T;
+                    }
+
+                    return state;
+                  },
+              getPrefetchedDataCallback: (items) async {
+                return [];
+              },
+            );
+          },
+        ),
+      );
+}
+
+typedef $$ProjectCommandHistoryEntriesTableProcessedTableManager =
+    ProcessedTableManager<
+      _$AppDatabase,
+      $ProjectCommandHistoryEntriesTable,
+      ProjectCommandHistoryRow,
+      $$ProjectCommandHistoryEntriesTableFilterComposer,
+      $$ProjectCommandHistoryEntriesTableOrderingComposer,
+      $$ProjectCommandHistoryEntriesTableAnnotationComposer,
+      $$ProjectCommandHistoryEntriesTableCreateCompanionBuilder,
+      $$ProjectCommandHistoryEntriesTableUpdateCompanionBuilder,
+      (ProjectCommandHistoryRow, $$ProjectCommandHistoryEntriesTableReferences),
+      ProjectCommandHistoryRow,
+      PrefetchHooks Function({bool projectId})
+    >;
 
 class $AppDatabaseManager {
   final _$AppDatabase _db;
@@ -14056,4 +16472,14 @@ class $AppDatabaseManager {
       $$TemplateShortcutsTableTableManager(_db, _db.templateShortcuts);
   $$TerminalTabsTableTableManager get terminalTabs =>
       $$TerminalTabsTableTableManager(_db, _db.terminalTabs);
+  $$GlobalShortcutGroupsTableTableManager get globalShortcutGroups =>
+      $$GlobalShortcutGroupsTableTableManager(_db, _db.globalShortcutGroups);
+  $$GlobalShortcutsTableTableManager get globalShortcuts =>
+      $$GlobalShortcutsTableTableManager(_db, _db.globalShortcuts);
+  $$ProjectCommandHistoryEntriesTableTableManager
+  get projectCommandHistoryEntries =>
+      $$ProjectCommandHistoryEntriesTableTableManager(
+        _db,
+        _db.projectCommandHistoryEntries,
+      );
 }

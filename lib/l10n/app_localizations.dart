@@ -1984,6 +1984,372 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Close & Exit'**
   String get exitWarningConfirmAction;
+
+  /// No description provided for @settingsGlobalShortcutsTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Global Shortcuts'**
+  String get settingsGlobalShortcutsTitle;
+
+  /// No description provided for @settingsGlobalShortcutsSubtitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Reusable single-command snippets shared across all projects.'**
+  String get settingsGlobalShortcutsSubtitle;
+
+  /// No description provided for @settingsGlobalShortcutsAction.
+  ///
+  /// In en, this message translates to:
+  /// **'Manage Shortcuts'**
+  String get settingsGlobalShortcutsAction;
+
+  /// No description provided for @settingsHapticsTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Haptic Feedback'**
+  String get settingsHapticsTitle;
+
+  /// No description provided for @settingsHapticsSubtitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Subtle feedback when selecting shortcuts, running commands, switching tabs, or connecting.'**
+  String get settingsHapticsSubtitle;
+
+  /// No description provided for @settingsHapticsToggleLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Enable haptic feedback'**
+  String get settingsHapticsToggleLabel;
+
+  /// No description provided for @settingsRiskLevelTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Dangerous Command Protection'**
+  String get settingsRiskLevelTitle;
+
+  /// No description provided for @settingsRiskLevelSubtitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Warn before running risky commands. Never silently blocks commands.'**
+  String get settingsRiskLevelSubtitle;
+
+  /// No description provided for @riskLevelOff.
+  ///
+  /// In en, this message translates to:
+  /// **'Off'**
+  String get riskLevelOff;
+
+  /// No description provided for @riskLevelHighOnly.
+  ///
+  /// In en, this message translates to:
+  /// **'High only'**
+  String get riskLevelHighOnly;
+
+  /// No description provided for @riskLevelStandard.
+  ///
+  /// In en, this message translates to:
+  /// **'Standard'**
+  String get riskLevelStandard;
+
+  /// No description provided for @riskLevelStrict.
+  ///
+  /// In en, this message translates to:
+  /// **'Strict'**
+  String get riskLevelStrict;
+
+  /// No description provided for @shortcutsTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Shortcuts'**
+  String get shortcutsTitle;
+
+  /// No description provided for @globalShortcutsTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Global Shortcuts'**
+  String get globalShortcutsTitle;
+
+  /// No description provided for @shortcutsManageGlobalAction.
+  ///
+  /// In en, this message translates to:
+  /// **'Manage Global'**
+  String get shortcutsManageGlobalAction;
+
+  /// No description provided for @shortcutsAddGroupAction.
+  ///
+  /// In en, this message translates to:
+  /// **'New Group'**
+  String get shortcutsAddGroupAction;
+
+  /// No description provided for @shortcutsAddShortcutAction.
+  ///
+  /// In en, this message translates to:
+  /// **'Add Shortcut'**
+  String get shortcutsAddShortcutAction;
+
+  /// No description provided for @shortcutsGroupNameLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Group name'**
+  String get shortcutsGroupNameLabel;
+
+  /// No description provided for @shortcutsNameLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Shortcut name'**
+  String get shortcutsNameLabel;
+
+  /// No description provided for @shortcutsCommandLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Single command'**
+  String get shortcutsCommandLabel;
+
+  /// No description provided for @shortcutsCommandHint.
+  ///
+  /// In en, this message translates to:
+  /// **'e.g. cd {project_path} && ls -la'**
+  String shortcutsCommandHint(Object project_path);
+
+  /// No description provided for @shortcutsEmptyTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'No shortcuts yet'**
+  String get shortcutsEmptyTitle;
+
+  /// No description provided for @shortcutsEmptyDescription.
+  ///
+  /// In en, this message translates to:
+  /// **'Create a group to save reusable single-command snippets. Shortcuts only insert text — they never auto-execute.'**
+  String get shortcutsEmptyDescription;
+
+  /// No description provided for @shortcutsFavoritesSection.
+  ///
+  /// In en, this message translates to:
+  /// **'Favorites'**
+  String get shortcutsFavoritesSection;
+
+  /// No description provided for @shortcutsProjectSection.
+  ///
+  /// In en, this message translates to:
+  /// **'Project Shortcuts'**
+  String get shortcutsProjectSection;
+
+  /// No description provided for @shortcutsGlobalSection.
+  ///
+  /// In en, this message translates to:
+  /// **'Global Shortcuts'**
+  String get shortcutsGlobalSection;
+
+  /// No description provided for @shortcutsErrorCommandEmpty.
+  ///
+  /// In en, this message translates to:
+  /// **'Enter a command.'**
+  String get shortcutsErrorCommandEmpty;
+
+  /// No description provided for @shortcutsErrorCommandMultiline.
+  ///
+  /// In en, this message translates to:
+  /// **'Each shortcut must be a single command (no newlines).'**
+  String get shortcutsErrorCommandMultiline;
+
+  /// No description provided for @shortcutsErrorGroupRequired.
+  ///
+  /// In en, this message translates to:
+  /// **'Enter a group name.'**
+  String get shortcutsErrorGroupRequired;
+
+  /// No description provided for @shortcutsErrorNameRequired.
+  ///
+  /// In en, this message translates to:
+  /// **'Enter a shortcut name.'**
+  String get shortcutsErrorNameRequired;
+
+  /// No description provided for @shortcutsDeleteGroupTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Delete shortcut group?'**
+  String get shortcutsDeleteGroupTitle;
+
+  /// No description provided for @shortcutsDeleteGroupBody.
+  ///
+  /// In en, this message translates to:
+  /// **'Remove \"{name}\" and all shortcuts inside it?'**
+  String shortcutsDeleteGroupBody(String name);
+
+  /// No description provided for @shortcutsDeleteShortcutTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Delete shortcut?'**
+  String get shortcutsDeleteShortcutTitle;
+
+  /// No description provided for @shortcutsDeleteShortcutBody.
+  ///
+  /// In en, this message translates to:
+  /// **'Remove \"{name}\" permanently?'**
+  String shortcutsDeleteShortcutBody(String name);
+
+  /// No description provided for @shortcutsCustomVarsTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Shortcut Variables'**
+  String get shortcutsCustomVarsTitle;
+
+  /// No description provided for @shortcutsCustomVarsDescription.
+  ///
+  /// In en, this message translates to:
+  /// **'Enter values to insert this command for review. It will not execute automatically.'**
+  String get shortcutsCustomVarsDescription;
+
+  /// No description provided for @shortcutsCustomVarRequired.
+  ///
+  /// In en, this message translates to:
+  /// **'Enter a value without newlines.'**
+  String get shortcutsCustomVarRequired;
+
+  /// No description provided for @shortcutsInsertAction.
+  ///
+  /// In en, this message translates to:
+  /// **'Insert'**
+  String get shortcutsInsertAction;
+
+  /// No description provided for @terminalShortcutsTooltip.
+  ///
+  /// In en, this message translates to:
+  /// **'Shortcuts'**
+  String get terminalShortcutsTooltip;
+
+  /// No description provided for @terminalHistoryTooltip.
+  ///
+  /// In en, this message translates to:
+  /// **'Command history'**
+  String get terminalHistoryTooltip;
+
+  /// No description provided for @terminalSearchTooltip.
+  ///
+  /// In en, this message translates to:
+  /// **'Search output'**
+  String get terminalSearchTooltip;
+
+  /// No description provided for @terminalSearchHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Search current tab output...'**
+  String get terminalSearchHint;
+
+  /// No description provided for @terminalSearchPrevTooltip.
+  ///
+  /// In en, this message translates to:
+  /// **'Previous match'**
+  String get terminalSearchPrevTooltip;
+
+  /// No description provided for @terminalSearchNextTooltip.
+  ///
+  /// In en, this message translates to:
+  /// **'Next match'**
+  String get terminalSearchNextTooltip;
+
+  /// No description provided for @terminalCopyTooltip.
+  ///
+  /// In en, this message translates to:
+  /// **'Copy'**
+  String get terminalCopyTooltip;
+
+  /// No description provided for @terminalPasteTooltip.
+  ///
+  /// In en, this message translates to:
+  /// **'Paste'**
+  String get terminalPasteTooltip;
+
+  /// No description provided for @terminalCopiedMessage.
+  ///
+  /// In en, this message translates to:
+  /// **'Copied to clipboard.'**
+  String get terminalCopiedMessage;
+
+  /// No description provided for @terminalHistoryTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Project Command History'**
+  String get terminalHistoryTitle;
+
+  /// No description provided for @terminalHistoryEmpty.
+  ///
+  /// In en, this message translates to:
+  /// **'No commands recorded for this project yet.'**
+  String get terminalHistoryEmpty;
+
+  /// No description provided for @terminalHistoryClearAction.
+  ///
+  /// In en, this message translates to:
+  /// **'Clear History'**
+  String get terminalHistoryClearAction;
+
+  /// No description provided for @terminalHistoryClearTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Clear command history?'**
+  String get terminalHistoryClearTitle;
+
+  /// No description provided for @terminalHistoryClearBody.
+  ///
+  /// In en, this message translates to:
+  /// **'Delete all saved command history for this project?'**
+  String get terminalHistoryClearBody;
+
+  /// No description provided for @terminalHistoryInsertHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Tap a command to insert it for review. It never auto-executes.'**
+  String get terminalHistoryInsertHint;
+
+  /// No description provided for @commandRiskTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Confirm Risky Command'**
+  String get commandRiskTitle;
+
+  /// No description provided for @commandRiskHighTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'High-Risk Command Warning'**
+  String get commandRiskHighTitle;
+
+  /// No description provided for @commandRiskServerLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Server'**
+  String get commandRiskServerLabel;
+
+  /// No description provided for @commandRiskProjectLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Project'**
+  String get commandRiskProjectLabel;
+
+  /// No description provided for @commandRiskPatternLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Matched pattern'**
+  String get commandRiskPatternLabel;
+
+  /// No description provided for @commandRiskAckLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'I understand the risk on this server and project.'**
+  String get commandRiskAckLabel;
+
+  /// No description provided for @commandRiskRunAction.
+  ///
+  /// In en, this message translates to:
+  /// **'Run Command'**
+  String get commandRiskRunAction;
+
+  /// No description provided for @terminalGlobalBadge.
+  ///
+  /// In en, this message translates to:
+  /// **'Global'**
+  String get terminalGlobalBadge;
 }
 
 class _AppLocalizationsDelegate

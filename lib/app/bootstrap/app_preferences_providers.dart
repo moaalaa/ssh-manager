@@ -5,6 +5,7 @@ import '../../core/preferences/app_preferences.dart';
 import '../../core/preferences/app_preferences_repository.dart';
 import '../../core/preferences/app_locale.dart';
 import '../../core/preferences/app_theme_preference.dart';
+import '../../core/preferences/command_risk_level.dart';
 import '../../core/preferences/terminal_theme_id.dart';
 import '../preferences/shared_preferences_app_preferences_repository.dart';
 
@@ -50,6 +51,14 @@ class AppPreferencesController extends AsyncNotifier<AppPreferences> {
   Future<void> setMaxActiveSessions(int limit) {
     final clamped = AppPreferences.clampMaxActiveSessions(limit);
     return _update((current) => current.copyWith(maxActiveSessions: clamped));
+  }
+
+  Future<void> setHapticsEnabled(bool enabled) {
+    return _update((current) => current.copyWith(hapticsEnabled: enabled));
+  }
+
+  Future<void> setCommandRiskLevel(CommandRiskLevel level) {
+    return _update((current) => current.copyWith(commandRiskLevel: level));
   }
 
   /// Toggles cleanly between Light and Dark themes based on the current
